@@ -299,8 +299,19 @@ details.sect > .body { padding: 0 16px 16px; }
 .restoast .tier { margin-top: 0; padding-right: 52px; }
 .restoast .tier h3 { font-size: 30px; }
 .restoast .actions { margin-top: 12px; }
-.restx { position: absolute; top: 22px; right: 22px; z-index: 1; }
+.restx { position: absolute; top: 14px; right: 14px; z-index: 1; }
 .restx[data-tip]::after { top: calc(100% + 4px); }
+/* the whole sheet takes the color of the result, so it cannot be mistaken for one more card on the page */
+.restoast { --rt: var(--accent); }
+.restoast[data-t="full"] { --rt: var(--good); }
+.restoast[data-t="part"] { --rt: var(--warn); }
+.restoast[data-t="miss"] { --rt: var(--bad); }
+.restoast[data-t] { background: color-mix(in srgb, var(--rt) 20%, var(--surface)); border: 2px solid var(--rt); padding: 20px 22px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--rt) 18%, transparent), 0 0 60px color-mix(in srgb, var(--rt) 30%, transparent), 0 14px 50px 4px rgba(0, 0, 0, .45); }
+.restoast[data-t] .tier { background: none; border-radius: 0; padding: 0 52px 0 0; }
+.restoast[data-t] .tier h3 { font-size: 36px; line-height: 1.1; }
+.restoast[data-t] .muted, .restoast[data-t] .restx { color: var(--ink); }
+.restoast[data-t] .btn:not(.ghost) { background: var(--rt); border-color: var(--rt); color: var(--surface); }
+.restoast[data-t] .btn.ghost { border-color: color-mix(in srgb, var(--rt) 60%, transparent); }
 @media (prefers-reduced-motion: reduce) { .restoast, .restoast.on { transition: none; } }
 #copymsg:empty { display: none; }
 .evtoast span { flex: 1 1 auto; }
@@ -2030,7 +2041,7 @@ function renderStage() {
   if (t === 'miss' && !last.luck) html += '<button class="btn sm" type="button" id="markxp"' + (last.xpMarked ? ' disabled' : '') + '>' + (last.xpMarked ? 'XP marked' : 'Mark XP') + '</button>';
   if (last.total < 12 && !last.luck) html += '<button class="btn ghost sm" type="button" id="spendluck"' + (S.sheet.luck < 1 ? ' disabled' : '') + '>Spend Luck: make it a 12 (' + S.sheet.luck + ' left)</button>';
   html += '</div>';
-  $('#result').innerHTML = html;
+  $('#result').innerHTML = html; $('#restoast').dataset.t = t;
   $('#copyroll').hidden = false;
 }
 /* The last roll as one plain line for a chat: "Mara: Kick Some Ass, 9 (4 + 3, +2), partial success".
