@@ -14,7 +14,8 @@ const old = () => ({
   tab: 'tips', hv: 'page', share: true, rolls: [{ name: 'x' }], settings: { fx: true, sound: false, vol: .2, dice3d: false, ink: 'moss', theme: 'light' },
   dice: { linked: true, a: die('fuel'), b: die('fuel'), tray: 'felt', sets: [{ name: 'Mine', a: die('oil'), b: die('oil'), tray: 'felt' }] },
   session: { started: 5, events: [{ id: 'a', t: 5, kind: 'roll', r: { name: 'Kick', d1: 1, d2: 2 } }] }, night: { k: '1.1', since: 1, end: 0, by: {} },
-  cases: [{ id: 'k1', title: 'The Well', log: 'We went down.', recap: 'It was dark.', eos: [false, false, false, false], clock: 0 }],
+  cases: [{ id: 'k1', title: 'The Well', date: '2026-10-01', hook: 'A missing boy\nA wet rope', weakness: 'Iron <b>', log: 'We went down.', recap: 'It was dark.', eos: [false, false, false, false], clock: 0 }, { id: 'k0', example: true, title: 'The Hollow Dumpster', log: 'x' }],
+  bestiary: [{ id: 'z1', name: 'The Drowned', kind: 'Monster', motiv: 'Devourer', status: 'Tracking', powers: 'Pulls', weak: 'Iron', attack: 3, armor: 1, cap: 9, taken: 4, caseId: 'k1', notes: 'Hates bells' }, { id: 'z0', example: true, name: 'The Alley Thing' }],
   sheet: { name: 'Mara', playbook: 'The Wronged', hid: 'abcdef1', badges: { f1: { n: 2 } }, page: { mark: 'skull' }, moves: 'Level 1: +1 Tough\n\nLevel 2: <img src=x onerror=boom()>', gear: 'Owes Dina a favor', notebook: '<p>First note</p>', harm: 3, luck: 5, xp: 1 },
   bench: [{ id: 'b1', sheet: { name: 'Old Tom', moves: '', gear: 'Buried at the crossroads' }, hold: {}, parked: 1, ended: { how: 'died', note: '', date: '2026-01-01' } }]
 });
@@ -41,13 +42,15 @@ const old = () => ({
     const p = await open(flat, old(), '');
     let S = await st(p), nb = S.sheet.notebook;
     ok('home-made fuel dice become Last Tank', S.dice === 'tank', S.dice);
-    ok('the old text boxes are in Notes, after what was there', /^<p>First note<\/p><h3>Level-up picks<\/h3><p>Level 1: \+1 Tough<\/p><p>Level 2: .*<\/p><h3>Other notes<\/h3><p>Owes Dina a favor<\/p>$/.test(nb), nb);
+    ok('the old text boxes are in Notes, after what was there', /^<p>First note<\/p><h3>Level-up picks<\/h3><p>Level 1: \+1 Tough<\/p><p>Level 2: .*<\/p><h3>Other notes<\/h3><p>Owes Dina a favor<\/p>/.test(nb), nb);
     ok('what was typed is only ever text', !/<img/.test(nb));
     ok('a spare hunter keeps theirs too', S.bench[0].sheet.notebook === '<h3>Other notes</h3><p>Buried at the crossroads</p>', S.bench[0].sheet.notebook);
-    ok('an old recap is kept in the case log', S.cases[0].log === 'We went down.\n\nPreviously on: It was dark.' && !('recap' in S.cases[0]), S.cases[0].log);
+const tail = nb.slice(nb.indexOf('<h3>Case: '));
+    ok('case files and the bestiary are in Notes too, word for word', tail === '<h3>Case: The Well</h3><p><b>Date:</b> 2026-10-01</p><p><b>Hook and clues:</b> A missing boy</p><p>A wet rope</p><p><b>Weakness:</b> Iron &lt;b&gt;</p><p><b>What happened:</b> We went down.</p><p><b>Previously on:</b> It was dark.</p><h3>Monster: The Drowned</h3><p><b>Type:</b> Devourer</p><p><b>Status:</b> Tracking</p><p><b>Case:</b> The Well</p><p><b>Powers:</b> Pulls</p><p><b>Weakness:</b> Iron</p><p><b>In a fight:</b> 3 harm, 1 armor, 4 of 9 harm taken</p><p><b>Notes:</b> Hates bells</p>', tail);
+    ok('the untouched examples are left behind', !/Hollow Dumpster|Alley Thing/.test(nb));
     ok('harm, Luck and XP are as they were', S.sheet.harm === 3 && S.sheet.luck === 5 && S.sheet.xp === 1);
     ok('light stays light', await p.evaluate(() => document.documentElement.dataset.theme) === 'light');
-    ok('nothing left of what was cut', !['share', 'rolls', 'session', 'night', 'hoseen', 'prev'].some((k) => k in S) && !['badges', 'page', 'hid', 'pins', 'moves', 'gear'].some((k) => k in S.sheet) && Object.keys(S.settings).join() === 'fx,sound,theme', Object.keys(S.settings));
+    ok('nothing left of what was cut', !['share', 'rolls', 'session', 'night', 'hoseen', 'prev', 'cases', 'bestiary'].some((k) => k in S) && !['badges', 'page', 'hid', 'pins', 'moves', 'gear'].some((k) => k in S.sheet) && Object.keys(S.settings).join() === 'fx,sound,theme', Object.keys(S.settings));
     await p.click('#seg-play'); await p.waitForTimeout(700); await p.reload(); await p.waitForTimeout(300);
     ok('opening it again adds nothing twice', (await st(p)).sheet.notebook === nb);
     for (const [f, want] of [['bone', 'bone'], ['wood', 'bone'], ['chrome', 'rig'], ['metal', 'rig'], ['magma', 'core'], ['gem', 'halo'], ['resin', 'blood'], ['constructor', 'bone']]) {
@@ -89,11 +92,13 @@ const old = () => ({
     ok('a level-up is written in Notes', S.sheet.level === 1 && S.sheet.notebook === '<p>Level 1: +1 Tough, max +3</p>', S.sheet.notebook);
     /* the end of the session */
     await p.evaluate(() => { const s = window.__journal.S(); s.sheet.harm = 2; s.roller.ongoing = 1; });
-    await p.click('#hn-end'); await p.locator('#rit-case').selectOption({ index: 1 }); await p.check('[data-riteos="0"]'); await p.check('[data-riteos="1"]'); await p.check('[data-riteos="2"]'); await p.check('input[name="ritheal"][value="all"]');
+    await p.click('#hn-end'); await p.check('[data-riteos="0"]'); await p.check('[data-riteos="1"]'); await p.check('[data-riteos="2"]'); await p.check('input[name="ritheal"][value="all"]');
     await p.click('[data-rit="finish"]'); S = await st(p);
-    ok('ending the session: XP, healing, bonuses, and a note in the case', S.sheet.xp === 2 && S.sheet.harm === 0 && S.roller.ongoing === 0 && /Session ended[\s\S]*Yes to:[\s\S]*Marked 2 XP/.test(S.cases[0].log), S.cases[0].log);
-    const log = S.cases[0].log; await p.click('[data-rit="close"]'); await p.click('#hn-end'); await p.locator('#rit-case').selectOption({ index: 1 }); await p.click('[data-rit="finish"]'); S = await st(p);
-    ok('pressing it again the same night gives no second XP and no second note', S.sheet.xp === 2 && S.cases[0].log === log);
+    ok('ending the session: XP, healing, bonuses, and a line in Notes', S.sheet.xp === 2 && S.sheet.harm === 0 && S.roller.ongoing === 0 && /^<p>Level 1: .*<\/p><h3>Session ended [\d-]+<\/h3><p>Yes to: .*<\/p><p>Marked 2 XP\. Healed all harm\..*<\/p>$/.test(S.sheet.notebook), S.sheet.notebook);
+    const was = S.sheet.notebook; await p.click('[data-rit="close"]'); await p.click('#hn-end'); await p.check('[data-riteos="0"]'); await p.click('[data-rit="finish"]'); S = await st(p);
+    ok('pressing it again the same night gives no second XP and no second note', S.sheet.xp === 2 && S.sheet.notebook === was);
+    await p.evaluate(() => { const s = window.__journal.S().sheet; s.xpAt -= 13 * 36e5; s.ritAt -= 13 * 36e5; }); await p.click('[data-rit="close"]'); await p.click('#hn-end'); await p.check('[data-riteos="0"]'); await p.click('[data-rit="finish"]'); S = await st(p);
+    ok('the next session counts again', S.sheet.xp === 3 && S.sheet.notebook.match(/Session ended/g).length === 2, S.sheet.xp);
     await p.context().close();
   }
   async function dice3d() {
@@ -126,9 +131,10 @@ const old = () => ({
   }
   async function phone() {
     const p = await open(flat, { sheet: { name: 'Mara' } }, '#play', { width: 390, height: 844 }), wide = [];
-    for (const t of ['settings', 'guide', 'bestiary', 'notes', 'hunter']) { await p.evaluate((x) => document.querySelector('#t-' + x).click(), t); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) wide.push(t); }
+    for (const t of ['settings', 'guide', 'hunter']) { await p.evaluate((x) => document.querySelector('#t-' + x).click(), t); if (await p.evaluate(() => document.documentElement.scrollWidth > innerWidth)) wide.push(t); }
     ok('no sideways scroll on a phone', !wide.length, wide);
-    ok('four tabs', await p.locator('.tabrow [role=tab]').count() === 4);
+    ok('two tabs and Settings', await p.locator('.tabrow [role=tab]').count() === 2);
+    for (const h of ['bestiary', 'notes']) { const q = await open(flat, { tab: h, sheet: { name: 'Mara' } }, '#' + h); if (!(await q.isVisible('#p-hunter'))) ok('an old link to ' + h + ' opens Hunter', false); await q.context().close(); }
     await p.context().close();
   }
   await Promise.all([saves, backup, numbers, dice3d, sounds, phone].map((f) => f().catch((e) => ok(f.name + ' ran to the end', false, e.message.split('\n').slice(0, 3).join(' ')))));

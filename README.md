@@ -1,6 +1,6 @@
 # Hunter's Journal
 
-A companion app for a Monster of the Week campaign: a plain-English guide, a dice roller that knows the moves, a guided hunter builder for all 12 playbooks, a mid-session Play screen, notes, case files and a bestiary. Players can log in with Discord to keep their journal and open it on any device.
+A companion app for a Monster of the Week campaign: a plain-English guide, a dice roller that knows the moves, a guided hunter builder for all 12 playbooks, a mid-session Play screen and notes for each hunter. Players can log in with Discord to keep their journal and open it on any device.
 
 ## How it is built
 
@@ -38,7 +38,7 @@ A companion app for a Monster of the Week campaign: a plain-English guide, a dic
 
 - Playbook content is in `data/*.json`. After changing it, run `python3 tools/embed_data.py`.
 - The page is dark unless a player picks Light or My device in Settings, so look at new work in dark first, and at phone width (390px).
-- The shared table, badges, the showcase page and the dice maker were removed in December 2026 to keep the journal simple. They are in the git history, up to commit 965e05c.
+- The shared table, badges, the showcase page, the dice maker, Case files and the Bestiary were removed in December 2026 to keep the journal simple. They are in the git history, up to commit 965e05c.
 
 ## Playbook text
 

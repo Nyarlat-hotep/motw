@@ -109,7 +109,7 @@ async function supa(route) {
   let writes = log.filter(l => /PATCH|POST/.test(l)).length;
   await a.reload(); await until(a, 'ok'); await a.waitForTimeout(2300);
   check('loading again writes nothing', log.filter(l => /PATCH|POST/.test(l)).length === writes);
-  await a.click('#t-bestiary'); await a.evaluate(() => window.__journal.scheduleSave()); await a.waitForTimeout(2300);
+  await a.click('#t-guide'); await a.evaluate(() => window.__journal.scheduleSave()); await a.waitForTimeout(2300);
   check('changing tabs writes nothing', log.filter(l => /PATCH|POST/.test(l)).length === writes);
 
   // ---- a second, blank device ----
@@ -118,7 +118,7 @@ async function supa(route) {
   check('a blank device picks the journal up without asking', await get(ph) === 'Mabel Two' && await st(ph) === 'ok', await get(ph));
   await name(ph, 'Mabel Three'); await saved('ann', 'Mabel Three');
   await focus(a); check('the first device catches up', await get(a) === 'Mabel Three', await get(a));
-  check('and stays on the tab it was on', await a.isVisible('#p-bestiary'));
+  check('and stays on the tab it was on', await a.isVisible('#p-guide'));
 
   // ---- both changed ----
   await ph.waitForTimeout(400); down = true;

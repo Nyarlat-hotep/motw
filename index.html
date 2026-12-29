@@ -371,10 +371,10 @@ details.sect > .body { padding: 0 16px 16px; }
 .bknudge { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 12px 0; font-style: normal; }
 .bknudge span { flex: 1 1 240px; }
 .want { position: relative; }
-#hv-sheet select, #wiz select, #czopts select, #invdlg select, #retdlg select, #p-bestiary select, #p-notes select { -webkit-appearance: none; appearance: none; cursor: pointer; background-color: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 40px 9px 12px;
+#hv-sheet select, #wiz select, #czopts select, #invdlg select, #retdlg select { -webkit-appearance: none; appearance: none; cursor: pointer; background-color: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 40px 9px 12px;
   background-image: linear-gradient(45deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(-45deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px));
   background-position: calc(100% - 23px) 50%, calc(100% - 16px) 50%; background-size: 7px 7px; background-repeat: no-repeat; }
-#hv-sheet select:hover, #hv-sheet select[aria-expanded="true"], #wiz select:hover, #wiz select[aria-expanded="true"], #czopts select:hover, #czopts select[aria-expanded="true"], #invdlg select:hover, #invdlg select[aria-expanded="true"], #retdlg select:hover, #retdlg select[aria-expanded="true"], #p-bestiary select:hover, #p-bestiary select[aria-expanded="true"], #p-notes select:hover, #p-notes select[aria-expanded="true"] { border-color: var(--accent); }
+#hv-sheet select:hover, #hv-sheet select[aria-expanded="true"], #wiz select:hover, #wiz select[aria-expanded="true"], #czopts select:hover, #czopts select[aria-expanded="true"], #invdlg select:hover, #invdlg select[aria-expanded="true"], #retdlg select:hover, #retdlg select[aria-expanded="true"] { border-color: var(--accent); }
 .ddpop { position: fixed; z-index: 30; margin: 0; padding: 6px; list-style: none; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); outline: none; }
 .ddpop:focus-visible .wantopt.on { outline: 2px solid var(--accent); outline-offset: -2px; }
 .ddpop .wanthd:first-child { border-top: 0; margin-top: 0; }
@@ -408,28 +408,10 @@ details.sect > .body { padding: 0 16px 16px; }
 .tip { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 14px; min-width: 0; }
 .sectitle { font-family: var(--display); font-size: 26px; letter-spacing: .04em; text-transform: uppercase; margin: 28px 0 12px; }
 
-/* case files */
-.bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
-.bar input[type=search] { flex: 1 1 200px; width: auto; }
-.bar input, .bar select { height: 44px; min-height: 0; }
-#p-bestiary .bar select { min-width: 160px; }
-details.case { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
-details.case > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; min-height: 52px; }
-details.case > summary::-webkit-details-marker { display: none; }
-details.case .no { font-family: var(--type); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
-details.case .ttl { font-family: var(--display); font-size: 22px; letter-spacing: .03em; text-transform: uppercase; }
-details.case .meta { color: var(--muted); font-size: 14px; margin-left: auto; }
-.case .cbody { padding: 0 16px 16px; display: grid; gap: 14px; }
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
-.clock { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
-.clock button { border: 1px solid var(--line); background: var(--bg); padding: 8px 2px; cursor: pointer; font-family: var(--type); font-size: 12px; letter-spacing: .04em; text-transform: uppercase; min-height: 44px; }
-.clock button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .eos { display: grid; gap: 6px; }
 .eos label { display: flex; gap: 10px; align-items: flex-start; }
 .eos input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); }
-.eos .eosrow { justify-content: space-between; align-items: center; gap: 16px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-.eos .eosrow input { width: 44px; height: 26px; margin: 0; }
-.example { font-family: var(--type); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; background: var(--warn-bg); color: var(--warn); border-radius: 4px; padding: 1px 8px; }
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); border: 2px dashed var(--line); border-radius: 8px; }
 .foot { margin-top: 36px; color: var(--muted); font-size: 14px; }
 
@@ -497,7 +479,7 @@ details.case .meta { color: var(--muted); font-size: 14px; margin-left: auto; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
 /* gothic type scale (Cinzel runs wide, so sizes come down from the poster version) */
-h1, h2, h3, h4, .tabs button, .rollbtn, .sum, .rollas .who, details.case .ttl, details.sect > summary { font-weight: 700; }
+h1, h2, h3, h4, .tabs button, .rollbtn, .sum, .rollas .who, details.sect > summary { font-weight: 700; }
 .mast h1 { font-size: clamp(32px, 8vw, 66px); line-height: 1.05; letter-spacing: .03em; }
 .tabs button { font-size: 15px; letter-spacing: .08em; padding-inline: 12px; }
 details.sect > summary { font-size: 19px; }
@@ -507,7 +489,6 @@ details.sect > summary { font-size: 19px; }
 .sectitle { font-size: 21px; color: var(--ink); }
 .rollbtn { font-size: 21px; }
 .tier h3 { font-size: 21px; }
-details.case .ttl, details.beast .ttl { font-size: 17px; }
 .rollas .who { font-size: 16px; }
 .sum { font-size: 56px; }
 
@@ -535,7 +516,6 @@ details.case .ttl, details.beast .ttl { font-size: 17px; }
 @keyframes lampbreathe { 0%, 100% { opacity: .55; } 38% { opacity: 1; } 71% { opacity: .7; } }
 @keyframes lampflicker { 0%, 100% { opacity: .75; } 11% { opacity: .55; } 16% { opacity: .9; } 34% { opacity: .7; } 41% { opacity: 1; } 57% { opacity: .6; } 66% { opacity: .85; } 86% { opacity: .65; } 93% { opacity: .95; } }
 @media (prefers-reduced-motion: reduce) { .mast.has-banner::before, .mast.has-banner::after { animation: none; opacity: .7; } }
-/* bestiary header: two fog sheets drift across at different speeds (each is twice the header's width and slides one seamless tile), and the stag's eyes pulse */
 .hero { height: auto; width: 100%; aspect-ratio: 16 / 7; border-radius: 8px; border: 1px solid var(--line); background: center / cover no-repeat; margin-bottom: 16px; }
 .pbimg { width: 100%; aspect-ratio: 4 / 5; max-height: 260px; object-fit: cover; object-position: center top; border-radius: 6px; border: 1px solid var(--line); background: var(--surface2); }
 
@@ -554,28 +534,6 @@ details.case .ttl, details.beast .ttl { font-size: 17px; }
 @media (max-width: 520px) { .cmtop { grid-template-columns: minmax(0, 1fr); } }
 .cmlist { display: grid; gap: 12px; margin-top: 14px; }
 
-/* bestiary */
-details.beast { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; margin-bottom: 12px; }
-details.beast > summary { list-style: none; cursor: pointer; padding: 12px 16px; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: baseline; min-height: 52px; }
-details.beast > summary::-webkit-details-marker { display: none; }
-details.beast .no { font-family: var(--type); color: var(--accent); letter-spacing: .08em; text-transform: uppercase; font-size: 14px; }
-details.beast .ttl { font-family: var(--display); letter-spacing: .03em; text-transform: uppercase; }
-details.beast .meta { color: var(--muted); font-size: 14px; margin-left: auto; }
-.beast .cbody { padding: 0 16px 16px; display: grid; gap: 14px; }
-.st { font-family: var(--type); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; border: 1px solid var(--line); border-radius: 4px; padding: 1px 8px; color: var(--muted); }
-.st.s-Defeated { color: var(--good); border-color: var(--good); }
-.st.s-Escaped { color: var(--bad); border-color: var(--bad); }
-.st.s-Weakness { color: var(--brass); border-color: var(--brass); }
-.combat { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px; align-items: end; }
-.combat input { height: 44px; min-height: 0; }
-/* the harm-taken stepper as one 44px box, like the inventory's quantity */
-.combat .step { display: flex; align-items: center; justify-content: space-between; height: 44px; padding: 0 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); margin: 0; }
-.combat .step .ctl { display: flex; align-items: center; justify-content: space-between; width: 100%; gap: 4px; }
-.combat .step .ctl button { width: 34px; height: 34px; border: 0; background: none; border-radius: 6px; color: var(--ink); }
-.combat .step .ctl button:hover { background: var(--surface2); }
-.combat .lbl { margin-bottom: 6px; }
-.hbar { height: 12px; background: var(--surface2); border-radius: 6px; overflow: hidden; border: 1px solid var(--line); }
-.hbar span { display: block; height: 100%; background: var(--bad); transition: width .2s; }
 .hint { font-size: 14px; color: var(--muted); margin: 0; }
 
 /* a setting as a card: what it does on the left, its switch on the right */
@@ -649,7 +607,7 @@ details.beast .meta { color: var(--muted); font-size: 14px; margin-left: auto; }
 body { font: 19px/1.6 var(--body); font-variant-ligatures: common-ligatures discretionary-ligatures; text-rendering: optimizeLegibility;
   background-image: radial-gradient(ellipse at 50% 40%, transparent 52%, color-mix(in srgb, var(--ink) 10%, transparent) 100%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .15 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-attachment: fixed, scroll; }
-h1, h2, h3, h4, .tabs button, .rollbtn, .sum, .rollas .who, details.case .ttl, details.beast .ttl, details.sect > summary, .btn, .tier h3, .strip b { font-weight: 400; text-transform: none; letter-spacing: .02em; }
+h1, h2, h3, h4, .tabs button, .rollbtn, .sum, .rollas .who, details.sect > summary, .btn, .tier h3, .strip b { font-weight: 400; text-transform: none; letter-spacing: .02em; }
 .mast h1 { text-transform: none; font-family: var(--black); font-weight: 700; font-size: clamp(42px, 10vw, 82px); line-height: 1; letter-spacing: 0; text-shadow: 0 2px 0 color-mix(in srgb, var(--bg) 40%, transparent); }
 .mast .kicker { font-family: var(--display); text-transform: none; font-size: 19px; letter-spacing: .14em; }
 .mast .sub { font-style: italic; font-size: 20px; }
@@ -659,7 +617,6 @@ details.sect > summary { font-size: 23px; }
 .sectitle { font-size: 26px; text-transform: none; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 .body h3 { font-family: var(--display); font-size: 21px; text-transform: none; color: var(--accent); letter-spacing: .04em; }
 .move h4, .pb h4, .tip h4, .bh { font-size: 21px; text-transform: none; }
-details.case .ttl, details.beast .ttl { font-size: 21px; text-transform: none; }
 .rollas .who { font-size: 20px; }
 .tier h3 { font-size: 26px; }
 .rollbtn { font-size: 26px; letter-spacing: .08em; }
@@ -674,25 +631,23 @@ details.case .ttl, details.beast .ttl { font-size: 21px; text-transform: none; }
 input[type=text], input[type=date], input[type=search], input[type=number], select, textarea { border-radius: 8px; font-size: 18px; }
 .lbl { font-size: 16px; letter-spacing: .08em; text-transform: none; color: var(--accent); }
 th { font-size: 15px; letter-spacing: .08em; text-transform: none; }
-.move .stat, .move dt, details.case .no, details.beast .no, .st, .example, .tag, .clock button, .item .val span, .pips button, .portrait.ph { font-family: var(--type); text-transform: none; }
-.move .stat, details.case .no, details.beast .no { font-size: 16px; letter-spacing: .08em; }
+.move .stat, .move dt, .tag, .item .val span, .pips button, .portrait.ph { font-family: var(--type); text-transform: none; }
+.move .stat { font-size: 16px; letter-spacing: .08em; }
 .move dt { font-size: 17px; }
-.st, .example, .tag { font-size: 14px; }
-.clock button { font-size: 14px; letter-spacing: .02em; }
+.tag { font-size: 14px; }
 
 .item .val span { font-size: 13px; }
 .pips button { font-size: 15px; }
 .portrait.ph { font-size: 15px; }
-.recap textarea { font-family: var(--body); font-style: italic; font-size: 19px; line-height: 1.65; }
 .catch { font-size: 19px; }
 
 /* numbers stay lining and even so dice totals and stats scan at a glance */
-.sum, .strip b, .step .ctl output, .qty output, .hist b, .odds b, .combat output { font-family: var(--num); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
+.sum, .strip b, .step .ctl output, .qty output, .hist b, .odds b { font-family: var(--num); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; letter-spacing: 0; }
 .sum { font-size: 64px; }
 .sum small { font-family: var(--type); font-size: 16px; text-transform: none; font-weight: 400; }
 
 /* pages: a dropped red initial */
-.card, details.sect, details.case, details.beast, .move, .pb, .tip, .cm, .item, .strip li, .tier, .empty, .confirm, .levelup { border-radius: 3px; }
+.card, details.sect, .move, .pb, .tip, .cm, .item, .strip li, .tier, .empty, .confirm, .levelup { border-radius: 3px; }
 
 details.sect > .body > p:first-child::first-letter, .gsect > .body > p:first-child::first-letter, .dropcap::first-letter { font-family: var(--black); font-weight: 700; float: left; font-size: 3.5em; line-height: .78; padding: .07em .1em 0 0; color: var(--accent); }
 details.sect > .body > p:first-child, .gsect > .body > p:first-child { text-align: left; }
@@ -747,7 +702,6 @@ details.sect > .body > p:first-child, .gsect > .body > p:first-child { text-alig
 @media (max-width: 420px) { .tray { height: 190px; } .dice { gap: 44px; } }
 .tierimg { float: right; width: 84px; height: 84px; object-fit: cover; border-radius: 3px; margin: 0 0 6px 12px; border: 1px solid var(--line); }
 .tier::after { content: ""; display: block; clear: both; }
-.emptyimg { display: block; max-width: 240px; width: 100%; margin: 0 auto 12px; border-radius: 3px; }
 
 .wtop { margin: 8px 0 12px; }
 /* builder steps: eight dots spread edge to edge with their names under them, on one track that fills green as steps are done */
@@ -1182,7 +1136,7 @@ span.mc-out { display: grid; }
 /* ---- corners: every card, accordion, panel and dialog shares one radius ----
    Nested art (thumbnails, portraits in a card) keeps its smaller radius, and
    pills, pips, badges, inputs and the dice keep their own shapes. */
-.card, details.sect, details.case, details.beast, .move, .pb, .tip, .cm,
+.card, details.sect, .move, .pb, .tip, .cm,
 .item, .strip li, .tier, .empty, .confirm, .levelup, .mast.has-banner, .hcdlg, .hero, .portrait,
 .wgroup, .wstat, .witem, .wlist > li:not(.witem):not(.empty), .levelpick { border-radius: var(--radius); }
 .note { border-radius: 0 var(--radius) var(--radius) 0; }
@@ -1209,7 +1163,6 @@ span.mc-out { display: grid; }
 details > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 4px 12px; }
 details > summary::-webkit-details-marker { display: none; }
 details > summary.lbl { display: flex; }
-details.case > summary::after, details.beast > summary::after { margin-left: 0; }
 details > summary::after { content: ""; flex: none; align-self: center; margin-left: auto; width: 9px; height: 9px; border-right: 2px solid var(--accent); border-bottom: 2px solid var(--accent); transform: translateY(-3px) rotate(45deg); transition: transform .2s ease; }
 details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 @media (prefers-reduced-motion: reduce) { details > summary::after { transition: none; } }
@@ -1217,7 +1170,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
    Round controls (pips, swatches, step pills), the underline tabs, the joined
    segmented control and the candles keep their own shape. */
 .btn, .step .ctl button, .prow .ctl button, .item .qty button, .wctl button,
-.clock button, button.chip, .pmove, .wcard { border-radius: var(--radius-btn); }
+button.chip, .pmove, .wcard { border-radius: var(--radius-btn); }
 .chip, button.chip { border-radius: 8px; }   /* every chip on the site, buttons and labels alike */
 
 </style>
@@ -1237,7 +1190,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   <linearGradient id="cn-fi" x2="0" y1="1" y2="0"><stop offset="0" stop-color="#fffbe6"/><stop offset="1" stop-color="#ffe17c"/></linearGradient>
 </defs></svg>
 <div class="texture" aria-hidden="true"></div>
-<div class="texture t2" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true"><svg focusable="false"><defs><filter id="fxrough" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="16" result="b"/><feDisplacementMap in="b" in2="n" scale="46" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="inkworn" x="-6%" y="-10%" width="112%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="11" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.7" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter><filter id="fxrough-s" x="-8%" y="-8%" width="116%" height="116%"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="4" result="n"/><feGaussianBlur in="SourceGraphic" stdDeviation="9" result="b"/><feDisplacementMap in="b" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G"/></filter></defs><rect width="100%" height="100%"/></svg></div>
 <div class="savetoast" id="sync" role="status" aria-live="polite"><svg class="sync-i sync-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><svg class="sync-i sync-bad" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17.5v.5"/></svg><span id="sync-t"></span><button class="btn ghost sm" type="button" id="sync-x" hidden>Close</button></div>
 <div class="restoast" id="restoast" role="dialog" aria-label="Roll result" aria-hidden="true"><button type="button" class="hicon restx" id="res-x" aria-label="Close" data-tip="Close"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="result" aria-live="polite"></div></div>
@@ -1307,8 +1259,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
 <div class="tabrow" role="tablist" aria-label="Journal sections" aria-owns="t-settings">
   <button role="tab" id="t-hunter" aria-controls="p-hunter" aria-selected="true" data-tab="hunter">Hunter</button>
   <button role="tab" id="t-guide" aria-controls="p-guide" aria-selected="false" data-tab="guide">Guide</button>
-  <button role="tab" id="t-bestiary" aria-controls="p-bestiary" aria-selected="false" data-tab="bestiary">Bestiary</button>
-  <button role="tab" id="t-notes" aria-controls="p-notes" aria-selected="false" data-tab="notes">Case files</button>
 </div>
 <div class="tabend">
   <button role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings" aria-label="Settings" data-tip="Settings"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
@@ -1525,7 +1475,7 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
         <h3>Making a mystery</h3>
         <p>Where an idea can come from: an urban legend or folklore monster, a loose end from an earlier mystery, a problem from one of your longer story arcs, a plot borrowed from somewhere else with the details changed, a place you know that would suit a monster, something the hunters want to check out, or the return of a monster, bystander or location from before. Then write the hook (the clue that catches the hunters' attention), create the threats, and set the countdown: what happens if the hunters never come, in six steps (Day, Shadows, Sunset, Dusk, Nightfall, Midnight).</p>
         <h3>Building threats</h3>
-        <p>Pick a type, which sets what it wants, then fill in the details. The Case files tab has room for all of it.</p>
+        <p>Pick a type, which sets what it wants, then fill in the details.</p>
         <p class="lbl">Monsters</p>
         <div class="tw"><table><tbody><tr><td><b>Beast</b></td><td>Runs wild, destroying and killing</td></tr><tr><td><b>Breeder</b></td><td>Gives birth to or brings forth evil</td></tr><tr><td><b>Collector</b></td><td>Steals particular kinds of things</td></tr><tr><td><b>Destroyer</b></td><td>Wants to end the world</td></tr><tr><td><b>Devourer</b></td><td>Consumes people</td></tr><tr><td><b>Executioner</b></td><td>Punishes the guilty</td></tr><tr><td><b>Parasite</b></td><td>Infests, controls and devours</td></tr><tr><td><b>Queen</b></td><td>Possesses and controls</td></tr><tr><td><b>Sorcerer</b></td><td>Seizes unnatural power</td></tr><tr><td><b>Tempter</b></td><td>Lures people into evil deeds</td></tr><tr><td><b>Torturer</b></td><td>Hurts and terrifies</td></tr><tr><td><b>Trickster</b></td><td>Creates chaos</td></tr></tbody></table></div>
         <p class="small">Give it a name, a look and a goal, then its powers, its <b>weakness</b>, and its attacks (a description, usually 3 to 5 harm, a range and any tags). Armor is normally 1 to 2, and it normally takes 8 to 12 harm to kill. Add custom moves for its powers if it needs them.</p>
@@ -1646,29 +1596,6 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
     </div>
   </section>
 
-  <!-- BESTIARY -->
-  <section class="panel" id="p-bestiary" role="tabpanel" aria-labelledby="t-bestiary" hidden>
-    <div class="bar">
-      <button class="btn" id="newbeast" type="button">New entry</button>
-      <input type="search" id="bq" placeholder="Search the bestiary" aria-label="Search the bestiary">
-      <select id="bkind" aria-label="Filter by kind" style="width:auto"></select>
-      <select id="bstat" aria-label="Filter by status" style="width:auto"></select>
-      <span class="muted small" id="beastcount"></span>
-    </div>
-    <div id="beasts"></div>
-    <p class="small muted">Monster, minion, bystander and location types come from your Keeper's mystery-building sheet. Typical combat numbers are the ranges on that sheet.</p>
-  </section>
-
-  <!-- CASE FILES -->
-  <section class="panel" id="p-notes" role="tabpanel" aria-labelledby="t-notes" hidden>
-    <div class="bar">
-      <button class="btn" id="newcase" type="button">New case file</button>
-      <input type="search" id="q" placeholder="Search your notes" aria-label="Search case files">
-      <span class="muted small" id="casecount"></span>
-    </div>
-    <div id="cases"></div>
-  </section>
-
   <!-- SETTINGS -->
   <section class="panel" id="p-settings" role="tabpanel" aria-labelledby="t-settings" hidden>
     <h2 class="sectitle" style="margin-top:0">Settings</h2>
@@ -1774,7 +1701,7 @@ var TIPS = [
   ['Answer the Keeper\'s questions', 'When they ask who you know here, or what your hunter fears, give a real detail. You are building the world with them.'],
   ['Name concrete things', '"I swing the fire axe off the wall" beats "I attack." Specifics give the Keeper something to build on.'],
   ['Stay close to your team', 'Help Out and Protect Someone only work when you are in the scene. Split up on purpose, not by accident.'],
-  ['Write things down', 'Names, clues, the monster\'s weakness, loose ends. The Case files tab is for exactly that.'],
+  ['Write things down', 'Names, clues, the monster\'s weakness, loose ends. Your hunter\'s Notes are for exactly that.'],
   ['Heal between mysteries', 'At the end of a mystery heal 1 harm, or all of it if there was plenty of time. Do not carry wounds into the next case.'],
   ['Level up', 'Five XP is a level. Pick improvements that fit the hunter you are becoming.']
 ];
@@ -1806,19 +1733,14 @@ var GLOSS = [
   ['Weakness', 'What a monster is vulnerable to; it cannot be defeated without it'],
   ['XP', 'Experience points. Mark one on a roll of 6 or less; five is a level']
 ];
-var CLOCK = ['Day', 'Shadows', 'Sunset', 'Dusk', 'Nightfall', 'Midnight'];
 var EOS = ['Did we conclude the current mystery?', 'Did we save someone from certain death (or worse)?', 'Did we learn something new and important about the world?', 'Did we learn something new and important about one of the hunters?'];
 
 /* ---------- state + storage ---------- */
 function uid() { return 'c' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
-function exampleCase() {
-  return { id: uid(), example: true, open: true, title: 'The Hollow Dumpster', date: '', hook: 'Three people vanished behind the same diner. Staff say the dumpster "breathes" after midnight.', threats: 'Something that lives in the alley walls. Leaves wet handprints.', weakness: 'Salt? (guess, ask the librarian)', npcs: 'Dina, the night cook. Saw it, will not talk unless you buy her breakfast.', loose: 'Why only people who worked closing shifts?', log: 'Session 1: found the handprints, talked to Dina.', clock: 2, eos: [true, false, true, false], xpApplied: false };
-}
-function newCase() { var c = exampleCase(); c.example = false; c.title = ''; c.hook = c.threats = c.weakness = c.npcs = c.loose = c.log = ''; c.clock = 0; c.eos = [false, false, false, false]; c.date = new Date().toISOString().slice(0, 10); return c; }
 function defaults() {
-  return { v: 1, tab: 'hunter', hv: 'build', wiz: 0, bkAt: 0, cases: [exampleCase()], bestiary: [exampleBeast()], settings: { fx: true, sound: false, theme: 'dark' }, hold: { n: 0, move: '', asked: [] }, bench: [], dice: 'bone',
+  return { v: 1, tab: 'hunter', hv: 'build', wiz: 0, bkAt: 0, settings: { fx: true, sound: false, theme: 'dark' }, hold: { n: 0, move: '', asked: [] }, bench: [], dice: 'bone',
     roller: { move: 'kick', stat: 'tough', forward: 0, ongoing: 0, other: 0 },
-    sheet: { name: '', pronouns: '', playbook: '', catch: '', look: '', backstory: '', photo: '', crop: { x: 50, y: 30, z: 1 }, notebook: '', bonds: [], custom: [], inventory: [], pbs: {}, stats: { charm: 0, cool: 0, sharp: 0, tough: 0, weird: 0 }, luck: 7, harm: 0, unstable: false, xp: 0, level: 0, adv: {} } };   // adv: the moves marked advanced, by id
+    sheet: { name: '', pronouns: '', playbook: '', catch: '', look: '', backstory: '', photo: '', crop: { x: 50, y: 30, z: 1 }, notebook: '', bonds: [], custom: [], inventory: [], pbs: {}, stats: { charm: 0, cool: 0, sharp: 0, tough: 0, weird: 0 }, luck: 7, harm: 0, unstable: false, xp: 0, level: 0, adv: {}, xpAt: 0, ritAt: 0 } };   // adv: the moves marked advanced, by id. xpAt, ritAt: when the end of a session last marked XP and wrote a note
 }
 var S = defaults();
 function merge(base, saved) {
@@ -1832,7 +1754,7 @@ function merge(base, saved) {
   return base;
 }
 /* A save from an older version of the journal, brought up to date before it is read: the home-made dice become the closest ready-made pair,
-   and the text boxes that were folded into Notes (Level-up picks, Other notes) and a case's old recap are carried across, so nothing anyone wrote is lost.
+   and what was written in places that are gone (Level-up picks, Other notes, the Case files and Bestiary tabs) is carried into Notes, so nothing anyone wrote is lost.
    It must give the same answer every time for the same save, because two devices may each do it to their own copy. */
 function noteFrom(title, text) {
   var ls = String(text).split(/\r?\n/).filter(function (l) { return /\S/.test(l); });
@@ -1844,18 +1766,38 @@ function upSheet(sh) {
   if (add) sh.notebook = (typeof sh.notebook === 'string' ? sh.notebook : '') + add;
   delete sh.moves; delete sh.gear;
 }
+/* Case files and the Bestiary were tabs of their own, shared by all of a player's hunters: they go to the hunter in play. The untouched examples are left behind. */
+function upCases(j) {
+  var add = '', t = function (v) { return typeof v === 'string' || typeof v === 'number' ? String(v).trim() : ''; };
+  var list = function (a) { return Array.isArray(a) ? a.filter(function (x) { return x && typeof x === 'object' && !x.example; }) : []; };
+  var put = function (title, rows) { add += '<h3>' + esc(title) + '</h3>' + rows.map(function (r) {
+    return t(r[1]).split(/\r?\n/).filter(function (l) { return /\S/.test(l); }).map(function (l, i) { return '<p>' + (i ? '' : '<b>' + r[0] + ':</b> ') + esc(l.trim()) + '</p>'; }).join('');
+  }).join(''); };
+  var cases = list(j.cases), at = 0;
+  cases.forEach(function (c) {
+    put('Case: ' + (t(c.title) || 'Untitled mystery'), [['Date', c.date], ['Hook and clues', c.hook], ['Monster and threats', c.threats], ['Weakness', c.weakness], ['Bystanders', c.npcs], ['Loose ends', c.loose], ['What happened', c.log], ['Previously on', c.recap]]);
+    if (c.xpApplied) at = Math.max(at, +c.xpAt || 0);
+  });
+  list(j.bestiary).forEach(function (b) {
+    var from = cases.filter(function (c) { return c.id === b.caseId; })[0];
+    put((t(b.kind) || 'Monster') + ': ' + (t(b.name) || 'Unnamed'), [['Type', b.motiv], ['Status', b.status === 'Unknown' ? '' : b.status], ['Case', from && from.title], ['Powers', b.powers], ['Weakness', b.weak],
+      ['In a fight', t(b.attack) + ' harm, ' + t(b.armor) + ' armor, ' + t(b.taken) + ' of ' + t(b.cap) + ' harm taken'], ['Notes', b.notes]]);
+  });
+  delete j.cases; delete j.bestiary;
+  if (!add) return;
+  if (!j.sheet || typeof j.sheet !== 'object') j.sheet = {};
+  j.sheet.notebook = (typeof j.sheet.notebook === 'string' ? j.sheet.notebook : '') + add;
+  if (at) j.sheet.xpAt = at;
+}
 function upSave(raw) {
   var j = clone(raw);
   if (!j || typeof j !== 'object') return j;
   if (j.dice && typeof j.dice === 'object') j.dice = diceWas(j.dice);
   upSheet(j.sheet);
   if (Array.isArray(j.bench)) j.bench.forEach(function (e) { if (e && typeof e === 'object') upSheet(e.sheet); });
-  if (Array.isArray(j.cases)) j.cases.forEach(function (c) {
-    if (!c || typeof c !== 'object') return;
-    if (typeof c.recap === 'string' && /\S/.test(c.recap)) c.log = (c.log ? String(c.log).replace(/\s+$/, '') + '\n\n' : '') + 'Previously on: ' + c.recap.trim();
-    delete c.recap;
-  });
+  upCases(j);
   if (j.tab === 'tips') j.tab = 'guide';
+  if (j.tab === 'bestiary' || j.tab === 'notes') j.tab = 'hunter';
   if (j.hv === 'page') j.hv = 'sheet';
   return j;
 }
@@ -1939,7 +1881,7 @@ $('#logout').addEventListener('click', function (e) {
 window.__journal = { S: function () { return S; }, levelDone: levelDone, scheduleSave: scheduleSave, fxPlay: function (k) { fxPlay(k); } };
 
 /* ---------- tabs ---------- */
-var TABS = ['hunter', 'guide', 'bestiary', 'notes', 'settings'];
+var TABS = ['hunter', 'guide', 'settings'];
 /* Play and the Roller were tabs of their own; old links and saves land on Hunter's Play view. Tips is now a part of the Guide. */
 function tabOK(h) { return TABS.indexOf(h) >= 0 || h === 'play' || h === 'roll' || h === 'tips'; }
 function showTab(name, fromHash) {
@@ -3250,7 +3192,7 @@ function photoMsg(t) { $('#photomsg').textContent = t || ''; }
 
 /* ---------- play screen ---------- */
 var play = { wantOpen: false, wantIx: -1, msg: '', wound: 0, want: '' };
-var rit = { open: false, caseId: '', eos: [false, false, false, false], heal: 'none', clear: true, done: null };   // the end-of-session panel; nothing it holds is saved
+var rit = { open: false, eos: [false, false, false, false], heal: 'none', clear: true, done: null };   // the end-of-session panel; nothing it holds is saved
 /* what a new player says they want to do: the move that covers it, or a line of advice when no move does */
 var WANTS = [
   ['fight something', 'kick'], ['shield someone from harm', 'prot'], ['do something risky, or keep my nerve', 'act'], ['sneak, run, climb or dodge', 'act'],
@@ -3305,7 +3247,7 @@ document.addEventListener('keydown', function (e) {
 });
 /* Selects on the Sheet keep their native element (values, data-bind and change handlers stay as they are),
    but open a hand-drawn list styled like the Play dropdown instead of the browser's own. */
-var DDSCOPE = '#hv-sheet select, #wiz select, #czopts select, #invdlg select, #retdlg select, #p-bestiary select, #p-notes select', dd = { sel: null, el: null, ix: -1 };
+var DDSCOPE = '#hv-sheet select, #wiz select, #czopts select, #invdlg select, #retdlg select', dd = { sel: null, el: null, ix: -1 };
 function ddClose(back) {
   if (!dd.el) return;
   dd.el.remove(); dd.sel.setAttribute('aria-expanded', 'false');
@@ -3517,33 +3459,25 @@ function renderPlay() {
 })();
 
 /* ---------- end of the session: a short guided panel on Play ---------- */
-/* It opens in place of the moves column and changes nothing until Finish. Then: XP is marked (once per case per session), harm is healed if chosen,
-   the roller's bonuses and hold are cleared, and a few lines about tonight are added to the chosen case's log. */
+/* It opens in place of the moves column and changes nothing until Finish. Then: XP is marked (once a night for each hunter), harm is healed if chosen,
+   the roller's bonuses and hold are cleared, and a few lines about tonight are added to the hunter's Notes. */
 function localDate() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
-function ritCase() { return S.cases.filter(function (c) { return c.id === rit.caseId; })[0] || null; }
-/* XP was already added to this case tonight (in the last twelve hours), by Finish or by the case file's own button */
 var TONIGHT = 12 * 36e5;
-function ritApplied(c) { return !!(c && c.xpApplied && Date.now() - (+c.xpAt || 0) < TONIGHT); }
-function ritXp() { return ritApplied(ritCase()) ? 0 : eosXp({ eos: rit.eos }); }
-function ritPick(id) {
-  var c, none = [false, false, false, false];
-  rit.caseId = id; c = ritCase();
-  rit.eos = !c || (c.xpApplied && !ritApplied(c)) ? none : [0, 1, 2, 3].map(function (i) { return !!(c.eos && c.eos[i]); });   // answers left over from an earlier session do not carry over
-}
+function ritApplied() { return Date.now() - (+S.sheet.xpAt || 0) < TONIGHT; }   // this hunter already got tonight's XP
+function ritXp() { var n = rit.eos.filter(Boolean).length; return ritApplied() ? 0 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }
 function ritOpen(cont) {   // cont: the session is to be continued, so forward, ongoing and hold are left alone unless the player says otherwise
-  var first = S.cases.filter(function (c) { return !c.example; })[0];
-  rit.open = true; rit.done = null; rit.heal = 'none'; rit.clear = cont !== true; ritPick(first ? first.id : '');
+  rit.open = true; rit.done = null; rit.heal = 'none'; rit.clear = cont !== true; rit.eos = [false, false, false, false];
   renderPlay();
   var h = $('#rit-h'); if (h) { h.focus(); h.scrollIntoView({ block: 'start' }); }
 }
 function ritClose() { rit.open = false; rit.done = null; renderPlay(); }
 function ritPlan() {
-  var sh = S.sheet, c = ritCase(), xp = ritXp(), bits = [];
-  bits.push(xp ? 'mark ' + xp + ' XP (you have ' + sh.xp + ')' : ritApplied(c) ? 'leave XP alone (already added for this case tonight)' : 'mark no XP');
+  var sh = S.sheet, xp = ritXp(), bits = [];
+  bits.push(xp ? 'mark ' + xp + ' XP (you have ' + sh.xp + ')' : ritApplied() ? 'leave XP alone (already added tonight)' : 'mark no XP');
   if (sh.harm > 0 && rit.heal === 'one') bits.push('heal 1 harm');
   if (sh.harm > 0 && rit.heal === 'all') bits.push('heal all harm');
   if (rit.clear) bits.push('clear forward, ongoing, other and hold');
-  bits.push(c ? 'write tonight into "' + (c.title || 'Untitled mystery') + '"' : 'write no log (no case chosen)');
+  bits.push('add a line about tonight to your Notes');
   return 'Finish will ' + bits.join(', ') + '.';
 }
 function ritualHTML() {
@@ -3556,40 +3490,38 @@ function ritualHTML() {
       bkNudge('Session over. Save what happened tonight.') +
       '<div class="actions"><button class="btn" type="button" data-rit="close">Close</button></div></div>';
   }
-  var xp = ritXp(), c = ritCase();
-  var cases = '<option value="">No case: write no log</option>' + S.cases.map(function (k) { return '<option value="' + esc(k.id) + '"' + (k.id === rit.caseId ? ' selected' : '') + '>' + esc(k.title || 'Untitled mystery') + (k.example ? ' (example)' : '') + '</option>'; }).join('');
+  var xp = ritXp();
   var qs = EOS.map(function (q, i) { return '<label><input type="checkbox" data-riteos="' + i + '"' + (rit.eos[i] ? ' checked' : '') + '><span>' + esc(q) + '</span></label>'; }).join('');
   var hurt = sh.harm > 0, heal = function (v, label) { return '<label><input type="radio" name="ritheal" value="' + v + '"' + (rit.heal === v ? ' checked' : '') + (hurt || v === 'none' ? '' : ' disabled') + '><span>' + label + '</span></label>'; };
   return '<div class="card ritual"><h3 id="rit-h" tabindex="-1">End the session</h3>' +
-    '<p class="small muted">Answer the Keeper\'s four questions, collect your XP, heal if the mystery is over, and write tonight into your case file. Nothing changes until you press Finish.</p>' +
-    '<div><label class="lbl" for="rit-case">1. Which case was this?</label><select id="rit-case">' + cases + '</select></div>' +
-    '<div style="margin-top:14px"><span class="lbl">2. The Keeper\'s four questions</span><div class="eos">' + qs + '</div></div>' +
-    '<div style="margin-top:14px"><span class="lbl">3. Experience</span><p style="margin:0">' + (ritApplied(c) ? 'XP for this case is already on your sheet tonight.' : 'XP to mark: <b>' + xp + '</b>. One or two yes answers is 1 XP, three or four is 2.') + '</p></div>' +
-    '<div style="margin-top:14px"><span class="lbl">4. Healing</span><p class="small muted" style="margin:0 0 6px">Healing is for when a mystery ends. ' + (hurt ? 'You have ' + sh.harm + ' harm.' : 'You are unhurt.') + '</p><div class="eos">' +
+    '<p class="small muted">Answer the Keeper\'s four questions, collect your XP, heal if the mystery is over, and add a line about tonight to your Notes. Nothing changes until you press Finish.</p>' +
+    '<div><span class="lbl">1. The Keeper\'s four questions</span><div class="eos">' + qs + '</div></div>' +
+    '<div style="margin-top:14px"><span class="lbl">2. Experience</span><p style="margin:0">' + (ritApplied() ? 'Tonight\'s XP is already on your sheet.' : 'XP to mark: <b>' + xp + '</b>. One or two yes answers is 1 XP, three or four is 2.') + '</p></div>' +
+    '<div style="margin-top:14px"><span class="lbl">3. Healing</span><p class="small muted" style="margin:0 0 6px">Healing is for when a mystery ends. ' + (hurt ? 'You have ' + sh.harm + ' harm.' : 'You are unhurt.') + '</p><div class="eos">' +
       heal('none', 'Not now') + heal('one', 'No chance to rest: heal 1 harm') + heal('all', 'Plenty of time: heal all harm') + '</div></div>' +
-    '<div style="margin-top:14px"><span class="lbl">5. Clean up</span><div class="eos"><label><input type="checkbox" id="rit-clear"' + (rit.clear ? ' checked' : '') + '><span>Clear forward, ongoing, other and any hold</span></label></div></div>' +
+    '<div style="margin-top:14px"><span class="lbl">4. Clean up</span><div class="eos"><label><input type="checkbox" id="rit-clear"' + (rit.clear ? ' checked' : '') + '><span>Clear forward, ongoing, other and any hold</span></label></div></div>' +
     '<p class="note" id="rit-plan" style="margin-top:14px">' + esc(ritPlan()) + '</p>' +
     '<div class="actions"><button class="btn" type="button" data-rit="finish">Finish the session</button><button class="btn ghost" type="button" data-rit="cancel">Cancel</button></div></div>';
 }
 function ritFinish() {
-  var sh = S.sheet, R = S.roller, c = ritCase(), xp = ritXp(), did = [], yes;
+  var sh = S.sheet, R = S.roller, xp = ritXp(), did = [], yes;
   var asked = EOS.filter(function (q, i) { return rit.eos[i]; });
-  if (xp) { sh.xp = Math.min(sh.xp + xp, 9); did.push('Marked ' + xp + ' XP.'); }
+  if (xp) { sh.xp = Math.min(sh.xp + xp, 9); sh.xpAt = Date.now(); did.push('Marked ' + xp + ' XP.'); }
   if (sh.harm > 0 && rit.heal === 'one') { sh.harm = Math.max(0, sh.harm - 1); if (sh.harm < 4) sh.unstable = false; did.push('Healed 1 harm.'); }
   if (sh.harm > 0 && rit.heal === 'all') { sh.harm = 0; sh.unstable = false; did.push('Healed all harm.'); }
   var changed = did.length > 0;
   if (rit.clear) { R.forward = 0; R.ongoing = 0; R.other = 0; S.hold = { n: 0, move: '', asked: [] }; did.push('Cleared forward, ongoing, other and hold.'); }
-  var head = 'Session ended ' + localDate() + (String(sh.name || '').trim() ? ' (' + String(sh.name).trim() + ')' : '') + '.';
+  var head = 'Session ended ' + localDate();
   yes = asked.length ? 'Yes to: ' + asked.map(function (q) { return q.replace(/^Did we /, '').replace(/\?$/, ''); }).join('; ') + '.' : 'No yes answers to the end-of-session questions.';
-  var text = [head, yes, did.join(' ')].filter(Boolean).join('\n');
-  var again = !!c && Date.now() - (+c.ritAt || 0) < TONIGHT && !changed;   // tonight was already written into the case, and Finish marked and healed nothing this time
-  if (c && !again) {
-    if (!ritApplied(c)) { c.eos = rit.eos.slice(); if (xp) { c.xpApplied = true; c.xpAt = Date.now(); } }
-    c.ritAt = Date.now(); c.example = false; c.log = (String(c.log || '').replace(/\s+$/, '') + (c.log ? '\n\n' : '') + text);
+  var rows = [yes, did.join(' ')].filter(Boolean), text = [head].concat(rows).join('\n');
+  var again = Date.now() - (+sh.ritAt || 0) < TONIGHT && !changed;   // tonight is already in Notes, and Finish marked and healed nothing this time
+  if (!again) {
+    nbFlush(); sh.ritAt = Date.now();
+    sh.notebook = nbClean((sh.notebook || '') + '<h3>' + head + '</h3>' + rows.map(function (r) { return '<p>' + esc(r) + '</p>'; }).join('')); if (nb.open) nbLoad();
   }
   play.wound = 0; play.msg = '';
-  rit.done = { line: !c ? 'No case was chosen, so nothing was written to a case file.' : again ? 'Nothing new to write: tonight is already in "' + (c.title || 'Untitled mystery') + '".' : 'Written into "' + (c.title || 'Untitled mystery') + '".', text: text };
-  renderSheet(); renderRoller(); renderPlay(); renderCases(); scheduleSave();
+  rit.done = { line: again ? 'Nothing new to write: tonight is already in your Notes.' : 'Added to your Notes.', text: text };
+  renderSheet(); renderRoller(); renderPlay(); scheduleSave();
   var h = $('#rit-h'); if (h) { h.focus(); h.scrollIntoView({ block: 'start' }); }
 }
 (function ritEvents() {
@@ -3608,8 +3540,7 @@ function ritFinish() {
   });
   host.addEventListener('change', function (e) {
     var t = e.target, back;   // back: how to find the same control again, because the panel redraws
-    if (t.id === 'rit-case') { ritPick(t.value); back = '#rit-case'; }
-    else if (t.dataset && t.dataset.riteos != null) { rit.eos[+t.dataset.riteos] = t.checked; back = '[data-riteos="' + t.dataset.riteos + '"]'; }
+    if (t.dataset && t.dataset.riteos != null) { rit.eos[+t.dataset.riteos] = t.checked; back = '[data-riteos="' + t.dataset.riteos + '"]'; }
     else if (t.name === 'ritheal') { rit.heal = t.value; back = 'input[name="ritheal"][value="' + t.value + '"]'; }
     else if (t.id === 'rit-clear') { rit.clear = t.checked; back = '#rit-clear'; }
     else return;
@@ -3621,7 +3552,7 @@ function ritFinish() {
 /* ---------- more than one hunter ---------- */
 /* The hunter in play is always S.sheet and S.hold, so nothing else in the page has to know there can be more. Spare hunters sit on S.bench as
    { id, sheet, hold, parked, ended }, where ended is null or { how, note, date } for a hunter who died, retired or was lost.
-   Per hunter: the sheet and the hold. Per player, and left alone when hunters change: dice, settings, cases, bestiary, backups. */
+   Per hunter: the sheet and the hold. Per player, and left alone when hunters change: dice, settings, backups. */
 var hn = { list: false, del: '' };
 function clone(o) { return JSON.parse(JSON.stringify(o)); }
 /* a bench entry made from the hunter in play: a copy, so the swap can never lose anything */
@@ -3989,65 +3920,6 @@ $('#invundo').addEventListener('click', function (e) {
   removed = null; $('#invundo').textContent = ''; renderInv(); scheduleSave();
 });
 
-/* ---------- case files ---------- */
-function eosXp(c) { var n = c.eos.filter(Boolean).length; return n >= 3 ? 2 : n >= 1 ? 1 : 0; }
-function caseHTML(c, idx, total) {
-  var no = 'Case ' + (total - idx);
-  var clock = CLOCK.map(function (n, i) { return '<button type="button" data-clock="' + (i + 1) + '" aria-pressed="' + (c.clock >= i + 1) + '">' + n + '</button>'; }).join('');
-  var eos = EOS.map(function (q, i) { return '<label class="switch eosrow"><span>' + esc(q) + '</span><input type="checkbox" role="switch" data-eos="' + i + '"' + (c.eos[i] ? ' checked' : '') + '></label>'; }).join('');
-  var xp = eosXp(c);
-  function ta(f, label, ph) { return '<div><label class="lbl" for="' + c.id + f + '">' + label + '</label><textarea id="' + c.id + f + '" data-f="' + f + '" placeholder="' + esc(ph) + '">' + esc(c[f]) + '</textarea></div>'; }
-  return '<details class="case" data-id="' + c.id + '"' + (c.open ? ' open' : '') + '><summary><span class="no">' + no + '</span><span class="ttl">' + esc(c.title || 'Untitled mystery') + '</span>' + (c.example ? '<span class="example">Example</span>' : '') + '<span class="meta">' + (c.date ? esc(c.date) + ' · ' : '') + esc(c.clock ? CLOCK[c.clock - 1] : 'Day not started') + '</span></summary><div class="cbody">' +
-    '<div class="cols"><div><label class="lbl" for="' + c.id + 't">Mystery</label><input type="text" id="' + c.id + 't" data-f="title" value="' + esc(c.title) + '" placeholder="Name this case"></div><div><label class="lbl" for="' + c.id + 'd">Date played</label><input type="date" id="' + c.id + 'd" data-f="date" value="' + esc(c.date) + '"></div></div>' +
-    ta('hook', 'Hook and clues', 'What pulled us in? What have we found?') +
-    '<div class="cols">' + ta('threats', 'Monster and threats', 'What is it? Minions? Where does it hide?') + '<div><label class="lbl" for="' + c.id + 'w">Weakness</label><input type="text" id="' + c.id + 'w" data-f="weakness" value="' + esc(c.weakness) + '" placeholder="What hurts it? Guesses count">' + '<p class="small muted" style="margin:6px 0 0">Monsters can not be defeated until you use this. Ask with Investigate a Mystery.</p></div></div>' +
-    '<div class="cols">' + ta('npcs', 'Bystanders and NPCs', 'Names, what they know, what they want') + ta('loose', 'Loose ends and theories', 'Questions we still have') + '</div>' +
-    ta('log', 'Session log', 'What happened, in order') +
-    '<div><span class="lbl">The clock (how far the mystery has gone)</span><div class="clock">' + clock + '</div></div>' +
-    '<div><span class="lbl">End of session</span><div class="eos">' + eos + '</div><div class="actions" style="align-items:center"><span>XP for this session: <b>' + xp + '</b></span><button class="btn sm" type="button" data-applyxp ' + (c.xpApplied || !xp ? 'disabled' : '') + '>' + (c.xpApplied ? 'Added to my sheet' : 'Add to my sheet') + '</button></div>' + '</div>' +
-    '<div class="actions">' + ib('plus', 'Add a monster to the Bestiary', 'data-tobest') + '' + ib('trash', 'Delete this case', 'data-del') + '</div></div></details>';
-}
-function renderCases() {
-  var q = $('#q').value.trim().toLowerCase();
-  var list = S.cases.filter(function (c) { return !q || [c.title, c.hook, c.threats, c.weakness, c.npcs, c.loose, c.log].join(' ').toLowerCase().indexOf(q) >= 0; });
-  $('#casecount').textContent = S.cases.length + (S.cases.length === 1 ? ' case file' : ' case files');
-  if (!list.length) { $('#cases').innerHTML = '<div class="empty">' + artImg('empty-cases', 'emptyimg') + (S.cases.length ? 'No notes match that search.' : 'No case files yet. Start one when your Keeper opens a new mystery.') + '</div>'; return; }
-  $('#cases').innerHTML = list.map(function (c) { return caseHTML(c, S.cases.indexOf(c), S.cases.length); }).join('');
-}
-function caseOf(el) { var d = el.closest('details.case'); if (!d) return null; return S.cases.filter(function (c) { return c.id === d.dataset.id; })[0]; }
-function rerenderCase(c) { var d = $('details.case[data-id="' + c.id + '"]'); if (!d) return; var idx = S.cases.indexOf(c); var tmp = document.createElement('div'); tmp.innerHTML = caseHTML(c, idx, S.cases.length); d.replaceWith(tmp.firstChild); }
-$('#newcase').addEventListener('click', function () { var c = newCase(); c.open = true; S.cases.unshift(c); $('#q').value = ''; renderCases(); scheduleSave(); var t = $('details.case[data-id="' + c.id + '"] input[data-f="title"]'); if (t) t.focus(); });
-$('#q').addEventListener('input', renderCases);
-$('#cases').addEventListener('input', function (e) {
-  var c = caseOf(e.target), f = e.target.dataset.f; if (!c || !f) return;
-  c[f] = e.target.value; c.example = false;
-  if (f === 'title') { var s = e.target.closest('details').querySelector('.ttl'); s.textContent = c.title || 'Untitled mystery'; }
-  scheduleSave();
-});
-$('#cases').addEventListener('change', function (e) {
-  var c = caseOf(e.target); if (!c) return;
-  if (e.target.dataset.eos != null) { c.eos[+e.target.dataset.eos] = e.target.checked; c.xpApplied = false; rerenderCase(c); scheduleSave(); }
-});
-$('#cases').addEventListener('toggle', function (e) { var c = caseOf(e.target); if (c && e.target.tagName === 'DETAILS') { c.open = e.target.open; scheduleSave(); } }, true);
-var delArm = null;
-$('#cases').addEventListener('click', function (e) {
-  var c = caseOf(e.target); if (!c) return;
-  if (e.target.hasAttribute('data-tobest')) {
-    var first = String(c.threats || '').split(/[.\n]/)[0].trim().slice(0, 60), tb = e.target;
-    S.bestiary.unshift(newBeast({ name: first || ((c.title || 'This case') + ' monster'), powers: c.threats || '', weak: c.weakness || '', caseId: c.example ? 'example' : c.id, status: c.weakness ? 'Weakness found' : 'Unknown' }));
-    renderBeasts(); scheduleSave(); tb.textContent = 'Added. See the Bestiary tab';
-    setTimeout(function () { if (tb.isConnected) tb.textContent = 'Add a monster to the Bestiary'; }, 2500);
-    return;
-  }
-  var ck = e.target.closest('[data-clock]');
-  if (ck) { var v = +ck.dataset.clock; c.clock = c.clock === v ? v - 1 : v; rerenderCase(c); scheduleSave(); return; }
-  if (e.target.hasAttribute('data-applyxp')) { c.xpApplied = true; c.xpAt = Date.now(); S.sheet.xp = Math.min(S.sheet.xp + eosXp(c), 9); renderSheet(); rerenderCase(c); scheduleSave(); return; }
-  if (e.target.hasAttribute('data-del')) {
-    if (delArm === c.id) { S.cases = S.cases.filter(function (x) { return x.id !== c.id; }); delArm = null; renderCases(); scheduleSave(); }
-    else { delArm = c.id; var t = e.target; t.classList.remove('ib'); t.textContent = 'Press again to delete'; setTimeout(function () { if (delArm === c.id) { delArm = null; if (t.isConnected) { t.classList.add('ib'); t.innerHTML = ICO.trash; } } }, 3000); }
-  }
-});
-
 /* ---------- custom playbook moves ---------- */
 function syncCustom() {
   Object.keys(BYID).forEach(function (k) { if (BYID[k].custom) delete BYID[k]; });
@@ -4171,81 +4043,6 @@ $('#bonds').addEventListener('click', function (e) {
   if (!e.target.hasAttribute('data-rmb')) return;
   var b = bondOf(e.target); if (!b) return;
   S.sheet.bonds = S.sheet.bonds.filter(function (x) { return x !== b; }); renderBonds(); scheduleSave();
-});
-
-/* ---------- bestiary ---------- */
-var KINDS = ['Monster', 'Minion', 'Bystander', 'Location'];
-var MOTIV = { Monster: ['Beast', 'Devourer', 'Tempter', 'Trickster', 'Parasite'], Minion: ['Brute', 'Cultist', 'Scout', 'Thief'], Bystander: ['Busybody', 'Detective', 'Gossip', 'Innocent', 'Skeptic', 'Victim', 'Witness'], Location: ['Den', 'Fortress', 'Lab', 'Maze', 'Wilds'] };
-var MDESC = { Beast: 'run wild', Devourer: 'consume people', Tempter: 'tempt people into evil deeds', Trickster: 'create chaos', Parasite: 'infest and control', Brute: 'intimidate and attack', Cultist: 'save their own skin', Scout: 'stalk and report', Thief: 'steal for the monster', Den: 'harbor monsters', Fortress: 'deny entry', Lab: 'create weirdness', Maze: 'confuse and separate', Wilds: 'contain hidden secrets' };
-var TYPICAL = { Monster: 'Typical monster: attacks 3-5 harm, 1-2 armor, 8-12 harm capacity.', Minion: 'Typical minion: attacks 2-4 harm, 0-1 armor, 5-10 harm capacity.' };
-var BSTAT = ['Unknown', 'Tracking', 'Weakness found', 'Cornered', 'Defeated', 'Escaped'];
-function newBeast(o) { var b = { id: uid(), name: '', kind: 'Monster', motiv: '', status: 'Unknown', powers: '', weak: '', attack: 3, armor: 1, cap: 8, taken: 0, caseId: '', notes: '', open: true, example: false }; for (var k in o) b[k] = o[k]; return b; }
-function exampleBeast() { return newBeast({ example: true, open: true, name: 'The Alley Thing', kind: 'Monster', motiv: 'Devourer', status: 'Tracking', powers: 'Lives inside the alley walls. Leaves wet handprints. Takes people who worked the closing shift.', weak: 'Salt? (a guess, ask the librarian)', attack: 3, armor: 1, cap: 9, taken: 0, caseId: 'example', notes: 'Example entry. Edit it or delete it.' }); }
-function beastCase(b) { if (!b.caseId) return null; if (b.caseId === 'example') return S.cases.filter(function (c) { return c.example; })[0] || null; return S.cases.filter(function (c) { return c.id === b.caseId; })[0] || null; }
-function beastHTML(b) {
-  var combat = b.kind === 'Monster' || b.kind === 'Minion';
-  var motOpts = '<option value="">Not sure yet</option>' + (MOTIV[b.kind] || []).map(function (m) { return '<option value="' + m + '"' + (b.motiv === m ? ' selected' : '') + '>' + m + (MDESC[m] ? ' (' + MDESC[m] + ')' : '') + '</option>'; }).join('');
-  if (b.motiv && (MOTIV[b.kind] || []).indexOf(b.motiv) < 0) motOpts += '<option value="' + esc(b.motiv) + '" selected>' + esc(b.motiv) + '</option>';
-  var kindOpts = KINDS.map(function (k) { return '<option' + (b.kind === k ? ' selected' : '') + '>' + k + '</option>'; }).join('');
-  var stOpts = BSTAT.map(function (s) { return '<option' + (b.status === s ? ' selected' : '') + '>' + s + '</option>'; }).join('');
-  var cs = beastCase(b);
-  var caseOpts = '<option value="">No case</option>' + S.cases.map(function (c) { var id = c.example ? 'example' : c.id; return '<option value="' + c.id + '"' + (cs === c ? ' selected' : '') + '>' + esc(c.title || 'Untitled mystery') + '</option>'; }).join('');
-  var pw = { Monster: ['Powers', 'What can it do? Abilities, tells, what it leaves behind'], Minion: ['What they do', 'Who they serve, how they act'], Bystander: ['What they know and want', 'Their angle on the mystery'], Location: ['What it does', 'What happens here, what the place wants'] }[b.kind];
-  var pct = b.cap > 0 ? Math.min(100, Math.round(b.taken / b.cap * 100)) : 0;
-  var cb = combat ? '<div><div class="combat"><div><label class="lbl">Attack harm</label><input type="number" data-bf="attack" min="0" max="30" value="' + esc(b.attack) + '" inputmode="numeric"></div><div><label class="lbl">Armor</label><input type="number" data-bf="armor" min="0" max="30" value="' + esc(b.armor) + '" inputmode="numeric"></div><div><label class="lbl">Harm capacity</label><input type="number" data-bf="cap" min="0" max="60" value="' + esc(b.cap) + '" inputmode="numeric"></div><div><span class="lbl">Harm taken</span><span class="step"><span class="ctl"><button type="button" data-taken="-1" aria-label="Less harm taken"><span class="i i-minus" aria-hidden="true"></span></button><output>' + b.taken + '</output><button type="button" data-taken="1" aria-label="More harm taken"><span class="i i-plus" aria-hidden="true"></span></button></span></span></div></div><div class="hbar" style="margin-top:10px" role="img" aria-label="Harm taken ' + b.taken + ' of ' + b.cap + '"><span style="width:' + pct + '%"></span></div><p class="hint" style="margin-top:6px">' + TYPICAL[b.kind] + ' Armor lowers the harm each hit does. It cannot be defeated until you use its weakness.</p></div>' : '';
-  var wk = b.kind === 'Monster' ? '<div><label class="lbl" for="' + b.id + 'w">Weakness</label><input type="text" id="' + b.id + 'w" data-bf="weak" value="' + esc(b.weak) + '" placeholder="What hurts it? Guesses count" autocomplete="off"></div>' : '';
-  return '<details class="beast" data-bid2="' + b.id + '"' + (b.open ? ' open' : '') + '><summary><span class="no">' + esc(b.kind) + '</span><span class="ttl">' + esc(b.name || 'Unnamed') + '</span>' + (b.example ? '<span class="example">Example</span>' : '') + '<span class="st s-' + esc(b.status.split(' ')[0]) + '">' + esc(b.status) + '</span><span class="meta">' + esc(b.motiv || '') + (cs ? (b.motiv ? ' · ' : '') + esc(cs.title || 'Untitled mystery') : '') + '</span></summary><div class="cbody">' +
-    '<div class="cols"><div><label class="lbl" for="' + b.id + 'n">Name</label><input type="text" id="' + b.id + 'n" data-bf="name" value="' + esc(b.name) + '" placeholder="What are people calling it?" autocomplete="off"></div><div><label class="lbl">Kind</label><select data-bf="kind">' + kindOpts + '</select></div></div>' +
-    '<div class="cols"><div><label class="lbl">Motivation</label><select data-bf="motiv">' + motOpts + '</select></div><div><label class="lbl">Status</label><select data-bf="status">' + stOpts + '</select></div><div><label class="lbl">Case</label><select data-bf="caseId">' + caseOpts + '</select></div></div>' +
-    cb + '<div><label class="lbl" for="' + b.id + 'p">' + pw[0] + '</label><textarea id="' + b.id + 'p" data-bf="powers" placeholder="' + esc(pw[1]) + '">' + esc(b.powers) + '</textarea></div>' + wk +
-    '<div><label class="lbl" for="' + b.id + 'o">Notes</label><textarea id="' + b.id + 'o" data-bf="notes" placeholder="Sightings, quotes, theories">' + esc(b.notes) + '</textarea></div>' +
-    '<div class="actions">' + ib('trash', 'Delete this entry', 'data-delbeast') + '</div></div></details>';
-}
-function renderBeastFilters() {
-  var k = $('#bkind'), s = $('#bstat');
-  if (!k.options.length) { k.innerHTML = '<option value="">All kinds</option>' + KINDS.map(function (x) { return '<option>' + x + '</option>'; }).join(''); }
-  if (!s.options.length) { s.innerHTML = '<option value="">Any status</option>' + BSTAT.map(function (x) { return '<option>' + x + '</option>'; }).join(''); }
-}
-function renderBeasts() {
-  renderBeastFilters();
-  var q = $('#bq').value.trim().toLowerCase(), k = $('#bkind').value, st = $('#bstat').value;
-  var list = S.bestiary.filter(function (b) {
-    if (k && b.kind !== k) return false; if (st && b.status !== st) return false;
-    return !q || [b.name, b.kind, b.motiv, b.status, b.powers, b.weak, b.notes].join(' ').toLowerCase().indexOf(q) >= 0;
-  });
-  $('#beastcount').textContent = S.bestiary.length + (S.bestiary.length === 1 ? ' entry' : ' entries');
-  if (!list.length) { $('#beasts').innerHTML = '<div class="empty">' + artImg('empty-bestiary', 'emptyimg') + (S.bestiary.length ? 'Nothing matches that filter.' : 'Nothing in the bestiary yet. Add what you learn: what it is, what it wants, and what hurts it.') + '</div>'; return; }
-  $('#beasts').innerHTML = list.map(beastHTML).join('');
-}
-function beastOf(el) { var d = el.closest('details.beast'); if (!d) return null; return S.bestiary.filter(function (b) { return b.id === d.dataset.bid2; })[0]; }
-function rerenderBeast(b) { var d = $('details.beast[data-bid2="' + b.id + '"]'); if (!d) return; var t = document.createElement('div'); t.innerHTML = beastHTML(b); d.replaceWith(t.firstChild); }
-$('#newbeast').addEventListener('click', function () { var b = newBeast({}); S.bestiary.unshift(b); $('#bq').value = ''; $('#bkind').value = ''; $('#bstat').value = ''; renderBeasts(); scheduleSave(); var t = $('details.beast[data-bid2="' + b.id + '"] input[data-bf="name"]'); if (t) t.focus(); });
-['bq', 'bkind', 'bstat'].forEach(function (id) { $('#' + id).addEventListener(id === 'bq' ? 'input' : 'change', renderBeasts); });
-$('#beasts').addEventListener('input', function (e) {
-  var b = beastOf(e.target), f = e.target.dataset.bf; if (!b || !f || e.target.tagName === 'SELECT') return;
-  var v = e.target.value;
-  if (f === 'attack' || f === 'armor' || f === 'cap') v = clamp(parseInt(v, 10) || 0, 0, f === 'cap' ? 60 : 30);
-  b[f] = v; b.example = false;
-  if (f === 'name') e.target.closest('details').querySelector('.ttl').textContent = b.name || 'Unnamed';
-  if (f === 'cap') { b.taken = Math.min(b.taken, b.cap); }
-  scheduleSave();
-});
-$('#beasts').addEventListener('change', function (e) {
-  var b = beastOf(e.target), f = e.target.dataset.bf; if (!b || !f || e.target.tagName !== 'SELECT') return;
-  b[f] = e.target.value; b.example = false;
-  if (f === 'kind') { if ((MOTIV[b.kind] || []).indexOf(b.motiv) < 0) b.motiv = ''; if (b.kind === 'Minion' && b.cap === 8) b.cap = 6; }
-  rerenderBeast(b); scheduleSave();
-});
-$('#beasts').addEventListener('toggle', function (e) { var b = beastOf(e.target); if (b && e.target.tagName === 'DETAILS') { b.open = e.target.open; scheduleSave(); } }, true);
-var delBeast = null;
-$('#beasts').addEventListener('click', function (e) {
-  var b = beastOf(e.target); if (!b) return;
-  var tk = e.target.closest('[data-taken]');
-  if (tk) { b.taken = clamp(b.taken + +tk.dataset.taken, 0, Math.max(b.cap, 1) + 20); b.example = false; rerenderBeast(b); scheduleSave(); return; }
-  if (e.target.hasAttribute('data-delbeast')) {
-    if (delBeast === b.id) { S.bestiary = S.bestiary.filter(function (x) { return x !== b; }); delBeast = null; renderBeasts(); scheduleSave(); }
-    else { delBeast = b.id; var t = e.target; t.classList.remove('ib'); t.textContent = 'Press again to delete'; setTimeout(function () { if (delBeast === b.id) { delBeast = null; if (t.isConnected) { t.classList.add('ib'); t.innerHTML = ICO.trash; } } }, 3000); }
-  }
 });
 
 /* ---------- big moments ---------- */
@@ -4390,7 +4187,7 @@ function stageRestore(text) {
   try { j = JSON.parse(text); } catch (e) { bkMsg('That is not a readable backup.'); $('#rs-confirm').innerHTML = ''; return; }
   if (!j || j.app !== 'hunters-journal' || !j.journal || typeof j.journal !== 'object') { bkMsg('That file is not a Hunter\'s Journal backup.'); $('#rs-confirm').innerHTML = ''; return; }
   var jr = j.journal, sh = jr.sheet || {};
-  var line = (sh.name || 'Unnamed hunter') + (sh.playbook ? ', ' + sh.playbook : '') + ' · ' + (Array.isArray(jr.cases) ? jr.cases.length : 0) + ' case files · ' + (Array.isArray(jr.bestiary) ? jr.bestiary.length : 0) + ' bestiary entries · ' + (Array.isArray(sh.inventory) ? sh.inventory.length : 0) + ' items' + (j.exported ? ' · saved ' + String(j.exported).slice(0, 10) : '');
+  var line = (sh.name || 'Unnamed hunter') + (sh.playbook ? ', ' + sh.playbook : '') + ' · ' + (Array.isArray(sh.inventory) ? sh.inventory.length : 0) + ' items' + (j.exported ? ' · saved ' + String(j.exported).slice(0, 10) : '');
   restoreStaged = jr; bkMsg('');
   $('#rs-confirm').innerHTML = '<div class="confirm"><p><b>Replace your journal with this backup?</b></p><p class="small">' + esc(line) + '</p><p class="small">Everything in your current journal will be overwritten. Download a backup first if you want to keep it.</p><div class="actions"><button class="btn sm" type="button" id="rs-go">Replace my journal</button><button class="btn ghost sm" type="button" id="rs-no">Cancel</button></div></div>';
 }
@@ -4409,17 +4206,14 @@ $('#rs-confirm').addEventListener('click', function (e) {
 });
 
 /* ---------- art hooks ---------- */
-var ART = window.__art = { hero: {}, pb: {}, misc: {}, tex1: false, tex2: false, flame: false, smoke: false }; /* on window so tests can look in */
+var ART = window.__art = { hero: {}, pb: {}, misc: {}, tex1: false, flame: false, smoke: false }; /* on window so tests can look in */
 function artImg(name, cls) { return ART.misc[name] ? '<img class="' + cls + '" src="img/' + name + '.jpg" alt="">' : ''; }
-function applyTex() {
-  var b = ['bestiary', 'notes'].indexOf(S.tab) >= 0, useB = ART.tex2 && (b || !ART.tex1), useA = ART.tex1 && !useB;
-  $('.texture:not(.t2)').classList.toggle('on', useA); $('.texture.t2').classList.toggle('on', useB);
-}
+function applyTex() { $('.texture').classList.toggle('on', ART.tex1); }
 function pbSlug(name) { return String(name || '').replace(/^The\s+/i, '').toLowerCase().replace(/[^a-z]/g, ''); }
 function artFor(playbook) { var s = pbSlug(playbook); return s && ART.pb[s] ? 'img/pb-' + s + '.jpg' : ''; }
 function probe(url, ok) { var im = new Image(); im.onload = function () { ok(im); }; im.src = url; }
 /* The masthead: on Hunter it shows the hunter's own picture and name ("Your hunter" until there is one) */
-var TABTITLE = { guide: 'Guide', bestiary: 'Bestiary', notes: 'Case files', settings: 'Settings' };
+var TABTITLE = { guide: 'Guide', settings: 'Settings' };
 function applyMast() {
   var m = $('.mast'), on = S.tab === 'hunter', own = ART.hero[S.tab], img = on && ART.hbanner ? 'img/hero-hunter.jpg' : own || (ART.banner ? 'img/banner.jpg' : '');
   m.classList.toggle('has-banner', !!img);
@@ -4431,15 +4225,14 @@ function applyMast() {
 function initArt() {
   probe('img/banner.jpg', function () { ART.banner = true; applyMast(); });
   probe('img/hero-hunter.jpg', function () { ART.hbanner = true; applyMast(); });
-  probe('img/texture.jpg', function () { $('.texture:not(.t2)').style.backgroundImage = 'url(img/texture.jpg)'; ART.tex1 = true; applyTex(); });
-  probe('img/texture2.jpg', function () { $('.texture.t2').style.backgroundImage = 'url(img/texture2.jpg)'; ART.tex2 = true; applyTex(); });
+  probe('img/texture.jpg', function () { $('.texture').style.backgroundImage = 'url(img/texture.jpg)'; ART.tex1 = true; applyTex(); });
   probe('img/candle-flame.png', function () { ART.flame = true; renderSheet(); });
   probe('img/candle-smoke.png', function () { ART.smoke = true; renderSheet(); });
-  ['tier-full', 'tier-part', 'tier-miss', 'levelup', 'empty-bestiary', 'empty-cases'].forEach(function (n) {
-    probe('img/' + n + '.jpg', function () { ART.misc[n] = true; renderStage(); renderSheet(); renderBeasts(); if (!$('#cases input:focus, #cases textarea:focus')) renderCases(); });
+  ['tier-full', 'tier-part', 'tier-miss', 'levelup'].forEach(function (n) {
+    probe('img/' + n + '.jpg', function () { ART.misc[n] = true; renderStage(); renderSheet(); });
   });
   PLAYBOOKS.forEach(function (p) { var s = pbSlug(p[0]); probe('img/pb-' + s + '.jpg', function () { ART.pb[s] = true; renderBuild(); renderPortrait(); renderRollas(); }); });
-  [['bestiary', 'bestiary-unknown.jpg'], ['notes', 'casefile-desk.jpg'], ['guide', 'hero-guide.jpg']].forEach(function (h) {
+  [['guide', 'hero-guide.jpg']].forEach(function (h) {
     probe('img/' + h[1], function () { ART.hero[h[0]] = 'img/' + h[1]; applyMast(); });
   });
 }
@@ -5298,8 +5091,7 @@ function accKey(j) {
 /* nothing in it that a player made: safe to replace without asking */
 function accBlank(j) {
   var sh = j.sheet || {};
-  return !(sh.name || sh.playbook || sh.notebook || sh.photo || sh.look || sh.backstory || (sh.inventory || []).length || (sh.bonds || []).length || (sh.custom || []).length || (j.bench || []).length ||
-    (j.cases || []).some(function (c) { return !c.example; }) || (j.bestiary || []).some(function (b) { return !b.example; }));
+  return !(sh.name || sh.playbook || sh.notebook || sh.photo || sh.look || sh.backstory || (sh.inventory || []).length || (sh.bonds || []).length || (sh.custom || []).length || (j.bench || []).length);
 }
 function accMine() { return !!(acct.meta && acct.sess && acct.meta.uid === acct.sess.uid); }
 function accDirty() { return accMine() ? accKey(S) !== acct.meta.key : !accBlank(S); }
@@ -5425,7 +5217,7 @@ function accFresh() { S = defaults(); benchClean(); lsWrite(); renderAll(); show
 /* --- two copies: the player chooses, and can download either first --- */
 function accWho(j) {
   var l = [j.sheet].concat((j.bench || []).map(function (b) { return b.sheet; })).filter(function (s) { return s && (s.name || s.playbook); }).map(function (s) { return s.name || 'Unnamed hunter'; });
-  return (l.length ? l.slice(0, 4).join(', ') + (l.length > 4 ? ' and ' + (l.length - 4) + ' more' : '') : 'No hunters yet') + '. Case files: ' + (j.cases || []).filter(function (c) { return !c.example; }).length + '.';
+  return (l.length ? l.slice(0, 4).join(', ') + (l.length > 4 ? ' and ' + (l.length - 4) + ' more' : '') : 'No hunters yet') + '.';
 }
 function accAsk(row, foreign) {
   acct.row = row || null; acct.foreign = foreign;
@@ -5504,9 +5296,9 @@ function accDraw() {
   h = on ? 'Log out' : 'Log in'; b.dataset.tip = h; b.setAttribute('aria-label', h); b.classList.toggle('accon', on);
   $('#acc-x').textContent = on ? 'Back to my journal' : 'Continue without an account';
   if (!accCan()) h = '<p class="accpg-lead">Accounts work on the journal\'s website. This copy saves in this browser only.</p>';
-  else if (on) h = '<p class="accpg-who"><b>Logged in as ' + esc(acct.sess.name) + '</b></p><p class="accpg-lead">Your hunters, notes and case files are saved to your account. Logging out clears them from this browser, not from your account.</p>' +
+  else if (on) h = '<p class="accpg-who"><b>Logged in as ' + esc(acct.sess.name) + '</b></p><p class="accpg-lead">Your hunters and notes are saved to your account. Logging out clears them from this browser, not from your account.</p>' +
     (acct.st === 'ask' ? '<button class="btn" type="button" id="acc-ask" style="margin-bottom:12px">Choose a journal</button>' : '') + '<button class="btn" type="button" id="acc-out">Log out</button>';
-  else h = '<p class="accpg-lead">Log in to keep your hunters, notes and case files, and open them on any device.</p>' +
+  else h = '<p class="accpg-lead">Log in to keep your hunters and notes, and open them on any device.</p>' +
     '<button class="dscbtn" type="button" id="acc-in">' + DSCMARK + '<span>Log in with Discord</span></button>' +
     '<p class="accpg-fine">Other players cannot see your journal. The person who runs this site can, and Discord shares your name, picture and email address with it.</p>';
   if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
@@ -5556,7 +5348,7 @@ window.__journal.acct = acct; window.__journal.accSync = accSync; window.__journ
 
 /* ---------- boot ---------- */
 function renderAll() {
-  renderGuide(); renderBuild(); renderSheet(); renderInv(); renderBonds(); renderCustom(); renderRoller(); renderDice(); renderCases(); renderBeasts(); renderSettings(); renderHunters(); setHV(S.hv);
+  renderGuide(); renderBuild(); renderSheet(); renderInv(); renderBonds(); renderCustom(); renderRoller(); renderDice(); renderSettings(); renderHunters(); setHV(S.hv);
 }
 initStore(); renderAll(); accStart();
 var h0 = location.hash.replace('#', '');
