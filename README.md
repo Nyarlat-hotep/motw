@@ -21,7 +21,7 @@ At the table, everyone sees each other's hunters and rolls live, the Keeper post
 | Backups, which are a JSON file you download | The last 50 rolls, every roll of the session being played, and the last 20 finished session tallies |
 | | The Keeper's handouts and their pictures, and up to six uploaded pictures a player |
 
-Nothing reaches the table until a player turns on "Show my hunter and my rolls to the table". Notes, bonds, backstory, case files and the bestiary never leave the browser. There are no accounts or passwords of our own: a journal lives in one browser, and the backup file is how you move it.
+Nothing reaches the table until a player turns on "Show my hunter and my rolls to the table". Notes, bonds, backstory, case files and the bestiary never leave the browser. A journal lives in one browser unless its player logs in with Discord, which keeps a copy in their own private row of a Supabase database (`supabase/journals.sql`) and opens it on any device.
 
 **Sign-in.** Cloudflare Access sits in front of the whole site with an email allow-list. The Worker checks the signed Access token on every `/api/` request (it does not trust headers a page could set), and the Keeper is whoever is listed in a Worker secret.
 

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hunter's Journal</title>
 <meta name="theme-color" content="#110c0e">
-<script>try { var st0 = {}, r0 = document.documentElement; try { st0 = (JSON.parse(localStorage.getItem("hunters-journal-v1")) || {}).settings || {}; } catch (e) {} if (st0.theme !== "device") r0.setAttribute("data-theme", st0.theme === "light" ? "light" : "dark"); if (/^[a-z]{1,12}$/.test(st0.ink || "")) r0.setAttribute("data-ink", st0.ink); } catch (e) {}</script>
+<script>try { var st0 = {}, r0 = document.documentElement; /* someone new, on the website, following no particular link: the log in page comes first */ if (!location.hash && !/[?&](code|error|as)=/.test(location.search) && /^https?:$/.test(location.protocol) && !window.claude && window.crypto && crypto.subtle && !localStorage.getItem("hunters-journal-v1") && !localStorage.getItem("hunters-journal-session") && !localStorage.getItem("hunters-journal-guest")) history.replaceState(null, "", "#login"); if (location.hash === "#login") r0.classList.add("atlogin"); try { st0 = (JSON.parse(localStorage.getItem("hunters-journal-v1")) || {}).settings || {}; } catch (e) {} if (st0.theme !== "device") r0.setAttribute("data-theme", st0.theme === "light" ? "light" : "dark"); if (/^[a-z]{1,12}$/.test(st0.ink || "")) r0.setAttribute("data-ink", st0.ink); } catch (e) {}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="img/icon-192.png" type="image/png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
@@ -108,6 +108,41 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .tabs .tabend button, .tabs .tabout { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; padding-inline: 10px; }
 .tabs .tabout { box-sizing: border-box; min-height: 44px; padding-block: 12px 8px; border-bottom: 4px solid transparent; color: var(--muted); }
 .tabs .tabout:hover { color: var(--ink); }
+.tabs .tabout, .tabs .tabout:hover { text-decoration: none; }
+.tabs .tabend [data-tip] { position: relative; }
+.tabs .tabend [data-tip]::after { content: attr(data-tip); position: absolute; top: calc(100% + 6px); right: 0; z-index: 6; white-space: nowrap; pointer-events: none; background: var(--ink); color: var(--bg); font-family: var(--body); font-size: 14px; font-weight: 400; font-variant: normal; letter-spacing: 0; text-transform: none; line-height: 1.3; padding: 4px 10px; border-radius: 6px; opacity: 0; transition: opacity .15s ease; }
+.tabs .tabend [data-tip]:focus-visible::after { opacity: 1; }
+@media (hover: hover) { .tabs .tabend [data-tip]:hover::after { opacity: 1; transition-delay: .25s; } }
+@media (prefers-reduced-motion: reduce) { .tabs .tabend [data-tip]::after { transition: none; } }
+.tabout .i-out, .tabout.accon .i-in { display: none; }
+.tabout.accon .i-out { display: block; }
+/* the log in page: always dark, because it is written over the lantern picture */
+.accpg { position: fixed; inset: 0; z-index: 20; overflow: auto; display: grid; place-items: center; padding: 32px 24px; box-sizing: border-box; color: #f0e6d8;
+  background: radial-gradient(ellipse at 50% 50%, rgba(12, 8, 10, .9) 0%, rgba(12, 8, 10, .74) 45%, rgba(12, 8, 10, .5) 100%), url(img/banner.jpg) right center / cover no-repeat #120c0f; }
+html:not(.atlogin) .accpg { display: none; }
+.atlogin .wrap, .atlogin .tabs, .atlogin .nbsheet, .atlogin #sync { display: none; }   /* set in the head, so the journal is never drawn first */
+.accpg-in { width: min(420px, 100%); text-align: center; }
+.accpg-k { margin: 0 0 6px; font-family: var(--display); font-size: 19px; letter-spacing: .14em; color: #ee8277; }
+.accpg h1 { margin: 0 0 20px; font-family: var(--black); font-weight: 700; font-size: clamp(46px, 13vw, 72px); line-height: 1; text-transform: none; letter-spacing: 0; color: #f0e6d8; outline: none; }
+.accpg p { text-wrap: pretty; }
+.accpg-who { margin: 0 0 8px; font-size: 21px; overflow-wrap: anywhere; }
+.accpg-lead { margin: 0 0 24px; }
+.accpg-fine { margin: 16px 0 0; font-size: 16px; line-height: 1.5; color: #cbbdad; }
+.accpg-msg { margin: 16px 0 0; }
+.accpg-msg:empty { display: none; }
+.accpg-back { margin-top: 20px; min-height: 44px; padding: 8px 14px; border: 0; background: none; color: #f0e6d8; font: inherit; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+.accpg-back:hover { color: #fff; }
+.accpg .btn { width: 100%; min-height: 48px; justify-content: center; }
+.accpg button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+/* Discord's own button: their blurple, white logo and plain sans lettering, whatever ink the journal is in */
+.dscbtn { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 8px; background: #5865f2; color: #fff; font: 600 16px/1.25 "gg sans", "Noto Sans", "Helvetica Neue", Helvetica, Arial, sans-serif; font-variant: normal; letter-spacing: 0; text-transform: none; cursor: pointer; transition: background-color .15s ease; }
+.dscbtn:hover { background: #4752c4; }
+.dscbtn:active { background: #3c45a5; }
+.dscbtn svg { width: 24px; height: 24px; fill: currentColor; flex: none; }
+/* choosing between two copies of a journal */
+.accopts { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 12px; }
+.accopt { border: 1px solid var(--line); border-radius: 8px; padding: 14px 16px; margin-top: 12px; overflow-wrap: anywhere; }
+.accopt h3 { margin: 0 0 6px; }
 .tabico { display: block; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 html { scroll-padding-top: calc(var(--navh, 56px) + 8px); }
 body { padding-top: var(--navh, 56px); }
@@ -1704,6 +1739,22 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px"><h2 id="hndlg-h" class="czh" style="margin:0">My hunters</h2><button type="button" class="hicon" id="hndlg-x" aria-label="Close" data-tip="Close"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div id="hbar"></div>
 </dialog>
+<!-- the log in page: shown in place of the whole journal while the address ends in #login (see accOpen) -->
+<main class="accpg" id="accpg" aria-labelledby="accpg-h">
+  <div class="accpg-in">
+    <p class="accpg-k">Monster of the Week</p>
+    <h1 id="accpg-h" tabindex="-1">Hunter's Journal</h1>
+    <div id="acc-body"></div>
+    <p class="accpg-msg" id="acc-msg" role="status"></p>
+    <button type="button" class="accpg-back" id="acc-x"></button>
+  </div>
+</main>
+<dialog class="hcdlg invdlg" id="accdlg" aria-labelledby="accdlg-h">
+  <h2 id="accdlg-h" class="czh" style="margin:0 0 8px"></h2>
+  <div id="accdlg-body"></div>
+  <p class="small" id="accdlg-msg" role="status" style="margin:12px 0 0"></p>
+  <div class="actions" style="justify-content:flex-end;margin-top:16px"><button class="btn ghost" type="button" data-acc="later">Decide later and log out</button></div>
+</dialog>
 <dialog class="hcdlg invdlg" id="retdlg" aria-labelledby="retdlg-h">
   <h2 id="retdlg-h" class="czh" style="margin:0 0 8px">Retire this hunter</h2>
   <p class="small muted" style="margin:0 0 18px">They move to My hunters and your next hunter takes over, or a blank one if you have none. You can bring them back.</p>
@@ -1749,8 +1800,8 @@ details[open] > summary::after { transform: translateY(2px) rotate(-135deg); }
   <button role="tab" id="t-tips" aria-controls="p-tips" aria-selected="false" data-tab="tips">Tips</button>
 </div>
 <div class="tabend">
-  <button role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings" aria-label="Settings" title="Settings"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
-  <a class="tabout" id="logout" href="/cdn-cgi/access/logout" aria-label="Log out" title="Log out"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></a>
+  <button role="tab" id="t-settings" aria-controls="p-settings" aria-selected="false" data-tab="settings" aria-label="Settings" data-tip="Settings"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1.08-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1.08 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+  <a class="tabout" id="logout" role="button" href="/cdn-cgi/access/logout" aria-label="Log in" data-tip="Log in"><svg class="tabico i-in" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg><svg class="tabico i-out" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg></a>
 </div>
 </nav>
 <div class="wrap">
@@ -2347,8 +2398,9 @@ function scheduleSave() {
 }
 function flush() {
   var kept = lsWrite();
+  accSaved();
   pushParty();
-  if (!store.ref || store.mode !== 'account') { setSync(kept ? 'Saved on this device' : 'NOT saved: this browser has no room left. Download a backup now.'); return; }
+  if (!store.ref || store.mode !== 'account') { if (!kept || !acct.sess) setSync(kept ? 'Saved on this device' : 'NOT saved: this browser has no room left. Download a backup now.'); return; }
   if (store.writing) { store.again = true; return; }
   store.writing = true;
   var body = JSON.parse(JSON.stringify(S));
@@ -2364,7 +2416,7 @@ function initStore() {
   var local = lsRead();
   if (local) { S = merge(defaults(), local); benchClean(); }
   var cl = window.claude;
-  if (!cl || !cl.use) { store.loaded = true; evBase(); setSync('Saved on this device'); return Promise.resolve(); }
+  if (!cl || !cl.use) { store.loaded = true; evBase(); if (!accGet(ACCSESS)) setSync('Saved on this device'); return Promise.resolve(); }
   return Promise.all([cl.use('db'), cl.use('user')]).then(function (r) {
     var db = r[0], user = r[1];
     if (!db || !user) return null;
@@ -2469,10 +2521,10 @@ function evMsg(t) {
   evToastTimer = setTimeout(function () { el.hidden = true; }, 4500);
 }
 $('#logout').addEventListener('click', function (e) {
-  // Only the live site has a sign-in (Cloudflare Access) to end; elsewhere say so instead of opening a missing page.
+  // Behind Cloudflare Access this link ends that sign-in. Everywhere else it is the player's own account: log in, or log out.
   if (tbl.on && !tbl.as) return;
   e.preventDefault();
-  evMsg('You are not signed in on this copy, so there is nothing to log out of. On the live site this signs you out.');
+  if (acct.sess) { evMsg('Logging out...'); accSignOut(); } else accOpen();
 });
 function evLine(ev) {
   if (ev.kind === 'roll' && ev.r) {
@@ -3375,7 +3427,7 @@ function wizReview() {
       sec('Playbook details', ex || '<p class="muted">None yet</p>') +
       sec('Bonds', sh.bonds.length ? '<ul class="wsumlist">' + sh.bonds.map(function (b) { return '<li><b>' + esc(b.who || 'Someone') + '</b> <span class="muted">' + esc(b.tie) + '</span></li>'; }).join('') + '</ul>' : '<p class="muted">None yet</p>') +
     '</div></div>' +
-    (dn.slice(0, 6).every(Boolean) ? bkNudge('Your hunter is saved in this browser, on this device only.') : '') +
+    (dn.slice(0, 6).every(Boolean) ? bkNudge(acct.sess ? 'Your hunter is saved to your account.' : 'Your hunter is saved in this browser, on this device only.') : '') +
     '<div class="actions"><button class="btn" type="button" id="wtoplay">Go to Play</button><button class="btn ghost" type="button" id="wtosheet">Open my sheet</button><button class="btn ghost" type="button" data-hcard>Share hunter card</button></div>' +
     '<h2 class="sectitle">Before session one, ask your Keeper</h2><ul><li>Are the playbooks and moves here the ones we are using?</li><li>Do the 12+ Advanced results apply from the start?</li><li>What tone are we playing: spooky, campy or all-out action?</li><li>How do you want to handle harm and armor numbers?</li></ul>';
 }
@@ -4980,7 +5032,7 @@ function tblStart() {
   fetch(tblUrl('/api/me'), { credentials: 'same-origin', cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : null; }).then(function (me) {
     if (!me || typeof me !== 'object' || !/^[0-9a-f]{12}$/.test(me.id)) return;
     tbl.on = true; tbl.me = { id: me.id, name: tblStr(me.name, 30), keeper: me.keeper === true };
-    var out = $('#logout'); if (out) { out.title = 'Log out' + (tbl.me.name ? ' (' + tbl.me.name + ')' : ''); }
+    var out = $('#logout'); if (out) { out.dataset.tip = 'Log out' + (tbl.me.name ? ' (' + tbl.me.name + ')' : ''); out.setAttribute('aria-label', out.dataset.tip); out.classList.add('accon'); }
     tblConnect();
     setInterval(tblBeat, 25000);
   }).catch(function () {});
@@ -7827,6 +7879,292 @@ document.addEventListener('click', function (e) {
   }
 });
 
+/* ---------- the player's account ----------
+   Optional. Signed out, the journal lives in this browser and nothing here talks to a server. Signed in (Discord, through Supabase), a copy of
+   the whole journal is kept in the player's own row of the journals table (supabase/journals.sql), which the database lets nobody else reach.
+   This browser's copy is always written first, so the journal works offline and the account catches up later.
+   ACCKEY is the publishable key and is meant to be public; the rules in the database are what protect a journal. Never put a secret key here. */
+var ACCURL = 'https://hxdljberlzflbzmbjbwu.supabase.co', ACCKEY = 'sb_publishable_M2UWVqmcNdYuHor6jI8wfg__8Hlqhsm';
+var ACCSESS = 'hunters-journal-session', ACCMETA = 'hunters-journal-sync', ACCPK = 'hunters-journal-signin', ACCGUEST = 'hunters-journal-guest';
+/* st: off, busy, ok, wait (will try again), ask (two copies, the player has to choose), old (signed out by the server), err.
+   meta: which account this browser's copy belongs to, the version it came from, and a fingerprint of what the account holds. */
+var acct = { st: 'off', msg: '', sess: null, meta: null, timer: 0, busy: false, again: false, row: null, foreign: false };
+function accGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+function accPut(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+function accCan() { return !window.claude && /^https?:$/.test(location.protocol) && !!window.fetch && !!(window.crypto && crypto.subtle); }
+/* The fingerprint: the journal with its keys in order (the database does not keep their order), without the parts that only say where you were looking. */
+var ACCSKIP = { tab: 1, hv: 1, wiz: 1, bkAt: 1, hoseen: 1, tseen: 1 };
+function accSort(v) {
+  if (Array.isArray(v)) return '[' + v.map(accSort).join(',') + ']';
+  if (v && typeof v === 'object') return '{' + Object.keys(v).filter(function (k) { return v[k] !== undefined; }).sort().map(function (k) { return JSON.stringify(k) + ':' + accSort(v[k]); }).join(',') + '}';
+  return JSON.stringify(v === undefined ? null : v);
+}
+function accKey(j) {
+  var o = {}, s, i, a = 5381, b = 52711, c;
+  Object.keys(j).forEach(function (k) { if (!ACCSKIP[k]) o[k] = j[k]; });
+  s = accSort(o);
+  for (i = 0; i < s.length; i++) { c = s.charCodeAt(i); a = (a * 33 ^ c) >>> 0; b = (b * 31 + c) >>> 0; }
+  return s.length + '.' + a.toString(36) + '.' + b.toString(36);
+}
+/* nothing in it that a player made: safe to replace without asking */
+function accBlank(j) {
+  var sh = j.sheet || {};
+  return !(sh.name || sh.playbook || sh.notebook || sh.photo || sh.look || sh.backstory || (sh.inventory || []).length || (sh.bonds || []).length || (sh.custom || []).length || (j.bench || []).length || ((j.dice || {}).sets || []).length ||
+    (j.cases || []).some(function (c) { return !c.example; }) || (j.bestiary || []).some(function (b) { return !b.example; }) || ((j.session || {}).events || []).length);
+}
+function accMine() { return !!(acct.meta && acct.sess && acct.meta.uid === acct.sess.uid); }
+function accDirty() { return accMine() ? accKey(S) !== acct.meta.key : !accBlank(S); }
+function accMeta(rev, key) { acct.meta = { uid: acct.sess.uid, rev: rev, key: key, at: Date.now() }; accPut(ACCMETA, acct.meta); }
+function accSay(st, msg) { acct.st = st; if (st === 'ok') acct.off = false;   /* off: the player has been told about this outage */ acct.msg = msg || ''; accDraw(); }
+
+/* --- signing in: Discord sends the player back here with a code, which only this browser can trade for a session (PKCE) --- */
+function accB64(buf) { return btoa(String.fromCharCode.apply(null, new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
+function accSignIn() {
+  if (!accCan()) return;
+  nbFlush(); flushNow();
+  var v = accB64(crypto.getRandomValues(new Uint8Array(48)));
+  crypto.subtle.digest('SHA-256', new TextEncoder().encode(v)).then(function (h) {
+    if (!accPut(ACCPK, { v: v, at: Date.now() })) { accSay('err', 'This browser has no room left to log in. Download a backup, then free some space.'); return; }
+    location.href = ACCURL + '/auth/v1/authorize?provider=discord&code_challenge_method=s256&code_challenge=' + accB64(h) + '&redirect_to=' + encodeURIComponent(location.origin + location.pathname.replace(/index\.html$/, ''));
+  });
+}
+function accAuth(grant, body) {
+  return fetch(ACCURL + '/auth/v1/token?grant_type=' + grant, { method: 'POST', headers: { apikey: ACCKEY, 'Content-Type': 'application/json' }, body: JSON.stringify(body) }).then(function (r) {
+    if (!r.ok) throw { status: r.status };
+    return r.json();
+  }).then(function (d) {
+    if (!d || !d.access_token || !d.refresh_token || !d.user || !d.user.id) throw { status: 500 };
+    var m = d.user.user_metadata || {};
+    acct.sess = { at: d.access_token, rt: d.refresh_token, exp: Date.now() + (+d.expires_in || 3600) * 1000, uid: d.user.id, name: String((m.custom_claims || {}).global_name || m.full_name || m.name || 'your account').slice(0, 60) };
+    accPut(ACCSESS, acct.sess); accPut(ACCGUEST, null);
+    return acct.sess.at;
+  });
+}
+/* A session is renewed with a token that works once, so tabs take turns and look for one another's result first. */
+function accToken(force) {
+  if (!acct.sess) return Promise.reject({ status: 401 });
+  if (!force && acct.sess.exp - 60000 > Date.now()) return Promise.resolve(acct.sess.at);
+  function go() {
+    var s = accGet(ACCSESS);
+    if (s && s.uid === acct.sess.uid && s.at !== acct.sess.at && s.exp - 60000 > Date.now()) { acct.sess = s; return s.at; }
+    return accAuth('refresh_token', { refresh_token: acct.sess.rt });
+  }
+  var p = navigator.locks && navigator.locks.request ? navigator.locks.request('hunters-journal-token', go) : Promise.resolve().then(go);
+  return p.catch(function (e) {
+    if (e && e.status >= 400 && e.status < 500 && e.status !== 429) { accPut(ACCSESS, null); throw { status: 401, gone: true }; }
+    throw e;
+  });
+}
+function accRest(method, query, body, again) {
+  return accToken(again).then(function (t) {
+    var h = { apikey: ACCKEY, Authorization: 'Bearer ' + t };
+    if (body) { h['Content-Type'] = 'application/json'; h.Prefer = 'return=representation'; }
+    return fetch(ACCURL + '/rest/v1/journals?' + query, { method: method, headers: h, cache: 'no-store', body: body ? JSON.stringify(body) : undefined });
+  }).then(function (r) {
+    if (r.status === 401 && !again) return accRest(method, query, body, true);
+    if (!r.ok) throw { status: r.status };
+    return r.json();
+  });
+}
+function accFail(e) {
+  var s = e && e.status;
+  if (s === 401) { acct.sess = null; accSay('old', 'You have been logged out. Your journal is still in this browser. Log in again to keep your account up to date.'); return; }
+  clearTimeout(acct.timer); acct.timer = setTimeout(accSync, 30000);
+  if (s === 404) accSay('err', 'Accounts are not ready yet: the journal table is missing from the database. Your journal is saved in this browser.');
+  else if (s >= 400 && s < 500 && s !== 429) accSay('err', 'Your account would not take this journal. It is saved in this browser. Download a backup to be safe.');
+  else { if (!acct.off) setSync('Saved on this device for now'); acct.off = true; accSay('wait', 'Your account cannot be reached. Changes are saved in this browser and will be sent when it can.'); }
+}
+
+/* --- keeping the two copies the same --- */
+/* Every save in this browser comes through here. */
+function accSaved() {
+  if (acct.meta) accPut(ACCMETA, acct.meta);   // the version goes with the copy just written, even if another tab wrote its own
+  if (!acct.sess || acct.st === 'ask' || !accDirty()) return;
+  clearTimeout(acct.timer); acct.timer = setTimeout(accSync, document.visibilityState === 'hidden' ? 0 : 1500);
+}
+function accUid() { return 'user_id=eq.' + encodeURIComponent(acct.sess.uid); }
+/* Compare versions, then send this copy, take the account's, or ask. */
+function accSync() {
+  if (!acct.sess || acct.st === 'ask') return Promise.resolve();
+  if (acct.busy) { acct.again = true; return Promise.resolve(); }
+  clearTimeout(acct.timer); acct.busy = true; acct.again = false;
+  if (acct.st !== 'ok') accSay('busy');
+  return accRest('GET', 'select=rev,updated_at&' + accUid()).then(function (rows) {
+    var row = rows[0];
+    nbFlush();
+    if (acct.meta && !accMine()) {   // someone else's copy is in this browser, left when their session ran out
+      if (accKey(S) !== acct.meta.key) { accAsk(row, true); return; }
+      acct.meta = null; accPut(ACCMETA, null); S = defaults(); benchClean();   // theirs is safe in their account: never let it reach this one
+      return row ? accTake() : accFresh();
+    }
+    if (!row) return accSend(0);
+    if (accMine() && acct.meta.rev === row.rev) return accDirty() ? accSend(row.rev) : accSay('ok');
+    if (!accDirty()) return accTake();
+    return accFetch().then(function (full) {   // both changed, unless the last answer was lost on its way back
+      if (!full) return accSend(0);
+      if (accKey(accRead(full.data)) === accKey(S)) { accMeta(full.rev, accKey(S)); accSay('ok'); return; }
+      accAsk(full, false);
+    });
+  }).catch(accFail).then(function () {
+    acct.busy = false;
+    if (acct.again) { acct.again = false; return accSync(); }
+  });
+}
+function accSend(rev) {
+  lsWrite();   // what is sent is what is kept here: loading a journal can fill in small things, such as a hunter's id
+  var key = accKey(S), body = JSON.parse(JSON.stringify(S));
+  return (rev ? accRest('PATCH', accUid() + '&rev=eq.' + rev + '&select=rev', { data: body }) : accRest('POST', 'select=rev', { data: body })).then(function (rows) {
+    if (!rows[0]) { acct.again = true; return; }   // another device got there first: look again
+    accMeta(rows[0].rev, key); accSay('ok'); setSync('Saved in your account');
+    if (accKey(S) !== key) acct.again = true;
+  }, function (e) { if (e && e.status === 409) { acct.again = true; return; } throw e; });
+}
+function accFetch() { return accRest('GET', 'select=data,rev,updated_at&' + accUid()).then(function (r) { return r[0]; }); }
+/* a journal out of the account, cleaned the way every loaded journal is */
+function accRead(data) { var was = S, j; S = merge(defaults(), data); try { benchClean(); j = S; } finally { S = was; } return j; }
+function accUse(j, rev) {
+  var keep = accMine(), was = S;
+  S = j;
+  if (keep) { S.tab = was.tab; S.hv = was.hv; S.wiz = was.wiz; }   // same player, same place on the screen
+  evBase(); accMeta(rev, accKey(S)); lsWrite();
+  renderAll(); if (nb.open) nbLoad();
+  showTab(S.tab, true);
+}
+function accTake() { return accFetch().then(function (row) { if (!row) return accSend(0); if (accDirty()) { acct.again = true; return; } accUse(accRead(row.data), row.rev); accSay('ok'); }); }
+function accFresh() { S = defaults(); benchClean(); evBase(); lsWrite(); renderAll(); showTab('hunter', true); return accSend(0); }
+
+/* --- two copies: the player chooses, and can download either first --- */
+function accWho(j) {
+  var l = [j.sheet].concat((j.bench || []).map(function (b) { return b.sheet; })).filter(function (s) { return s && (s.name || s.playbook); }).map(function (s) { return s.name || 'Unnamed hunter'; });
+  return (l.length ? l.slice(0, 4).join(', ') + (l.length > 4 ? ' and ' + (l.length - 4) + ' more' : '') : 'No hunters yet') + '. Case files: ' + (j.cases || []).filter(function (c) { return !c.example; }).length + '.';
+}
+function accAsk(row, foreign) {
+  acct.row = row || null; acct.foreign = foreign;
+  accSay('ask', foreign ? 'This browser holds another player\'s journal. Choose what to do with it.' : 'Your account and this browser hold different journals. Choose which one to keep.');
+  accAskOpen();
+}
+/* The log in page has its own address, #login, so Back leaves it and a link can open it. */
+var accOn = false;
+function accShow() {
+  var on = location.hash === '#login', was = accOn; accOn = on;
+  document.documentElement.classList.toggle('atlogin', on);
+  if (on) accDraw();
+  if (on && !was) { nbFlush(); $('#accpg-h').focus(); }
+  if (!on && was) { window.dispatchEvent(new Event('resize')); showTab(S.tab, true); }   // things measured while the journal was hidden
+}
+function accOpen() { if (location.hash !== '#login') history.pushState(null, '', '#login'); accShow(); }
+function accShut() { if (location.hash === '#login') history.replaceState(null, '', '#' + S.tab); accShow(); }
+window.addEventListener('hashchange', accShow); window.addEventListener('popstate', accShow);
+var DSCMARK = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/></svg>';
+function accAskOpen() {
+  accShut();
+  var f = acct.foreign, r = acct.row, dlg = $('#accdlg');
+  function opt(h, p, use, get) { return '<div class="accopt"><h3>' + h + '</h3><p class="small">' + esc(p) + '</p><div class="actions"><button class="btn sm" type="button" data-acc="' + use[0] + '">' + use[1] + '</button>' + (get ? '<button class="btn ghost sm" type="button" data-acc="' + get + '">Download it</button>' : '') + '</div></div>'; }
+  $('#accdlg-h').textContent = f ? 'Another player\'s journal is here' : 'Which journal do you want to keep?';
+  $('#accdlg-body').innerHTML = f ?
+    '<p class="small muted">Someone else was logged in on this browser, and their last changes never reached their account. Download their journal for them before you carry on. It will be removed from this browser.</p>' + opt('Their journal', accWho(S), ['theirs', 'Remove it and open mine'], 'get-here') :
+    '<p class="small muted">The one you do not keep is replaced. If you are not sure, download it first.</p><div class="accopts">' +
+      opt('In your account', accWho(accRead(r.data)) + ' Saved ' + new Date(r.updated_at).toLocaleString() + '.', ['take', 'Keep this one'], 'get-acct') +
+      opt('In this browser', accWho(S), ['send', 'Keep this one'], 'get-here') + '</div>';
+  $('#accdlg-msg').textContent = '';
+  if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
+}
+function accAskClose() { var d = $('#accdlg'); if (d.close) d.close(); else d.removeAttribute('open'); }
+function accDownload(j, what) {
+  try {
+    var url = URL.createObjectURL(new Blob([JSON.stringify({ app: 'hunters-journal', v: 1, exported: new Date().toISOString(), journal: j }, null, 1)], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = 'hunters-journal-' + what + '-' + new Date().toISOString().slice(0, 10) + '.json'; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 1000); $('#accdlg-msg').textContent = 'Downloaded. Settings can restore it later.';
+  } catch (e) { $('#accdlg-msg').textContent = 'Could not save a file here.'; }
+}
+$('#accdlg').addEventListener('cancel', function (e) { e.preventDefault(); accLater(); });
+/* Decide later: signed out, with both copies left as they are. */
+function accLater() { accAskClose(); accPut(ACCSESS, null); acct.sess = null; accSay('off', 'Logged out for now. Both journals are untouched. Log in again when you are ready to choose.'); evMsg('Logged out for now. Both journals are untouched.'); }
+$('#accdlg').addEventListener('click', function (e) {
+  var b = e.target.closest('[data-acc]'), row = acct.row; if (!b) return;
+  var a = b.dataset.acc;
+  if (a === 'get-here') accDownload(S, 'this-browser');
+  else if (a === 'get-acct') accDownload(row.data, 'account');
+  else if (a === 'later') accLater();
+  else {
+    accAskClose(); acct.st = 'busy';
+    if (a === 'take') { accUse(accRead(row.data), row.rev); accSay('ok'); }
+    else if (a === 'send') { accMeta(row.rev, ''); lsWrite(); accSync(); }   // no fingerprint, so this copy counts as changed and replaces that version
+    else if (a === 'theirs') { acct.meta = null; accPut(ACCMETA, null); S = defaults(); benchClean(); evBase(); lsWrite(); renderAll(); if (nb.open) nbLoad(); showTab('hunter', true); accSync(); }
+    acct.row = null;
+  }
+});
+
+/* Signing out sends the last changes, then clears this browser, so the next person to use it starts with a blank journal. */
+function accSignOut() {
+  nbFlush(); flushNow(); accSay('busy', 'Saving your last changes...');
+  function wait(n) { return accSync().then(function () { if (acct.busy && n) return new Promise(function (r) { setTimeout(r, 200); }).then(function () { return wait(n - 1); }); }); }
+  wait(50).then(function () {
+    if (!acct.sess || acct.st === 'ask') return;
+    if (acct.st !== 'ok' || accDirty()) { acct.msg = 'Not logged out: your last changes have not reached your account yet. Try again when you are online.'; accOpen(); accDraw(); return; }
+    var t = acct.sess.at;
+    store.loaded = false; clearTimeout(store.timer); clearTimeout(acct.timer);
+    accPut(ACCMETA, null); accPut(ACCSESS, null); try { localStorage.removeItem(LS_KEY); } catch (e) {}
+    function done() { try { sessionStorage.setItem('hj-out', '1'); } catch (e) {} history.replaceState(null, '', '#login'); location.reload(); }
+    fetch(ACCURL + '/auth/v1/logout?scope=local', { method: 'POST', headers: { apikey: ACCKEY, Authorization: 'Bearer ' + t } }).then(done, done);
+  });
+}
+function accDraw() {
+  var box = $('#acc-body'), b = $('#logout'), on = !!acct.sess, h;
+  if (!box) return;
+  if (!tbl.on) { h = on ? 'Log out' : 'Log in'; b.dataset.tip = h; b.setAttribute('aria-label', h); b.classList.toggle('accon', on); }
+  $('#acc-x').textContent = on ? 'Back to my journal' : 'Continue without an account';
+  if (!accCan()) h = '<p class="accpg-lead">Accounts work on the journal\'s website. This copy saves in this browser only.</p>';
+  else if (on) h = '<p class="accpg-who"><b>Logged in as ' + esc(acct.sess.name) + '</b></p><p class="accpg-lead">Your hunters, notes and case files are saved to your account. Logging out clears them from this browser, not from your account.</p>' +
+    (acct.st === 'ask' ? '<button class="btn" type="button" id="acc-ask" style="margin-bottom:12px">Choose a journal</button>' : '') + '<button class="btn" type="button" id="acc-out">Log out</button>';
+  else h = '<p class="accpg-lead">Log in to keep your hunters, notes and case files, and open them on any device.</p>' +
+    '<button class="dscbtn" type="button" id="acc-in">' + DSCMARK + '<span>Log in with Discord</span></button>' +
+    '<p class="accpg-fine">Other players cannot see your journal. The person who runs this site can, and Discord shares your name, picture and email address with it.</p>';
+  if (box.dataset.h !== h) { box.dataset.h = h; box.innerHTML = h; }
+  var m = acct.msg || (on ? (acct.st === 'ok' ? 'Saved to your account.' : 'Checking your account...') : '');
+  if ($('#acc-msg').textContent !== m) $('#acc-msg').textContent = m;
+}
+$('#accpg').addEventListener('click', function (e) {
+  if (e.target.id === 'acc-x') { if (!acct.sess) accPut(ACCGUEST, 1); accShut(); }   // passed by: do not start on this page again
+  else if (e.target.closest('#acc-in')) accSignIn();
+  else if (e.target.id === 'acc-out') accSignOut();
+  else if (e.target.id === 'acc-ask') { if (acct.row || acct.foreign) accAskOpen(); }
+});
+/* on the way back from Discord: take the code out of the address before anything else reads it */
+var accBack = (function () {
+  var q = new URLSearchParams(location.search), pk = accGet(ACCPK), code = q.get('code'), bad = q.get('error');
+  if (!pk || (!code && !bad)) return null;
+  accPut(ACCPK, null);
+  try { history.replaceState(null, '', location.pathname); } catch (e) {}
+  return code ? { code: code, v: pk.v } : { bad: bad };
+})();
+/* who is logged in is known before the first drawing, so the page never shows the wrong button */
+if (accCan()) { acct.sess = accGet(ACCSESS); acct.meta = accGet(ACCMETA); if (acct.sess && !(acct.sess.rt && acct.sess.uid)) acct.sess = null; }
+accDraw(); accShow();
+function accStart() {
+  if (!accCan()) { accDraw(); return; }
+  if (accBack && accBack.code) {
+    accSay('busy', 'Logging in...');
+    accAuth('pkce', { auth_code: accBack.code, code_verifier: accBack.v }).then(function () { evMsg('Logged in as ' + acct.sess.name + '.'); acct.msg = ''; return accSync(); }, function () { acct.sess = null; accSay('off', 'Log in did not finish. Try again.'); evMsg('Log in did not finish. Try again with the log in button.'); });
+  } else if (accBack) { accSay('off', 'Log in was cancelled or did not finish. Nothing has changed.'); evMsg('You are not logged in. You can try again with the log in button.'); }
+  else if (acct.sess) accSync();
+  else {
+    accDraw();
+    try { if (sessionStorage.getItem('hj-out')) { sessionStorage.removeItem('hj-out'); accSay('off', 'You are logged out. Your journal is safe in your account.'); } } catch (e) {}
+  }
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') accSync(); });
+  window.addEventListener('online', function () { accSync(); });
+  // signed in or out in another tab: this tab's copy is out of date, so load again rather than write it back
+  window.addEventListener('storage', function (e) {
+    var n; if (e.key !== ACCSESS && e.key !== null) return;
+    n = accGet(ACCSESS);
+    if ((n && n.uid) === (acct.sess && acct.sess.uid)) { if (n) acct.sess = n; return; }
+    if (!n && accGet(ACCMETA)) { acct.sess = null; accSay('old', 'You have been logged out. Your journal is still in this browser.'); return; }
+    store.loaded = false; clearTimeout(store.timer); location.reload();
+  });
+}
+window.__journal.acct = acct; window.__journal.accSync = accSync; window.__journal.accKey = accKey;
+
 /* ---------- boot ---------- */
 function renderAll() {
   renderGuide(); renderBuild(); renderSheet(); renderInv(); renderBonds(); renderCustom(); renderRoller(); renderDice(); renderCases(); renderBeasts(); renderSettings(); renderHunters(); setHV(S.hv); d3Apply();
@@ -7838,7 +8176,7 @@ initArt(); initCaps();
 /* offline copy: only when served over http(s), never from a file or inside claude.ai */
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !window.claude) { try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {} }
 initStore().then(function () {
-  renderAll(); startParty(); tblStart();
+  renderAll(); startParty(); tblStart(); accStart();
   var h = location.hash.replace('#', '');
   showTab(tabOK(h) ? h : 'hunter', true);   // the journal opens on the Hunter tab unless the address names another
 });
