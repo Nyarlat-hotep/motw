@@ -1,7 +1,7 @@
 /* Offline copy of the journal.
    The page itself is fetched fresh whenever there is a connection (so updates show up at once) and falls back to the saved copy offline.
    Art and fonts are served from the saved copy and refreshed in the background. Missing optional images are never saved. */
-var CACHE = 'hunters-journal-shell-v2';
+var CACHE = 'hunters-journal-shell-v3';
 self.addEventListener('install', function (e) {
   e.waitUntil(caches.open(CACHE).then(function (c) { return c.addAll(['./', 'manifest.webmanifest']); }).then(function () { return self.skipWaiting(); }));
 });
@@ -17,7 +17,6 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url), own = url.origin === location.origin, font = /fonts\.(googleapis|gstatic)\.com$/.test(url.hostname);
   if (!own && !font) return;
-  if (own && url.pathname.indexOf('/api/') === 0) return;   // the shared table is live data: never answered from the saved copy
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (res) { return save('./', res); }).catch(function () { return caches.match('./'); }));
     return;

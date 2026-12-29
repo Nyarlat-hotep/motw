@@ -1,4 +1,4 @@
-// Look and ink (C1): a Dark / Light / My device switch and six inks. Dark is the default whatever the device says. Every ink must read at 4.5:1 or better in both themes, and the choice must survive a reload.
+// Look: a Dark / Light / My device switch. Dark is the default whatever the device says. The accent must read at 4.5:1 or better in both themes, and the choice must survive a reload.
 require('fs').mkdirSync(require('path').join(__dirname,'out'),{recursive:true});
 const { chromium } = require('playwright');
 const path = require('path');
@@ -8,7 +8,6 @@ function check(name, ok, extra){ results.push([ok?'PASS':'FAIL', name, extra===u
 const lum = (h) => { h = h.replace('#', ''); const f = (c) => { c /= 255; return c <= 0.03928 ? c / 12.92 : Math.pow((c + 0.055) / 1.055, 2.4); }; return 0.2126 * f(parseInt(h.slice(0, 2), 16)) + 0.7152 * f(parseInt(h.slice(2, 4), 16)) + 0.0722 * f(parseInt(h.slice(4, 6), 16)); };
 const ratio = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); };
 const rgbHex = (c) => { const m = c.match(/\d+/g).map(Number); return '#' + m.slice(0, 3).map(n => n.toString(16).padStart(2, '0')).join(''); };
-const INKS = ['', 'moss', 'midnight', 'brass', 'rust', 'dust'];
 (async () => {
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(()=>chromium.launch());
   const open = async (scheme, journal, viewport) => {
@@ -23,7 +22,6 @@ const INKS = ['', 'moss', 'midnight', 'brass', 'rust', 'dust'];
   };
   const tok = (p) => p.evaluate(() => { const cs = getComputedStyle(document.documentElement), g = (n) => cs.getPropertyValue(n).trim(); return { bg: g('--bg'), surface: g('--surface'), surface2: g('--surface2'), accent: g('--accent'), ink: g('--accent-ink'), attrs: [document.documentElement.getAttribute('data-theme'), document.documentElement.getAttribute('data-ink')] }; });
   const look = (p, v) => p.click('[data-look="' + v + '"]');
-  const ink = (p, v) => p.click('.inkbtn[data-ink="' + v + '"]');
 
   // ---- defaults: dark, whatever the device says ----
   let p = await open('light');
@@ -31,9 +29,8 @@ const INKS = ['', 'moss', 'midnight', 'brass', 'rust', 'dust'];
   check('default: the dark theme and no ink attribute', t.attrs[0] === 'dark' && t.attrs[1] === null, t.attrs.join(','));
   check('default on a light device: the dark colors and Oxblood', t.bg === '#110c0e' && t.accent === '#e0675b', t.bg + ' ' + t.accent);
   check('default: the page tells the browser it is dark, so its own controls match', (await p.evaluate(() => getComputedStyle(document.documentElement).colorScheme)) === 'dark');
-  check('Dark and Oxblood show as chosen', (await p.getAttribute('[data-look="dark"]', 'aria-pressed')) === 'true' && (await p.getAttribute('.inkbtn[data-ink=""]', 'aria-pressed')) === 'true');
+  check('Dark shows as chosen', (await p.getAttribute('[data-look="dark"]', 'aria-pressed')) === 'true');
   check('Dark is offered first, then Light, then My device', (await p.locator('[data-look]').evaluateAll(a => a.map(x => x.dataset.look).join(','))) === 'dark,light,device');
-  check('six inks are offered, each with a name', (await p.locator('.inkbtn').count()) === 6 && (await p.locator('.inkbtn').allTextContents()).every(x => x.trim().length > 2), (await p.locator('.inkbtn').allTextContents()).join(','));
   check('a first visit has saved nothing yet, and is dark before the page script has run', await (async () => { const c = await b.newContext({ colorScheme: 'light' }); const q = await c.newPage(); await q.addInitScript(() => { new MutationObserver((m, o) => { if (document.body) { window.__early = document.documentElement.getAttribute('data-theme') + (window.__journal ? ' late' : ''); o.disconnect(); } }).observe(document, { childList: true, subtree: true }); }); await q.goto(URL); await q.waitForTimeout(300); const v = await q.evaluate(() => window.__early); await c.close(); return v === 'dark'; })());
 
   // ---- light, and following the device ----
@@ -51,39 +48,24 @@ const INKS = ['', 'moss', 'midnight', 'brass', 'rust', 'dust'];
   await look(p, 'light'); t = await tok(p);
   check('Light on a dark device gives the light colors', t.bg === '#f1e7cf' && t.attrs[0] === 'light', t.bg);
 
-  // ---- every ink, both themes: contrast and swatches ----
+  // ---- both themes: contrast ----
   for (const theme of ['light', 'dark']) {
-    await look(p, theme);
-    for (const id of INKS) {
-      await ink(p, id); t = await tok(p);
-      const r = [ratio(t.ink, t.accent), ratio(t.accent, t.bg), ratio(t.accent, t.surface), ratio(t.accent, t.surface2)];
-      check(theme + ' ' + (id || 'oxblood') + ': button text and accent text reach 4.5:1', Math.min(...r) >= 4.5, r.map(x => x.toFixed(2)).join(' '));
-      const sw = await p.evaluate((id) => { const el = document.querySelector('.inkbtn[data-ink="' + id + '"]'); return [el.style.getPropertyValue('--sl'), el.style.getPropertyValue('--sd'), getComputedStyle(el.querySelector('i')).backgroundColor]; }, id);
-      check(theme + ' ' + (id || 'oxblood') + ': the swatch matches the real accent', rgbHex(sw[2]) === t.accent && sw[theme === 'light' ? 0 : 1] === t.accent, sw.join(' ') + ' vs ' + t.accent);
-    }
+    await look(p, theme); t = await tok(p);
+    const r = [ratio(t.ink, t.accent), ratio(t.accent, t.bg), ratio(t.accent, t.surface), ratio(t.accent, t.surface2)];
+    check(theme + ': button text and accent text reach 4.5:1', Math.min(...r) >= 4.5, r.map(x => x.toFixed(2)).join(' '));
   }
-  check('the buttons really use the ink', rgbHex(await p.evaluate(() => getComputedStyle(document.querySelector('#bk-save')).backgroundColor)) === (await tok(p)).accent);
-
-  // ---- an ink follows the device and the choice ----
-  p = await open('light');
-  await ink(p, 'rust');
-  check('the default + Rust: the dark Rust', (await tok(p)).accent === '#f0894a');
-  await look(p, 'light');
-  check('then Light: the light Rust', (await tok(p)).accent === '#983d0c');
-  await look(p, 'device');
-  check('then My device on a light device: still the light Rust', (await tok(p)).accent === '#983d0c');
-  await look(p, 'dark');
-  check('then Dark: the dark Rust again', (await tok(p)).accent === '#f0894a');
+  check('the buttons really use the accent', rgbHex(await p.evaluate(() => getComputedStyle(document.querySelector('#bk-save')).backgroundColor)) === (await tok(p)).accent);
 
   // ---- saved and restored ----
-  await look(p, 'light'); await ink(p, 'moss'); await p.waitForTimeout(800);
+  p = await open('light');
+  await look(p, 'light'); await p.waitForTimeout(800);
   await p.reload(); await p.waitForTimeout(600);
   t = await tok(p);
-  check('a reload keeps the choice', t.attrs[0] === 'light' && t.attrs[1] === 'moss' && t.accent === '#2c6537', t.attrs.join(',') + ' ' + t.accent);
+  check('a reload keeps the choice', t.attrs[0] === 'light' && t.accent === '#8c1d2b', t.attrs.join(',') + ' ' + t.accent);
   await p.click('#t-settings');
-  check('and the buttons show it', (await p.getAttribute('[data-look="light"]', 'aria-pressed')) === 'true' && (await p.getAttribute('.inkbtn[data-ink="moss"]', 'aria-pressed')) === 'true');
+  check('and the buttons show it', (await p.getAttribute('[data-look="light"]', 'aria-pressed')) === 'true');
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('hunters-journal-v1')).settings);
-  check('it is saved with the journal, so a backup carries it', saved.theme === 'light' && saved.ink === 'moss', JSON.stringify(saved));
+  check('it is saved with the journal, so a backup carries it', saved.theme === 'light', JSON.stringify(saved));
 
   // ---- My device survives a reload too ----
   await look(p, 'device'); await p.waitForTimeout(800);
@@ -104,7 +86,7 @@ const INKS = ['', 'moss', 'midnight', 'brass', 'rust', 'dust'];
   check('and keeps the hunter', (await p.evaluate(() => window.__journal.S().sheet.name)) === 'Dee Ray');
   p = await open('light', { settings: { theme: 'banana', ink: 'nosuchink' } });
   t = await tok(p);
-  check('an unknown theme and ink fall back to the defaults', DARK(t), t.attrs.join(','));
+  check('an unknown theme and an old ink fall back to the defaults', DARK(t), t.attrs.join(','));
   p = await open('light', { settings: { theme: '"><x', ink: '"><script>window.__pwned=1</script>' } });
   t = await tok(p);
   check('hostile text in the saved look does nothing', DARK(t) && !(await p.evaluate(() => window.__pwned)));
@@ -114,9 +96,9 @@ const INKS = ['', 'moss', 'midnight', 'brass', 'rust', 'dust'];
 
   // ---- phone width and a look at it ----
   for (const scheme of ['light', 'dark']) {
-    p = await open('light', { settings: { ink: 'rust', theme: scheme } }, { width: 390, height: 800 });
+    p = await open('light', { settings: { theme: scheme } }, { width: 390, height: 800 });
     check('phone ' + scheme + ': no sideways scroll with the settings open', await p.evaluate(() => document.documentElement.scrollWidth <= 390), await p.evaluate(() => document.documentElement.scrollWidth));
-    await p.locator('#inks').scrollIntoViewIfNeeded();
+    await p.locator('#dicesets').scrollIntoViewIfNeeded();
     await p.screenshot({ path: path.join(__dirname,'out','look-' + scheme + '-phone.png') });
   }
 
