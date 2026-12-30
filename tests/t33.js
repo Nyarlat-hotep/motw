@@ -67,12 +67,13 @@ async function supa(route) {
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     await p.goto(URL0); await p.waitForTimeout(400);
     if (!first.length) first.push(await p.isVisible('#acc-in') && !await p.isVisible('.wrap'));
-    await p.click('#acc-x'); if (first.length === 1) { await p.goto(URL0); await p.waitForTimeout(300); first.push(await p.isVisible('#p-hunter')); }
-    return p;
+    await p.click('#acc-x'); if (first.length === 1) { await p.goto(URL0); await p.waitForTimeout(300); first.push(await p.isVisible('#mk-h')); }
+    await leave(p); return p;
   };
+  const leave = async p => { if (await p.isVisible('#mk-h')) await p.click('[data-mk="later"]'); };   // with no hunter, the character creator is in front of the journal
   const st = p => p.evaluate(() => window.__journal.acct.st);
   const until = (p, s) => p.waitForFunction(x => window.__journal.acct.st === x, s, { timeout: 8000 }).catch(() => {});
-  const signIn = async (p, who) => { nextUser = who; if (!await p.isVisible('#acc-in')) await p.click('#logout'); await p.click('#acc-in'); await p.waitForURL(URL0 + '**'); await p.waitForFunction(() => window.__journal && ['ok', 'ask'].includes(window.__journal.acct.st), null, { timeout: 8000 }).catch(() => {}); };
+  const signIn = async (p, who) => { nextUser = who; await leave(p); if (!await p.isVisible('#acc-in')) await p.click('#logout'); await p.click('#acc-in'); await p.waitForURL(URL0 + '**'); await p.waitForFunction(() => window.__journal && ['ok', 'ask'].includes(window.__journal.acct.st), null, { timeout: 8000 }).catch(() => {}); };
   const name = (p, v) => p.evaluate(x => { window.__journal.S().sheet.name = x; window.__journal.scheduleSave(); }, v);
   const get = p => p.evaluate(() => window.__journal.S().sheet.name);
   const saved = async (who, v) => { for (let i = 0; i < 50; i++) { if (db[who] && db[who].data.sheet.name === v) return true; await new Promise(r => setTimeout(r, 100)); } return false; };
@@ -90,7 +91,7 @@ async function supa(route) {
   check('the log in button opens the log in page, in place of the journal', await a.isVisible('#acc-in') && !await a.isVisible('.wrap') && !await a.isVisible('.tabs'));
   await a.goBack(); check('Back returns to the journal', await a.isVisible('#p-hunter') && !await a.isVisible('#accpg'));
   await a.goto(URL0 + '#login'); await a.waitForTimeout(300); check('the page has its own address', await a.isVisible('#acc-in'));
-  await a.click('#acc-x'); check('and can be passed by', await a.isVisible('#p-hunter') && !/login/.test(a.url())); await a.click('#logout');
+  await a.click('#acc-x'); await leave(a); check('and can be passed by', await a.isVisible('#p-hunter') && !/login/.test(a.url())); await a.click('#logout');
   await a.screenshot({ path: path.join(__dirname, 'out', 'acct-out.png') });
 
   // ---- a new account takes the journal already in the browser ----
@@ -159,6 +160,7 @@ async function supa(route) {
   check('and leaves a blank journal behind', await get(ph) === '' && await ph.evaluate(() => !(localStorage.getItem('hunters-journal-v1') || '').includes('Not sent')));
   check('logging out ends on the log in page', await ph.isVisible('#acc-in') && /logged out/.test(await ph.textContent('#acc-msg')));
   await signIn(ph, 'bob');
+  await ph.waitForTimeout(200); check('a new account goes straight to the character creator', await ph.isVisible('#mk-h') && /Welcome/.test(await ph.textContent('#mk-h')) && !await ph.isVisible('.wrap'));
   check('the next player starts blank', await get(ph) === '' && db.bob && db.bob.data.sheet.name === '');
 
   // ---- a session that ran out, then someone else signs in ----
@@ -174,6 +176,20 @@ async function supa(route) {
   await a.click('[data-acc=theirs]'); await until(a, 'ok');
   check('then the right journal opens', await get(a) === 'Not sent' && db.ann.data.sheet.name === 'Not sent', await get(a));
 
+  // ---- someone who has never been here, and someone who has, on a new device ----
+  const fresh = async () => { const x = await b.newContext({ viewport: { width: 390, height: 844 }, serviceWorkers: 'block' }); await x.route('https://hxdljberlzflbzmbjbwu.supabase.co/**', supa); await x.addInitScript(() => { const f = () => { if (document.querySelector('#mk-h')) sessionStorage.setItem('sawmk', '1'); if (document.querySelector('.wrap') && document.querySelector('.wrap').getClientRects().length && window.__journal && !window.__journal.S().sheet.name) sessionStorage.setItem('sawblank', '1'); requestAnimationFrame(f); }; f(); }); const p = await x.newPage(); p.on('pageerror', e => errs.push('PAGEERR ' + e.message)); await p.goto(URL0); await p.waitForTimeout(300); return p; };
+  const sawIt = (p, k) => p.evaluate(x => !!sessionStorage.getItem(x), k);
+  let f = await fresh(); await signIn(f, 'ann'); await f.waitForTimeout(300);
+  check('a returning player on a new device goes straight to their hunter, with no creator and no blank journal on the way', await get(f) === 'Not sent' && await f.isVisible('.wrap') && !await sawIt(f, 'sawmk') && !await sawIt(f, 'sawblank'), [await sawIt(f, 'sawmk'), await sawIt(f, 'sawblank')]);
+  await f.context().close();
+  f = await fresh(); deny = true; await f.click('#acc-in'); await f.waitForTimeout(900); deny = false;
+  check('a newcomer whose log in did not finish is back on the log in page', await f.isVisible('#acc-in') && /cancelled/.test(await f.textContent('#acc-msg')) && !await sawIt(f, 'sawmk'));
+  await signIn(f, 'zoe'); await f.waitForTimeout(300); check('a brand new account: the creator is the first thing they see', await f.isVisible('#mk-h') && !await sawIt(f, 'sawblank') && db.zoe.rev === 1);
+  await f.click('[data-mk="next"]'); await f.locator('.mkcard').nth(2).click(); const pb = await f.evaluate(() => window.__journal.S().sheet.playbook); await f.click('[data-mk="next"]');
+  await f.click('#w-name'); await f.keyboard.type('Zoe Q', { delay: 700 });   // slow enough for saves to go out while typing
+  check('saving to the account does not disturb the typing', await f.inputValue('#w-name') === 'Zoe Q' && await f.evaluate(() => document.activeElement.id) === 'w-name'); check('answers reach the account as they go', await saved('zoe', 'Zoe Q') && db.zoe.data.sheet.playbook === pb);
+  const f2 = await fresh(); await signIn(f2, 'zoe'); await f2.waitForTimeout(300); check('and another device carries on with the same hunter', await f2.isVisible('#mk-h') && await get(f2) === 'Zoe Q'); await f.context().close(); await f2.context().close();
+
   // ---- decide later ----
   const c = await device(); await name(c, 'Mine'); await c.waitForTimeout(700); await signIn(c, 'ann');
   check('a journal made before signing in: asked', await st(c) === 'ask');
@@ -186,7 +202,7 @@ async function supa(route) {
   check('cancelling says so and changes nothing', await st(c) === 'off' && await get(c) === 'Mine' && !/error=/.test(c.url()));
   await c.goto(URL0 + '?code=forged'); await c.waitForTimeout(500);
   check('a code this browser did not ask for is ignored', await st(c) === 'off' && !await c.evaluate(() => window.__journal.acct.sess));
-  const e = await device(); await signIn(e, 'eve'); await e.evaluate(() => { location.hash = '#login'; }); await e.waitForTimeout(200);
+  const e = await device(); await signIn(e, 'eve'); await leave(e); await e.evaluate(() => { location.hash = '#login'; }); await e.waitForTimeout(200);
   check('a display name is only ever text', !await e.evaluate(() => window.__pwn) && (await e.textContent('#acc-body')).includes('<img'));
 
   // ---- two tabs ----
@@ -194,7 +210,7 @@ async function supa(route) {
   check('opening a second tab writes nothing', db.eve.rev === 1, db.eve.rev);
   await name(e, 'Tab one'); await saved('eve', 'Tab one'); await e.waitForTimeout(300);
   await focus(t2); check('a second tab catches up', await get(t2) === 'Tab one', await get(t2));
-  await e.click('#acc-x');
+  await e.click('#acc-x'); await leave(e);
   // watch every frame, before and after the reload: only the journal and then the Discord page may ever be drawn
   const watch = () => { const f = () => { try { const vis = q => { const n = document.querySelector(q); return !!n && n.getClientRects().length > 0; }; const l = JSON.parse(sessionStorage.getItem('seen') || '[]'), v = [vis('#acc-out') && 'logout-page', vis('.wrap') && 'journal', vis('#acc-in') && 'discord'].filter(Boolean).join('+') || 'none'; if (l[l.length - 1] !== v) { l.push(v); sessionStorage.setItem('seen', JSON.stringify(l)); } } catch (x) {} requestAnimationFrame(f); }; f(); };
   await e.addInitScript(watch); await e.evaluate(watch);

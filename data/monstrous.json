@@ -224,7 +224,7 @@
     {
       "id": "breed-origin",
       "title": "Monster breed: your story",
-      "intro": "You are part human and part monster. Decide if you were born this way or were human and changed. Also decide if you have always tried to be good, or used to be evil and switched sides. Your breed is built from a curse, moves (above) and natural attacks.",
+      "intro": "You are part human and part monster. Decide if you were born this way or were human and changed. Also decide if you have always tried to be good, or used to be evil and switched sides. Your breed is built from a curse, moves and natural attacks.",
       "pick": 0,
       "text": true,
       "placeholder": "How did you become what you are, and how did you end up on the side of good?"

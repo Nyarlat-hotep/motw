@@ -48,7 +48,7 @@ const isEpic = (n) => /,| the | of |Who /.test(n) || epis.some(e => n.startsWith
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium' }).catch(() => chromium.launch());
   const open = async (viewport) => {
     const ctx = await b.newContext({ viewport: viewport || { width: 1100, height: 900 }, colorScheme: 'dark' });
-    await ctx.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('hunters-journal-v1', JSON.stringify({ hv: 'build', wiz: 1 })); sessionStorage.setItem('seeded', '1'); } });
+    await ctx.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { localStorage.setItem('hunters-journal-v1', JSON.stringify({ hv: 'build', wiz: 2, sheet: { playbook: 'The Flake', making: 1 } })); sessionStorage.setItem('seeded', '1'); } });
     const p = await ctx.newPage();
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     p.on('console', m => { if (m.type() === 'error' && !/Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
@@ -57,11 +57,11 @@ const isEpic = (n) => /,| the | of |Who /.test(n) || epis.some(e => n.startsWith
   };
   const chipsOf = (p, sel) => p.$$eval(sel, els => els.map(e => e.textContent.replace(/^\+\s*/, '')));
   let p = await open();
-  check('the builder is on Who they are', /Who are they/.test(await p.textContent('#wiz')));
-  check('before pressing anything there is a hint about the worlds, and no name chips', (await p.locator('[data-wsug]').count()) === 0 && /plain to ridiculous/.test(await p.textContent('#wsugg')));
+  check('the creator is on the name', /their name/.test(await p.textContent('#mk-h')));
+  check('before pressing anything there are no name chips', (await p.locator('[data-wsug]').count()) === 0);
   await p.click('#wrand');
   let names = await chipsOf(p, '[data-wsug]');
-  check('Surprise me gives six name chips', names.length === 6 && dupes(names) === 0, names.join(' | '));
+  check('Give me ideas gives six name chips', names.length === 6 && dupes(names) === 0, names.join(' | '));
   await p.locator('[data-wsug]').nth(2).click();
   check('tapping one fills the name exactly, quotes and all', (await p.inputValue('#w-name')) === names[2] && (await p.evaluate(() => window.__journal.S().sheet.name)) === names[2], names[2]);
   const ui = [];
@@ -73,6 +73,8 @@ const isEpic = (n) => /,| the | of |Who /.test(n) || epis.some(e => n.startsWith
 
   // catchphrases
   await p.reload(); await p.waitForTimeout(500);
+  const toCatch = async () => { while (!/catchphrase/.test(await p.textContent('#mk-h'))) { const n = p.locator('[data-mk="next"]'); for (let k = 0; await n.isDisabled() && k < 9; k++) await p.locator('.mkopt, .mkcard').nth(k).click(); await n.click(); } };
+  await toCatch();
   let cc = await chipsOf(p, '[data-wcatch]');
   check('the catchphrase chips start as the original six', cc.join('|') === POOL.CATCHES.join('|'), cc.join(' | '));
   check('there is a More ideas button', (await p.locator('#wcatchmore').count()) === 1);
@@ -83,7 +85,7 @@ const isEpic = (n) => /,| the | of |Who /.test(n) || epis.some(e => n.startsWith
   check('the keyboard stays on the button', await p.evaluate(() => document.activeElement && document.activeElement.id === 'wcatchmore'));
   await p.locator('[data-wcatch]').nth(4).click();
   check('tapping one fills the field and the sheet', (await p.inputValue('#w-catch')) === next[4] && (await p.evaluate(() => window.__journal.S().sheet.catch)) === next[4], next[4]);
-  await p.click('#wpills button >> nth=0'); await p.click('#wpills button >> nth=1'); await p.waitForTimeout(150);
+  await p.click('[data-mk="back"]'); await p.waitForTimeout(150); await toCatch();
   check('moving between steps keeps the ideas on show, not the original six', (await chipsOf(p, '[data-wcatch]')).join('|') === next.join('|'));
   const seenC = new Set(next);
   for (let i = 0; i < 60; i++) { await p.click('#wcatchmore'); (await chipsOf(p, '[data-wcatch]')).forEach(x => seenC.add(x)); }
@@ -91,10 +93,11 @@ const isEpic = (n) => /,| the | of |Who /.test(n) || epis.some(e => n.startsWith
 
   // phone
   p = await open({ width: 390, height: 800 });
-  await p.click('#wrand'); await p.click('#wcatchmore');
+  await p.click('#wrand');
   check('phone: no sideways scroll with the longest lines showing', await p.evaluate(() => document.documentElement.scrollWidth <= 390), await p.evaluate(() => document.documentElement.scrollWidth));
   await p.locator('#wsugg').scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(__dirname,'out','names-phone.png') });
-  await p.locator('#wcatchbox').scrollIntoViewIfNeeded(); await p.screenshot({ path: path.join(__dirname,'out','catch-phone.png') });
+  await p.fill('#w-name', 'Ada'); await toCatch(); await p.click('#wcatchmore'); check('phone: nor with the longest catchphrases', await p.evaluate(() => document.documentElement.scrollWidth <= 390));
+  await p.screenshot({ path: path.join(__dirname,'out','catch-phone.png') });
 
   console.log(results.map(r=>r.join(' | ')).join('\n'));
   const fails = results.filter(r=>r[0]==='FAIL').length;

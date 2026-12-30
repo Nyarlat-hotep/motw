@@ -262,7 +262,7 @@
   {
    "id": "who-lost",
    "title": "Who you lost",
-   "intro": "Pick one or more of these. The sheet has a blank line after each, so write in who they were.",
+   "intro": "Who did the monster take from you? Pick one or more.",
    "pick": [
     1,
     5
@@ -293,7 +293,7 @@
   {
    "id": "my-prey",
    "title": "What did it? My prey",
-   "intro": "Agree a monster breed with the Keeper. That breed is your prey, and it is what took them from you.",
+   "intro": "What kind of monster took them from you? Decide with the Keeper. Hunting this kind is what drives you.",
    "pick": 0,
    "text": true,
    "placeholder": "Monster breed"

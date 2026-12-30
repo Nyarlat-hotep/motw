@@ -25,6 +25,7 @@ const LONG = { sheet: { name: 'Bartholomew Ezekiel Montgomery-Featherstonehaugh 
     p.on('pageerror', e => errs.push('PAGEERR ' + e.message));
     p.on('console', m => { if (m.type()==='error' && !/Failed to load resource/.test(m.text())) errs.push('CONSOLE ' + m.text()); });
     await p.goto(URL+'#hunter'); await p.waitForTimeout(600);
+    if (await p.isVisible('#mk')) await p.click('[data-mk="later"]');   // with no hunter the character creator opens first
     return p;
   };
   const card = async (p, file) => {
@@ -58,8 +59,6 @@ const LONG = { sheet: { name: 'Bartholomew Ezekiel Montgomery-Featherstonehaugh 
   check('close shuts the card', !(await p.evaluate(()=>document.querySelector('#hcdlg').open)));
   await p.click('#hv-sheet [data-hcard]'); await p.waitForTimeout(200); await p.keyboard.press('Escape'); await p.waitForTimeout(100);
   check('Escape shuts it too', !(await p.evaluate(()=>document.querySelector('#hcdlg').open)));
-  await p.click('#seg-build'); await p.locator('#wpills button').nth(7).click(); await p.waitForTimeout(100); await p.click('#wbody [data-hcard]'); await p.waitForTimeout(300);
-  check('the builder\'s review step opens it as well', await p.evaluate(()=>document.querySelector('#hcdlg').open));
 
   // ---- nobody yet ----
   p = await open();
