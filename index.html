@@ -472,34 +472,20 @@ details.sect > .body { padding: 0 16px 16px; }
 @media (prefers-reduced-motion: reduce) { .candles .fl, .candles .ff, .candles .sm, .candles .em, .candles .hl { animation: none !important; } .candles .bd { transition: none; } }
 .lucknote { margin: 6px 0 0; font-size: 14px; color: var(--muted); }
 .lucknote.low { color: var(--bad); }
-/* first night: the start-here card, backup nudges, and the "I want to" lookup on Play */
+/* backup nudges, and the lists the dropdowns open */
 .bknudge { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; margin: 12px 0; font-style: normal; }
 .bknudge span { flex: 1 1 240px; }
-.want { position: relative; }
 #hv-sheet select, #wiz select, #czopts select, #invdlg select, #retdlg select { -webkit-appearance: none; appearance: none; cursor: pointer; background-color: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 9px 40px 9px 12px;
   background-image: linear-gradient(45deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px)), linear-gradient(-45deg, transparent calc(50% - 1px), var(--ink) calc(50% - 1px), var(--ink) calc(50% + 1px), transparent calc(50% + 1px));
   background-position: calc(100% - 23px) 50%, calc(100% - 16px) 50%; background-size: 7px 7px; background-repeat: no-repeat; }
 #hv-sheet select:hover, #hv-sheet select[aria-expanded="true"], #wiz select:hover, #wiz select[aria-expanded="true"], #czopts select:hover, #czopts select[aria-expanded="true"], #invdlg select:hover, #invdlg select[aria-expanded="true"], #retdlg select:hover, #retdlg select[aria-expanded="true"] { border-color: var(--accent); }
 .ddpop { position: fixed; z-index: 30; margin: 0; padding: 6px; list-style: none; overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); outline: none; }
-.ddpop:focus-visible .wantopt.on { outline: 2px solid var(--accent); outline-offset: -2px; }
-.ddpop .wanthd:first-child { border-top: 0; margin-top: 0; }
-.wantdd { position: relative; }
-.wantbtn { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 12px; text-align: left; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 12px 16px; min-height: 52px; cursor: pointer; font-family: var(--body); font-size: 24px; color: var(--ink); }
-.wantbtn i { color: var(--muted); }
-.wantbtn:hover, .wantbtn[aria-expanded="true"] { border-color: var(--accent); }
-.wantbtn svg { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .15s ease; }
-.wantbtn[aria-expanded="true"] svg { transform: rotate(180deg); }
-.wantlist { position: absolute; z-index: 8; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; max-height: min(60vh, 420px); overflow-y: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; box-shadow: 0 12px 32px rgba(0, 0, 0, .28); outline: none; }
-.wantopt { padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 17px; line-height: 1.35; }
-.wantopt:hover { background: var(--surface2); }
-.wantopt.on { background: var(--surface2); box-shadow: inset 3px 0 0 var(--accent); }
-.wantlist:focus-visible .wantopt.on { outline: 2px solid var(--accent); outline-offset: -2px; }
-.wantlist .wantopt { font-size: 24px; padding: 10px 14px; }   /* the I want to list only; the other site dropdowns keep their size */
-.wantlist { border-radius: 16px; }
-.wantlist .wanthd { font-size: 17px; }
-.wanthd { padding: 12px 12px 4px; font-size: 14px; letter-spacing: .06em; color: var(--accent); border-top: 1px solid var(--line); margin-top: 6px; }
-.want p { margin: 12px 4px 0; }
-.want p { margin: 8px 0 0; }
+.ddpop:focus-visible .ddopt.on { outline: 2px solid var(--accent); outline-offset: -2px; }
+.ddpop .ddhd:first-child { border-top: 0; margin-top: 0; }
+.ddopt { padding: 9px 12px; border-radius: 6px; cursor: pointer; font-size: 17px; line-height: 1.35; }
+.ddopt:hover { background: var(--surface2); }
+.ddopt.on { background: var(--surface2); box-shadow: inset 3px 0 0 var(--accent); }
+.ddhd { padding: 12px 12px 4px; font-size: 14px; letter-spacing: .06em; color: var(--accent); border-top: 1px solid var(--line); margin-top: 6px; }
 /* hunter card: the picture is always dark, the box around it follows the theme */
 .hcdlg { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 6px; padding: 16px; width: min(960px, calc(100vw - 24px)); max-height: calc(100vh - 24px); }
 .hcdlg::backdrop { background: rgba(0, 0, 0, .65); }
@@ -514,9 +500,11 @@ details.sect > .body { padding: 0 16px 16px; }
 .sectitle { font-family: var(--display); font-size: 26px; letter-spacing: .04em; text-transform: uppercase; margin: 28px 0 12px; }
 
 .cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; }
-.eos { display: grid; gap: 6px; }
-.eos label { display: flex; gap: 10px; align-items: flex-start; }
-.eos input { flex: none; width: 20px; height: 20px; margin-top: 3px; accent-color: var(--accent); }
+.ritual p { font-size: 18px; }
+.eos { display: grid; gap: 10px; margin: 14px 0 18px; }
+.eos label { display: flex; gap: 14px; align-items: center; min-height: 56px; padding: 10px 14px; border: 2px solid var(--line); border-radius: 10px; font-size: 18px; line-height: 1.4; cursor: pointer; }
+.eos label:has(input:checked) { border-color: var(--good); background: var(--good-bg); }
+.eos input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--good); }
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); border: 2px dashed var(--line); border-radius: 8px; }
 .foot { margin-top: 36px; color: var(--muted); font-size: 14px; }
 
@@ -1003,7 +991,6 @@ span.mc-out { display: grid; }
 #hv-play .lucknote { margin-top: 10px; }
 #hv-play .psel p { margin-top: 8px; }
 #hv-play .psel h3 + p { margin-top: 6px; }
-#hv-play .want p { margin-top: 12px; }
 @media (max-width: 700px) { #hv-play .card { padding: 20px; } #hv-play .play, #hv-play .pvit, #hv-play .pmid, #hv-play #play-moves { gap: 16px; } }
 @media (max-width: 1060px) { .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pvit { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); align-items: start; } }
 @media (max-width: 700px) { .play { grid-template-columns: minmax(0, 1fr); } }
@@ -1410,7 +1397,7 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
     <section class="sect gsect" id="sect-keeper">
       <h2 class="gsh">Running the game (for the Keeper)</h2>
       <div class="body">
-        <p>For whoever runs the game. It is a plain-English summary of the Keeper's reference sheets; the printed sheets have the final word. When it is time to wrap up, the End the session button on Play walks everyone through XP and healing.</p>
+        <p>For whoever runs the game. It is a plain-English summary of the Keeper's reference sheets; the printed sheets have the final word. When it is time to wrap up, the End the session button on Play asks the four questions and adds each player's XP.</p>
         <h3>Your job</h3>
         <p>Three goals: make the world feel real, play to find out what happens, and make the hunters' lives dangerous and scary. When you say what happens next, let four things guide you: the principles below, the rules, what you prepared, and honesty.</p>
         <h3>Principles</h3>
@@ -2975,62 +2962,10 @@ function renderRollas() { renderPlay(); applyMast(); }
 function photoMsg(t) { $('#photomsg').textContent = t || ''; }
 
 /* ---------- play screen ---------- */
-var play = { wantOpen: false, wantIx: -1, msg: '', wound: 0, want: '' };
-var rit = { open: false, eos: [false, false, false, false], heal: 'none', clear: true, done: null };   // the end-of-session panel; nothing it holds is saved
-/* what a new player says they want to do: the move that covers it, or a line of advice when no move does */
-var WANTS = [
-  ['fight something', 'kick'], ['shield someone from harm', 'prot'], ['do something risky, or keep my nerve', 'act'], ['sneak, run, climb or dodge', 'act'],
-  ['help another hunter with their roll', 'help'], ['look for clues, or work out what it is', 'inv'], ['size up a dangerous spot', 'read'], ['talk someone into something', 'manip'], ['cast a spell', 'magic'],
-  ['give first aid', '', 'First aid needs no roll unless one of your playbook moves says so. A wound of 1 to 3 harm heals 1 harm, and an unstable wound becomes stable.'],
-  ['something else', '', 'If nothing fits, it is not a move. Say what your hunter does and the Keeper tells you what happens. No roll.']
-];
-/* the list behind the lookup: the everyday wants, then the hunter's own moves by name, then the two answers that are not moves */
-function wantList() {
-  var own = S.sheet.custom.map(function (c) { var m = BYID['x' + c.id]; if (!m) return null; var t = m.name + (m.trig ? ': ' + m.trig.charAt(0).toLowerCase() + m.trig.slice(1) : ''); return [t.length > 84 ? t.slice(0, 81) + '...' : t, m.id]; }).filter(Boolean);
-  return WANTS.slice(0, 9).concat(own, WANTS.slice(9));
-}
-/* "Not sure which move?": a dropdown of plain-English aims, drawn by hand so its open list matches the site */
-function wantDD() {
-  var all = wantList(), n = all.length - 11, open = play.wantOpen, ix = play.wantIx;
-  function opts(a, b) { return all.slice(a, b).map(function (x, k) { var i = a + k; return '<li role="option" id="pl-wo-' + i + '" data-want="' + i + '" class="wantopt' + (i === ix ? ' on' : '') + '" aria-selected="' + (i === ix) + '">' + esc(x[0]) + '</li>'; }).join(''); }
-  var list = '<ul class="wantlist" id="pl-wantlist" role="listbox" tabindex="-1" aria-label="I want to"' + (ix >= 0 ? ' aria-activedescendant="pl-wo-' + ix + '"' : '') + '>' +
-    opts(0, 9) + (n ? '<li class="wanthd" role="presentation">Use one of my own moves</li>' + opts(9, 9 + n) : '') + '<li class="wanthd" role="presentation">Or</li>' + opts(9 + n, all.length) + '</ul>';
-  return '<div class="want"><div class="wantdd"><button type="button" class="wantbtn" id="pl-want" aria-haspopup="listbox" aria-expanded="' + !!open + '" aria-controls="pl-wantlist"><span>Not sure which move? <i>I want to...</i></span>' +
-    '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button>' + (open ? list : '') + '</div>' +
-    (play.want ? '<p class="small" role="status">' + esc(play.want) + '</p>' : '') + '</div>';
-}
-function wantOpen(on, ix) {
-  play.wantOpen = on; play.wantIx = on ? (ix == null ? 0 : ix) : -1;
-  renderPlay();
-  var el = $(on ? '#pl-wantlist' : '#pl-want'); if (el) el.focus();
-  if (on) { var o = $('#pl-wo-' + play.wantIx); if (o) o.scrollIntoView({ block: 'nearest' }); }
-}
-function wantPick(i) {
-  var x = wantList()[i], R = S.roller; if (!x) return;
-  if (x[1]) { R.move = x[1]; R.stat = BYID[x[1]].stat; play.want = 'That is ' + BYID[x[1]].name + '. It is picked for you: read what it says, then roll.'; }
-  else play.want = x[2];
-  play.wantOpen = false; play.wantIx = -1;
-  renderRoller(); scheduleSave();
-  var b = $('#pl-want'); if (b) b.focus();
-}
-document.addEventListener('click', function (e) {
-  if (e.target.closest('#pl-want')) { wantOpen(!play.wantOpen); return; }
-  var o = e.target.closest('[data-want]'); if (o) { wantPick(+o.dataset.want); return; }
-  if (play.wantOpen && !e.target.closest('.wantdd')) wantOpen(false);
-});
-document.addEventListener('keydown', function (e) {
-  var k = e.key, n = wantList().length;
-  if (e.target.id === 'pl-want' && !play.wantOpen && (k === 'ArrowDown' || k === 'ArrowUp')) { e.preventDefault(); wantOpen(true, k === 'ArrowUp' ? n - 1 : 0); return; }
-  if (e.target.id !== 'pl-wantlist') return;
-  var i = play.wantIx;
-  if (k === 'ArrowDown') i = Math.min(n - 1, i + 1); else if (k === 'ArrowUp') i = Math.max(0, i - 1); else if (k === 'Home') i = 0; else if (k === 'End') i = n - 1;
-  else if (k === 'Enter' || k === ' ') { e.preventDefault(); wantPick(i); return; }
-  else if (k === 'Escape' || k === 'Tab') { if (k === 'Escape') e.preventDefault(); wantOpen(false); return; }
-  else return;
-  e.preventDefault(); wantOpen(true, i);
-});
+var play = { msg: '', wound: 0 };
+var rit = { open: false, eos: [false, false, false, false] };   // the end-of-session panel; nothing it holds is saved
 /* Selects on the Sheet keep their native element (values, data-bind and change handlers stay as they are),
-   but open a hand-drawn list styled like the Play dropdown instead of the browser's own. */
+   but open a hand-drawn list in the site's style instead of the browser's own. */
 var DDSCOPE = '#hv-sheet select, #wiz select, #czopts select, #invdlg select, #retdlg select', dd = { sel: null, el: null, ix: -1 };
 function ddClose(back) {
   if (!dd.el) return;
@@ -3041,17 +2976,17 @@ function ddClose(back) {
 function ddDraw() {
   var h = '', sel = dd.sel;
   [].forEach.call(sel.children, function (c) {
-    if (c.tagName === 'OPTGROUP') { h += '<li class="wanthd" role="presentation">' + esc(c.label) + '</li>'; [].forEach.call(c.children, row); } else row(c);
+    if (c.tagName === 'OPTGROUP') { h += '<li class="ddhd" role="presentation">' + esc(c.label) + '</li>'; [].forEach.call(c.children, row); } else row(c);
   });
   function row(o) {
     var i = o.index;
-    h += '<li role="option" id="ddo-' + i + '" data-ddi="' + i + '" class="wantopt' + (i === dd.ix ? ' on' : '') + '" aria-selected="' + (i === sel.selectedIndex) + '"' + (o.disabled ? ' aria-disabled="true"' : '') + '>' + esc(o.textContent) + '</li>';
+    h += '<li role="option" id="ddo-' + i + '" data-ddi="' + i + '" class="ddopt' + (i === dd.ix ? ' on' : '') + '" aria-selected="' + (i === sel.selectedIndex) + '"' + (o.disabled ? ' aria-disabled="true"' : '') + '>' + esc(o.textContent) + '</li>';
   }
   dd.el.innerHTML = h; dd.el.setAttribute('aria-activedescendant', 'ddo-' + dd.ix);
   var on = dd.el.querySelector('.on'); if (on) on.scrollIntoView({ block: 'nearest' });
 }
 function ddOpen(sel) {
-  ddClose(false); wantOpen && play.wantOpen && wantOpen(false);
+  ddClose(false);
   var r = sel.getBoundingClientRect(), el = document.createElement('ul'), below = innerHeight - r.bottom - 12, above = r.top - 12;
   el.className = 'ddpop'; el.id = 'ddpop'; el.setAttribute('role', 'listbox'); el.tabIndex = -1;
   if (sel.getAttribute('aria-label')) el.setAttribute('aria-label', sel.getAttribute('aria-label')); else if (sel.labels && sel.labels[0]) el.setAttribute('aria-label', sel.labels[0].textContent);
@@ -3190,7 +3125,6 @@ function renderPlay() {
   var pass = pbPicked().filter(function (m) { return m.kind === 'passive'; });
   var wd = $('#pl-weird'), weirdOpen = (wd && wd.open) || R.move === 'plain' || weird.some(function (m) { return m.id === R.move; });
   $('#play-moves').innerHTML =
-    wantDD() +
     '<div class="card"><span class="lbl">Basic moves</span><div class="pmoves">' + basic.map(pmoveBtn).join('') + '</div>' +
       '<details class="pnest"' + (weirdOpen ? ' open' : '') + ' id="pl-weird"><summary class="lbl" style="margin:0">Weird moves and plain rolls</summary><div class="pmoves">' + weird.map(pmoveBtn).join('') +
       '<button type="button" class="pmove" data-pmove="plain" aria-pressed="' + (R.move === 'plain') + '"><span>Plain roll</span><small>' + STATNAME[R.stat] + ' ' + fmtI(sh.stats[R.stat]) + '</small></button></div></details></div>' +
@@ -3215,7 +3149,7 @@ function renderPlay() {
   var host = $('#hv-play');
   host.addEventListener('click', function (e) {
     var t = e.target, sh = S.sheet, R = S.roller, g;
-    if ((g = t.closest('[data-pmove]'))) { play.want = ''; R.move = g.dataset.pmove; if (R.move !== 'plain') R.stat = BYID[R.move].stat; renderRoller(); scheduleSave(); return; }
+    if ((g = t.closest('[data-pmove]'))) { R.move = g.dataset.pmove; if (R.move !== 'plain') R.stat = BYID[R.move].stat; renderRoller(); scheduleSave(); return; }
     if ((g = t.closest('[data-pstat]'))) { R.stat = g.dataset.pstat; renderRoller(); scheduleSave(); return; }
     if ((g = t.closest('[data-padj]'))) {
       var k = g.dataset.padj, dd = +g.dataset.d;
@@ -3242,94 +3176,40 @@ function renderPlay() {
   });
 })();
 
-/* ---------- end of the session: a short guided panel on Play ---------- */
-/* It opens in place of the moves column and changes nothing until Finish. Then: XP is marked (once a night for each hunter), harm is healed if chosen,
-   the roller's bonuses and hold are cleared, and a few lines about tonight are added to the hunter's Notes. */
+/* ---------- end of the session: the four questions and one button ---------- */
+/* It opens in place of the moves column. The button marks XP, once a night for each hunter, and does nothing else (Taylor, 2026-12-30). */
 function localDate() { var d = new Date(); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 var TONIGHT = 12 * 36e5;
 function ritApplied() { return Date.now() - (+S.sheet.xpAt || 0) < TONIGHT; }   // this hunter already got tonight's XP
 function ritXp() { var n = rit.eos.filter(Boolean).length; return ritApplied() ? 0 : n >= 3 ? 2 : n >= 1 ? 1 : 0; }
-function ritOpen(cont) {   // cont: the session is to be continued, so forward, ongoing and hold are left alone unless the player says otherwise
-  rit.open = true; rit.done = null; rit.heal = 'none'; rit.clear = cont !== true; rit.eos = [false, false, false, false];
+function ritShow(on) {
+  rit.open = on; rit.eos = [false, false, false, false];
   renderPlay();
-  var h = $('#rit-h'); if (h) { h.focus(); h.scrollIntoView({ block: 'start' }); }
-}
-function ritClose() { rit.open = false; rit.done = null; renderPlay(); }
-function ritPlan() {
-  var sh = S.sheet, xp = ritXp(), bits = [];
-  bits.push(xp ? 'mark ' + xp + ' XP (you have ' + sh.xp + ')' : ritApplied() ? 'leave XP alone (already added tonight)' : 'mark no XP');
-  if (sh.harm > 0 && rit.heal === 'one') bits.push('heal 1 harm');
-  if (sh.harm > 0 && rit.heal === 'all') bits.push('heal all harm');
-  if (rit.clear) bits.push('clear forward, ongoing, other and hold');
-  bits.push('add a line about tonight to your Notes');
-  return 'Finish will ' + bits.join(', ') + '.';
+  var h = $(on ? '#rit-h' : '#hn-end'); if (h) { h.focus(); if (on) h.scrollIntoView({ block: 'start' }); }
 }
 function ritualHTML() {
-  var sh = S.sheet;
-  if (rit.done) {
-    var d = rit.done;
-    return '<div class="card ritual"><h3 id="rit-h" tabindex="-1">Session ended</h3><p>' + esc(d.line) + '</p>' +
-      '<textarea id="rit-text" readonly rows="8" aria-label="What was written for tonight">' + esc(d.text) + '</textarea>' +
-      '<div class="actions" style="align-items:center"><button class="btn ghost sm" type="button" data-rit="copy">Copy this</button><span class="small muted" id="rit-msg" role="status"></span></div>' +
-      bkNudge('Session over. Save what happened tonight.') +
-      '<div class="actions"><button class="btn" type="button" data-rit="close">Close</button></div></div>';
-  }
-  var xp = ritXp();
-  var qs = EOS.map(function (q, i) { return '<label><input type="checkbox" data-riteos="' + i + '"' + (rit.eos[i] ? ' checked' : '') + '><span>' + esc(q) + '</span></label>'; }).join('');
-  var hurt = sh.harm > 0, heal = function (v, label) { return '<label><input type="radio" name="ritheal" value="' + v + '"' + (rit.heal === v ? ' checked' : '') + (hurt || v === 'none' ? '' : ' disabled') + '><span>' + label + '</span></label>'; };
-  return '<div class="card ritual"><h3 id="rit-h" tabindex="-1">End the session</h3>' +
-    '<p class="small muted">Answer the Keeper\'s four questions, collect your XP, heal if the mystery is over, and add a line about tonight to your Notes. Nothing changes until you press Finish.</p>' +
-    '<div><span class="lbl">1. The Keeper\'s four questions</span><div class="eos">' + qs + '</div></div>' +
-    '<div style="margin-top:14px"><span class="lbl">2. Experience</span><p style="margin:0">' + (ritApplied() ? 'Tonight\'s XP is already on your sheet.' : 'XP to mark: <b>' + xp + '</b>. One or two yes answers is 1 XP, three or four is 2.') + '</p></div>' +
-    '<div style="margin-top:14px"><span class="lbl">3. Healing</span><p class="small muted" style="margin:0 0 6px">Healing is for when a mystery ends. ' + (hurt ? 'You have ' + sh.harm + ' harm.' : 'You are unhurt.') + '</p><div class="eos">' +
-      heal('none', 'Not now') + heal('one', 'No chance to rest: heal 1 harm') + heal('all', 'Plenty of time: heal all harm') + '</div></div>' +
-    '<div style="margin-top:14px"><span class="lbl">4. Clean up</span><div class="eos"><label><input type="checkbox" id="rit-clear"' + (rit.clear ? ' checked' : '') + '><span>Clear forward, ongoing, other and any hold</span></label></div></div>' +
-    '<p class="note" id="rit-plan" style="margin-top:14px">' + esc(ritPlan()) + '</p>' +
-    '<div class="actions"><button class="btn" type="button" data-rit="finish">Finish the session</button><button class="btn ghost" type="button" data-rit="cancel">Cancel</button></div></div>';
-}
-function ritFinish() {
-  var sh = S.sheet, R = S.roller, xp = ritXp(), did = [], yes;
-  var asked = EOS.filter(function (q, i) { return rit.eos[i]; });
-  if (xp) { sh.xp = Math.min(sh.xp + xp, 9); sh.xpAt = Date.now(); did.push('Marked ' + xp + ' XP.'); }
-  if (sh.harm > 0 && rit.heal === 'one') { sh.harm = Math.max(0, sh.harm - 1); if (sh.harm < 4) sh.unstable = false; did.push('Healed 1 harm.'); }
-  if (sh.harm > 0 && rit.heal === 'all') { sh.harm = 0; sh.unstable = false; did.push('Healed all harm.'); }
-  var changed = did.length > 0;
-  if (rit.clear) { R.forward = 0; R.ongoing = 0; R.other = 0; S.hold = { n: 0, move: '', asked: [] }; did.push('Cleared forward, ongoing, other and hold.'); }
-  var head = 'Session ended ' + localDate();
-  yes = asked.length ? 'Yes to: ' + asked.map(function (q) { return q.replace(/^Did we /, '').replace(/\?$/, ''); }).join('; ') + '.' : 'No yes answers to the end-of-session questions.';
-  var rows = [yes, did.join(' ')].filter(Boolean), text = [head].concat(rows).join('\n');
-  var again = Date.now() - (+sh.ritAt || 0) < TONIGHT && !changed;   // tonight is already in Notes, and Finish marked and healed nothing this time
-  if (!again) {
-    nbFlush(); sh.ritAt = Date.now();
-    sh.notebook = nbClean((sh.notebook || '') + '<h3>' + head + '</h3>' + rows.map(function (r) { return '<p>' + esc(r) + '</p>'; }).join('')); if (nb.open) nbLoad();
-  }
-  play.wound = 0; play.msg = '';
-  rit.done = { line: again ? 'Nothing new to write: tonight is already in your Notes.' : 'Added to your Notes.', text: text };
-  renderSheet(); renderRoller(); renderPlay(); scheduleSave();
-  var h = $('#rit-h'); if (h) { h.focus(); h.scrollIntoView({ block: 'start' }); }
+  var x = S.sheet.xp, n = ritXp(), top = '<div class="card ritual"><h3 id="rit-h" tabindex="-1">End the session</h3>';
+  if (ritApplied()) return top + '<p>Tonight\'s XP is on your sheet. You have ' + x + ' XP' + (x >= 5 ? ', enough to level up.' : '. You level up at 5.') + '</p>' +
+    '<div class="actions"><button class="btn" type="button" data-rit="close">Close</button></div></div>';
+  return top + '<p>Go through these with your group. Tick each one that is a yes.</p><div class="eos">' +
+    EOS.map(function (q, i) { return '<label><input type="checkbox" data-riteos="' + i + '"' + (rit.eos[i] ? ' checked' : '') + '><span>' + esc(q) + '</span></label>'; }).join('') + '</div>' +
+    '<div class="actions"><button class="btn" type="button" data-rit="add"' + (n ? '' : ' disabled') + '>Add ' + (n ? n + ' ' : '') + 'XP</button><button class="btn ghost" type="button" data-rit="close">Cancel</button></div></div>';
 }
 (function ritEvents() {
   var host = $('#p-hunter');   // End the session sits in the row above the Play view
   host.addEventListener('click', function (e) {
     var b = e.target.closest('[data-rit]'); if (!b) return;
-    var k = b.dataset.rit;
-    if (k === 'open') ritOpen(false);
-    else if (k === 'cancel' || k === 'close') ritClose();
-    else if (k === 'finish') ritFinish();
-    else if (k === 'copy') {
-      var t = rit.done && rit.done.text || '', m = $('#rit-msg');
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { if (m) m.textContent = 'Copied.'; }, function () { if (m) m.textContent = 'Copying was blocked here. Select the text and copy it.'; });
-      else if (m) m.textContent = 'Copying is not available here. Select the text and copy it.';
-    }
+    var k = b.dataset.rit, n = ritXp(), sh = S.sheet;
+    if (k !== 'add') { ritShow(k === 'open'); return; }
+    if (!n) return;
+    sh.xp = Math.min(sh.xp + n, 9); sh.xpAt = Date.now();
+    renderSheet(); renderPlay(); scheduleSave();
+    var h = $('#rit-h'); if (h) h.focus();
   });
   host.addEventListener('change', function (e) {
-    var t = e.target, back;   // back: how to find the same control again, because the panel redraws
-    if (t.dataset && t.dataset.riteos != null) { rit.eos[+t.dataset.riteos] = t.checked; back = '[data-riteos="' + t.dataset.riteos + '"]'; }
-    else if (t.name === 'ritheal') { rit.heal = t.value; back = 'input[name="ritheal"][value="' + t.value + '"]'; }
-    else if (t.id === 'rit-clear') { rit.clear = t.checked; back = '#rit-clear'; }
-    else return;
-    renderPlay();
-    var f = $(back); if (f) f.focus();   // keep the keyboard where it was
+    var i = e.target.dataset && e.target.dataset.riteos; if (i == null) return;
+    rit.eos[+i] = e.target.checked; renderPlay();
+    var f = $('[data-riteos="' + i + '"]'); if (f) f.focus();   // the panel redraws, so keep the keyboard where it was
   });
 })();
 
@@ -3510,7 +3390,7 @@ function sheetClean(sh) { sh.notebook = typeof sh.notebook === 'string' ? nbClea
 function takeHunter(h, build) {
   S.sheet = h.sheet; S.hold = h.hold; sheetClean(S.sheet);
   var R = S.roller; R.forward = 0; R.ongoing = 0; R.other = 0;
-  last = null; play.wound = 0; play.msg = ''; rit.open = false; rit.done = null;
+  last = null; play.wound = 0; play.msg = ''; rit.open = false;
   S.wiz = 0; S.hv = build ? 'build' : 'play';
 }
 function hunterChanged() {
@@ -4832,7 +4712,7 @@ function bkAgo() {
   var d = Math.floor((Date.now() - S.bkAt) / 864e5);
   return d < 1 ? 'today' : d === 1 ? 'yesterday' : d + ' days ago';
 }
-/* The journal lives in one browser on one device, so the places a player is likely to stop (hunter built, session over) offer a backup. */
+/* The journal lives in one browser on one device, so the end of the character creator offers a backup to someone without an account. */
 function bkNudge(why) {
   return '<div class="note bknudge"><span>' + esc(why) + ' Last backup: <b data-bkago>' + bkAgo() + '</b>.</span><button class="btn sm" type="button" data-bk>Download backup</button><span class="small" data-bkmsg role="status"></span></div>';
 }

@@ -1,4 +1,4 @@
-// First night: the start-here card, backup nudges, the "I want to" lookup on Play, what switching playbook says, and marking moves advanced at level-up.
+// First night: the start-here card, backup nudges, what switching playbook says, and marking moves advanced at level-up.
 require('fs').mkdirSync(require('path').join(__dirname,'out'),{recursive:true});
 const { chromium } = require('playwright');
 const followDevice = require('./look');
@@ -50,25 +50,9 @@ function check(name, ok, extra){ results.push([ok?'PASS':'FAIL', name, extra===u
   check('the backup holds the journal', file.app==='hunters-journal' && file.journal.sheet.name==='Dee Ray' && file.journal.sheet.playbook==='The Mundane');
   check('nudge says so and the date updates', /Backup downloaded/.test(await T(p,'#wbody .bknudge [data-bkmsg]')) && (await T(p,'#wbody [data-bkago]'))==='today' && (await st(p)).bkAt>0);
 
-  // ---- on to Play, and the "I want to" lookup ----
+  // ---- on to Play ----
   await p.click('#wtoplay');
   check('Go to Play opens Play', (await p.getAttribute('#t-play','aria-selected'))==='true');
-  const opts = await p.evaluate(()=>[].map.call(document.querySelectorAll('#pl-want option'), o=>o.textContent));
-  check('lookup lists everyday wants, own moves and the two non-moves', opts[0]==='I want to...' && opts.includes('fight something') && opts.includes('give first aid') && opts.includes('something else') && opts.some(o=>/^Panic Button: when you need to escape/.test(o)), opts.join(' | '));
-  check('own moves sit in their own group', (await p.locator('#pl-want optgroup').count())===2 && (await p.getAttribute('#pl-want optgroup >> nth=0','label'))==='Use one of my own moves');
-  await p.selectOption('#pl-want',{label:'fight something'}); await p.waitForTimeout(100);
-  check('fight something picks Kick Some Ass', (await T(p,'.pmove[aria-pressed="true"] span'))==='Kick Some Ass' && (await T(p,'#play-sel h3'))==='Kick Some Ass' && /That is Kick Some Ass/.test(await T(p,'.want p')));
-  await p.selectOption('#pl-want',{label:'talk someone into something'}); await p.waitForTimeout(100);
-  check('talking someone round picks Manipulate Someone and its stat', (await T(p,'#play-sel h3'))==='Manipulate Someone' && (await p.getAttribute('[data-pstat="charm"]','aria-pressed'))==='true');
-  await p.selectOption('#pl-want',{label:opts.find(o=>/^Panic Button/.test(o))}); await p.waitForTimeout(100);
-  check('an own move can be picked from the lookup', (await T(p,'#play-sel h3'))==='Panic Button');
-  await p.selectOption('#pl-want',{label:'give first aid'}); await p.waitForTimeout(100);
-  check('first aid explains there is no roll and leaves the move alone', /First aid needs no roll/.test(await T(p,'.want p')) && (await T(p,'#play-sel h3'))==='Panic Button');
-  await p.selectOption('#pl-want',{label:'something else'}); await p.waitForTimeout(100);
-  check('something else says it is not a move', /it is not a move/.test(await T(p,'.want p')));
-  await p.locator('[data-pmove="act"]').click(); await p.waitForTimeout(100);
-  check('picking a move by hand clears the advice', (await p.locator('.want p').count())===0);
-  await p.screenshot({ path: path.join(__dirname,'out','play-want.png') });
 
   // ---- one roll, and the card is complete ----
   await p.click('#roll'); await p.waitForTimeout(1600);
@@ -143,7 +127,6 @@ function check(name, ok, extra){ results.push([ok?'PASS':'FAIL', name, extra===u
   check('phone: start card fits', (await over())<=0 && await m.locator('#start .start').isVisible(), await over());
   await m.screenshot({ path: path.join(__dirname,'out','start-phone.png') });
   await m.click('#t-play'); await m.waitForTimeout(150);
-  check('phone: play with the lookup fits', (await over())<=0 && await m.locator('#pl-want').isVisible(), await over());
 
   console.log(results.map(r=>r.join(' | ')).join('\n'));
   const fails = results.filter(r=>r[0]==='FAIL').length;

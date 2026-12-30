@@ -92,13 +92,17 @@ const tail = nb.slice(nb.indexOf('<h3>Case: '));
     ok('a level-up is written in Notes', S.sheet.level === 1 && S.sheet.notebook === '<p>Level 1: +1 Tough, max +3</p>', S.sheet.notebook);
     /* the end of the session */
     await p.evaluate(() => { const s = window.__journal.S(); s.sheet.harm = 2; s.roller.ongoing = 1; });
-    await p.click('#hn-end'); await p.check('[data-riteos="0"]'); await p.check('[data-riteos="1"]'); await p.check('[data-riteos="2"]'); await p.check('input[name="ritheal"][value="all"]');
-    await p.click('[data-rit="finish"]'); S = await st(p);
-    ok('ending the session: XP, healing, bonuses, and a line in Notes', S.sheet.xp === 2 && S.sheet.harm === 0 && S.roller.ongoing === 0 && /^<p>Level 1: .*<\/p><h3>Session ended [\d-]+<\/h3><p>Yes to: .*<\/p><p>Marked 2 XP\. Healed all harm\..*<\/p>$/.test(S.sheet.notebook), S.sheet.notebook);
-    const was = S.sheet.notebook; await p.click('[data-rit="close"]'); await p.click('#hn-end'); await p.check('[data-riteos="0"]'); await p.click('[data-rit="finish"]'); S = await st(p);
-    ok('pressing it again the same night gives no second XP and no second note', S.sheet.xp === 2 && S.sheet.notebook === was);
-    await p.evaluate(() => { const s = window.__journal.S().sheet; s.xpAt -= 13 * 36e5; s.ritAt -= 13 * 36e5; }); await p.click('[data-rit="close"]'); await p.click('#hn-end'); await p.check('[data-riteos="0"]'); await p.click('[data-rit="finish"]'); S = await st(p);
-    ok('the next session counts again', S.sheet.xp === 3 && S.sheet.notebook.match(/Session ended/g).length === 2, S.sheet.xp);
+    const was = S.sheet.notebook, tick = async (n) => { for (let i = 0; i < n; i++) await p.check('[data-riteos="' + i + '"]'); };
+    await p.click('#hn-end'); ok('ending the session: no yes, no XP to add', await p.locator('[data-rit="add"]').isDisabled());
+    await tick(1); ok('one yes is 1 XP', await p.textContent('[data-rit="add"]') === 'Add 1 XP');
+    await tick(3); ok('three are 2, and the ticks stay', await p.textContent('[data-rit="add"]') === 'Add 2 XP' && await p.locator('.eos :checked').count() === 3);
+    await p.click('[data-rit="close"]'); ok('Cancel adds nothing', (await st(p)).sheet.xp === 0 && await p.locator('.ritual').count() === 0);
+    await p.click('#hn-end'); await tick(3); await p.click('[data-rit="add"]'); S = await st(p);
+    ok('the button adds the XP and touches nothing else', S.sheet.xp === 2 && S.sheet.harm === 2 && S.roller.ongoing === 1 && S.sheet.notebook === was, S.sheet);
+    ok('and says so', /You have 2 XP\. You level up at 5\./.test(await p.textContent('.ritual')));
+    await p.click('[data-rit="close"]'); await p.click('#hn-end'); ok('the same night there is no second helping', await p.locator('[data-rit="add"]').count() === 0);
+    await p.evaluate(() => { window.__journal.S().sheet.xpAt -= 13 * 36e5; }); await p.click('[data-rit="close"]'); await p.click('#hn-end'); await tick(1); await p.click('[data-rit="add"]'); S = await st(p);
+    ok('the next session counts again', S.sheet.xp === 3, S.sheet.xp);
     await p.context().close();
   }
   async function dice3d() {
