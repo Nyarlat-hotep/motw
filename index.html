@@ -254,6 +254,9 @@ details.sect > .body { padding: 0 16px 16px; }
 /* the Guide: a row of tags that jump to its sections, each always open */
 .guidetags { position: sticky; top: var(--navh, 56px); z-index: 5; display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 0; margin: 0 0 16px; background: none; }
 .guidetags a { padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); text-decoration: none; font-size: 16px; white-space: nowrap; transition: background-color .2s ease, border-color .2s ease, color .2s ease; }
+.guidetags a.kback { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+.gfold > summary { min-height: 48px; display: flex; align-items: center; font-size: 19px; color: var(--accent); cursor: pointer; }
+.klead { font-size: 19px; max-width: 72ch; margin: 0 0 20px; }
 .guidetags a:hover { border-color: var(--accent); }
 .guidetags a[aria-current="true"] { border-color: var(--accent); color: var(--accent); background: var(--surface2); }
 @media (max-width: 700px) { .guidetags { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-left: -16px; margin-right: -16px; padding-left: 16px; padding-right: 16px; } .guidetags::-webkit-scrollbar { display: none; } }
@@ -287,7 +290,6 @@ details.sect > .body { padding: 0 16px 16px; }
 .sum small { display: block; font-family: var(--type); font-size: 13px; letter-spacing: .08em; color: var(--muted); }
 .rollrow { display: flex; gap: 10px; align-items: stretch; margin-top: 14px; }
 .rollrow .rollbtn { margin-top: 0; flex: 1; }
-.rollrow .rolledit { min-width: 60px; border: 1px solid var(--line); border-radius: var(--radius-btn); }
 .rollbtn { font-family: var(--display); letter-spacing: .08em; text-transform: uppercase; width: 100%; min-height: 60px; margin-top: 14px; }
 .tier { border-radius: 8px; padding: 14px 16px; margin-top: 14px; }
 .tier h3 { font-family: var(--display); font-size: 26px; letter-spacing: .05em; text-transform: uppercase; }
@@ -322,9 +324,10 @@ details.sect > .body { padding: 0 16px 16px; }
 .segpill.still { transition: none; }
 @media (prefers-reduced-motion: reduce) { .segpill { transition: none; } }
 @media (prefers-reduced-motion: reduce) { .hvrow .seg button { transition: none; } }
-.hicons { display: flex; align-items: center; gap: 4px; }
-.hdiv { width: 1px; align-self: stretch; margin: 6px 8px; background: var(--line); }
-.hdiv[hidden], .hend[hidden] { display: none; }
+.hicons { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hbtn { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-family: var(--display); font-size: 18px; cursor: pointer; }
+.hbtn:hover, .hbtn[aria-expanded="true"] { border-color: var(--accent); }
+.hbtn .tabico { width: 22px; height: 22px; color: var(--accent); }
 /* the notebook sheet: slides up from below the bottom right corner, and back down */
 .nbsheet { position: fixed; right: calc(16px + env(safe-area-inset-right, 0px)); bottom: 0; z-index: 30; width: min(500px, calc(100vw - 32px)); height: min(70vh, 640px); display: flex; flex-direction: column;
   background: var(--surface2); color: var(--ink); border: 1px solid color-mix(in srgb, var(--line), var(--ink) 30%); border-bottom: 0; border-radius: var(--radius) var(--radius) 0 0; box-shadow: 0 -12px 40px rgba(0, 0, 0, .35), 0 -2px 8px rgba(0, 0, 0, .15);
@@ -361,8 +364,6 @@ details.sect > .body { padding: 0 16px 16px; }
 .nbed ul.nbchk > li[data-done]::before { background: var(--accent); border-color: var(--accent); }
 .nbed ul.nbchk > li[data-done]::after { content: ''; position: absolute; left: 5px; top: calc(.28em + 3px); width: 12px; height: 12px; background: var(--accent-ink); -webkit-mask: var(--i-check) center / contain no-repeat; mask: var(--i-check) center / contain no-repeat; pointer-events: none; }
 .nbed ul.nbchk > li[data-done] { opacity: .55; }   /* faded, not struck through: the browser would carry a strike or a color on into the next line typed */
-.hicon.hend { color: var(--bad); }
-.hicon.hend:hover { color: var(--bad); border-color: var(--bad); background: var(--bad-bg); }
 .hicon { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; background: none; border: 1px solid transparent; border-radius: 8px; color: var(--muted); cursor: pointer; }
 .hicon:hover, .hicon[aria-expanded="true"] { color: var(--ink); border-color: var(--line); }
 .hicon .tabico { width: 24px; height: 24px; }
@@ -377,6 +378,7 @@ details.sect > .body { padding: 0 16px 16px; }
 .hicon[data-tip]:hover::after, .hicon[data-tip]:focus-visible::after, .hicon.filebtn:focus-within::after { opacity: 1; transform: none; transition-delay: .25s; }
 .hicon[aria-expanded="true"]::after { display: none; }
 @media (prefers-reduced-motion: reduce) { .hicon[data-tip]::after { transition: none; } }
+@media (max-width: 480px) { .hbtn { padding: 0 13px; } .hbtn .tabico { display: none; } }
 @media (max-width: 420px) { .hvrow { gap: 8px; } .hvrow .seg button { padding-inline: 12px; } .hicons { gap: 0; } .hicon { min-width: 40px; padding: 0 8px; } }
 .hunters { margin-bottom: 16px; }
 
@@ -384,6 +386,8 @@ details.sect > .body { padding: 0 16px 16px; }
 .hlist li { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 8px; }
 .hlist .htxt { flex: 1 1 200px; min-width: 0; }
 .hlist .htxt p { margin: 2px 0 0; overflow-wrap: anywhere; }
+.hnew { margin-top: 20px; } .hnew p { margin: 10px 0 0; }
+#hndlg .small, #hndlg .lbl { font-size: 17px; } #hndlg .hlist b { font-size: 20px; }
 .hlist .hbtns { display: flex; flex-wrap: wrap; gap: 6px; }
 
 .evtoast { position: fixed; left: 50%; bottom: calc(16px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 12px; width: max-content; max-width: min(92vw, 520px); background: var(--surface2); border: 1px solid var(--line); border-left: 4px solid var(--accent); border-radius: 8px; padding: 10px 12px; box-shadow: 0 6px 24px rgba(0, 0, 0, .35); }
@@ -506,7 +510,13 @@ details.sect > .body { padding: 0 16px 16px; }
 .eos label:has(input:checked) { border-color: var(--good); background: var(--good-bg); }
 .eos input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: var(--good); }
 .empty { text-align: center; padding: 28px 16px; color: var(--muted); border: 2px dashed var(--line); border-radius: 8px; }
-.foot { margin-top: 36px; color: var(--muted); font-size: 14px; }
+.foot { margin-top: 36px; color: var(--muted); font-size: 17px; }
+.lvllead { font-size: 18px; margin: 0 0 14px; }
+.lvldlg .lvllist .btn, .lvldlg .btn { font-size: 18px; min-height: 48px; }
+.lvlmvs button { width: 100%; display: grid; gap: 4px; text-align: left; padding: 14px 16px; border: 2px solid var(--line); border-radius: 10px; background: var(--bg); color: var(--ink); font: inherit; font-size: 18px; line-height: 1.4; cursor: pointer; }
+.lvlmvs button b { font-size: 20px; }
+.lvlmvs button:hover { border-color: var(--accent); }
+.lvldlg .lvlpbs { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 
 /* hunter card + inventory */
 .hcard { display: grid; grid-template-columns: 440px minmax(0, 1fr); gap: 28px; align-items: start; }
@@ -548,26 +558,25 @@ details.sect > .body { padding: 0 16px 16px; }
 .chips button { font: inherit; color: inherit; cursor: pointer; }
 .chips button.chip:hover { border-color: var(--accent); }
 .inv { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
-.item { display: grid; grid-template-columns: minmax(0, 1fr) 150px 88px 128px 88px 44px; gap: 10px 12px; align-items: end; border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 10px; }
-.item .eq { display: flex; align-items: center; gap: 6px; font-size: 14px; white-space: nowrap; }
-.item .eq input { width: 20px; height: 20px; accent-color: var(--accent); }
+.item { display: grid; grid-template-columns: minmax(0, 1fr) 160px 90px 140px auto; gap: 12px; align-items: end; padding: 14px 0 2px; margin-top: 12px; border-top: 1px solid var(--line); }
+.itrow { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 12px 16px; }
+.itrow.open { border-color: var(--accent); }
+.ithead { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; } .ithead .eqtxt { flex: 1 1 220px; font-size: 19px; }
+.iteq { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; } .iteq .switch { margin: 0; }
+.ithead .btn { min-width: 84px; min-height: 44px; }
 .item .note { grid-column: 1 / -1; border: 0; background: none; padding: 0; border-radius: 0; }
-.item .note input { font-size: 14px; }
-.item .val { display: grid; gap: 2px; }
-.item .val span { font-family: var(--type); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.item .note input { font-size: 17px; font-style: normal; }
+.irm .btn { min-height: 44px; }
 .ifld { display: grid; gap: 4px; min-width: 0; }
 /* a weapon or armor that is not equipped is greyed out like a disabled control; its switch stays bright so it can be turned back on */
-.item.off > .ifld:not(.ieq), .item.off > .note { opacity: .5; }
-.ilbl { font-size: 13px; color: var(--muted); line-height: 1.2; }
+.ilbl { font-size: 16px; color: var(--muted); line-height: 1.2; }
 .ifld input[type="text"], .ifld input[type="number"], .ifld select { height: 44px; min-height: 0; }
 .ifld input[type="number"] { text-align: center; padding: 0 6px; }
-.irm .btn.ib { width: 44px; min-width: 44px; height: 44px; min-height: 0; }
-.ieq .switch { height: 44px; align-items: center; }
 .item .qty { display: inline-flex; align-items: center; justify-content: space-between; gap: 4px; height: 44px; padding: 0 4px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
 .item .qty button { width: 34px; height: 34px; border: 0; background: none; border-radius: 6px; cursor: pointer; color: var(--ink); }
 .item .qty button:hover { background: var(--surface2); }
 .item .qty output { min-width: 2.4ch; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
-@media (max-width: 760px) { .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; } .iname { grid-column: 1 / -1; } .irm { grid-column: 3; grid-row: 2; } .ieq { grid-column: 3; } .item .note { grid-column: 1 / -1; } }
+@media (max-width: 760px) { .item { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .iname { grid-column: 1 / -1; } .itrow { padding: 12px 14px; } }
 .gear { margin: 8px 0 0; font-size: 14px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
 
@@ -728,7 +737,6 @@ th { font-size: 15px; letter-spacing: .08em; text-transform: none; }
 .move dt { font-size: 17px; }
 .tag { font-size: 14px; }
 
-.item .val span { font-size: 13px; }
 .pips button { font-size: 15px; }
 .portrait.ph { font-size: 15px; }
 .catch { font-size: 19px; }
@@ -957,6 +965,10 @@ span.mc-out { display: grid; }
 .eqgrp:first-of-type { margin-top: 0; }
 /* my moves on Play as cards; a roll card is a button that picks the move */
 .pmcards { margin-top: 10px; }
+/* on Play a move card is as tall as what it says */
+#hv-play .pmcards .mcard { aspect-ratio: auto; }
+#hv-play .pmcards .mc-kick { font-size: 16px; } #hv-play .pmcards .mc-text { font-size: 18px; font-style: normal; } #hv-play .pmcards .mc-out { font-size: 17px; }
+#hv-play .lucknote { font-size: 17px; }
 .mcard.pmc { cursor: pointer; }
 /* Weird moves and plain rolls, an accordion inside the Basic moves card */
 .pnest { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
@@ -976,6 +988,38 @@ span.mc-out { display: grid; }
 /* Play: room to breathe */
 #hv-play .card { padding: 24px; }
 #hv-play .play, #hv-play .pvit, #hv-play .pmid { gap: 16px; }
+/* the roll card: beside the moves and always in view on a computer; on a phone a panel that slides up when a move is picked */
+.rollcol { min-width: 0; }
+#hv-play .rollcard { position: relative; padding: 22px 24px; }
+#dp-goedit, #play-gear .linkbtn { min-height: 44px; font-size: 17px; }
+.rollx { position: absolute; top: 12px; right: 12px; z-index: 2; display: none; }
+.rollback { display: none; }
+.rollcard #tray { height: 230px; margin-top: 16px; }
+.rollcard .stage { margin-top: 12px; min-height: 64px; }
+#hv-play .rollcard .psel h3 { font-size: 27px; }
+#hv-play .rollcard .psel h3:focus { outline: none; }
+#hv-play .rollcard .ptrig { font-size: 19px; line-height: 1.35; margin-top: 4px; }
+#hv-play .rollcard .prollline { font-size: 26px; margin-top: 8px; }
+#hv-play .rollcard .pnest > div { padding-top: 6px; }
+#hv-play .rollcard .pnest summary { font-size: 19px; min-height: 44px; align-items: center; margin: 0; cursor: pointer; }
+#hv-play .rollcard .pnest { margin-top: 6px; padding-top: 6px; }
+.ptxt { flex: 1 1 0; min-width: 0; font-size: 18px; } .ptxt > .small { display: block; line-height: 1.3; }
+.padv { display: flex; gap: 12px; align-items: center; min-height: 48px; margin-top: 12px; font-size: 18px; cursor: pointer; }
+.padv input { flex: none; width: 24px; height: 24px; accent-color: var(--accent); }
+.pholdn { margin: 10px 0 0; }
+.tier h3 .tn { font-family: var(--num); font-weight: 600; margin-right: 6px; }
+.restoast .xpnote { margin-top: 8px; }
+@media (min-width: 701px) { .rollcol { position: sticky; top: calc(var(--navh, 56px) + 12px); max-height: calc(100vh - var(--navh, 56px) - 24px); overflow-y: auto; border-radius: var(--radius); scrollbar-width: thin; } }
+@media (min-width: 701px) and (max-height: 820px) { .rollcard #tray { height: 180px; } }
+/* the hunter at a glance: a small picture beside the playbook and level */
+#hv-play .pport { grid-template-columns: 88px minmax(0, 1fr); gap: 16px; align-items: center; }
+#hv-play .pport img, #hv-play .pport-ph { width: 88px; aspect-ratio: 1; margin: 0; }
+#hv-play .pport-ph { font-size: 16px; line-height: 1.2; padding: 4px; }
+#hv-play .ptop { display: grid; gap: 16px; }
+.mast.slim { padding-block: 4px 10px; }
+.mast.slim h1 { font-size: clamp(30px, 4vw, 44px); }
+.mast.slim .kicker { display: none; }
+.mast.has-banner.slim { min-height: 0; padding: 14px 20px; margin-bottom: 18px; align-items: center; }
 #hv-play .pmid { display: grid; min-width: 0; }
 #hv-play .pmid > .card, #hv-play #play-moves > .card + .card { margin-top: 0 !important; }
 #hv-play #play-moves { display: grid; gap: 16px; }
@@ -992,9 +1036,20 @@ span.mc-out { display: grid; }
 #hv-play .psel p { margin-top: 8px; }
 #hv-play .psel h3 + p { margin-top: 6px; }
 @media (max-width: 700px) { #hv-play .card { padding: 20px; } #hv-play .play, #hv-play .pvit, #hv-play .pmid, #hv-play #play-moves { gap: 16px; } }
-@media (max-width: 1060px) { .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pvit { grid-column: 1 / -1; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); align-items: start; } }
+@media (max-width: 1060px) { .play { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pvit { grid-column: 1 / -1; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; } }
 @media (max-width: 700px) { .play { grid-template-columns: minmax(0, 1fr); } }
-.play .small, .play .hint { font-size: 15px; }
+@media (max-width: 700px) {
+  .pvit, #hv-play .pmid { display: contents; }
+  #play-status { order: 1; } #pv-harm { order: 2; } #play-moves { order: 3; } #pv-luck { order: 4; } #pv-xp { order: 5; } #play-gear { order: 6; }
+  .rollcol { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; max-height: calc(100vh - var(--navh, 56px) - 12px); max-height: calc(100dvh - var(--navh, 56px) - 12px); overflow-y: auto; overscroll-behavior: contain; transform: translateY(100%); visibility: hidden; transition: transform .28s cubic-bezier(.2, .8, .2, 1), visibility 0s .28s; }
+  .rollcol.on { transform: none; visibility: visible; transition: transform .28s cubic-bezier(.2, .8, .2, 1); }
+  #hv-play .rollcard { border-radius: var(--radius) var(--radius) 0 0; padding: 20px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .rollx { display: inline-flex; } #hv-play .rollcard .psel h3 { padding-right: 48px; }
+  .rollback.on { display: block; position: fixed; inset: 0; z-index: 19; background: rgba(0, 0, 0, .6); }
+  .rollcard #tray { height: 200px; }
+}
+@media (prefers-reduced-motion: reduce) { .rollcol, .rollcol.on { transition: none; } }
+.play .small, .play .hint { font-size: 17px; }
 
 .pblock { margin-top: 14px; min-width: 0; }
 .pblock > .lbl { margin-bottom: 4px; }
@@ -1003,9 +1058,9 @@ span.mc-out { display: grid; }
 .play .pips button { width: 28px; height: 28px; font-size: 13px; }
 /* harm and XP: the circles share the card's width, as big as it allows */
 #pl-harm, #pl-xp { display: grid; gap: 8px; }
-#pl-harm { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+#pl-harm { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 #pl-xp { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-#pl-harm button, #pl-xp button { width: 100%; height: auto; aspect-ratio: 1; max-width: 60px; justify-self: center; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+#pl-harm button, #pl-xp button { width: 100%; height: auto; aspect-ratio: 1; min-height: 48px; max-height: 60px; justify-self: center; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
 #pl-harm svg, #pl-xp svg { display: block; width: 100%; height: 100%; overflow: visible; }
 /* tally: a parchment square, a scratched stroke in ink that turns to blood from 4 harm */
 .tally button { background: color-mix(in srgb, #e9dcbf 14%, var(--bg)) !important; box-shadow: inset 0 0 0 1px var(--line), inset 0 -6px 10px rgba(0, 0, 0, .12); }
@@ -1017,7 +1072,7 @@ span.mc-out { display: grid; }
 .tally button.fresh .sl { animation: tslash .3s cubic-bezier(.6, 0, .2, 1) both; }
 .tally button.fresh .sp { animation: tspray .5s ease-out .2s both; }
 .tally button.fresh .drip { animation: tdrip .9s ease-in .35s both; }
-.tally text { font-family: var(--body); font-size: 9px; fill: var(--muted); text-anchor: end; opacity: .7; }
+.tally text { font-family: var(--body); font-size: 13px; fill: var(--muted); text-anchor: end; opacity: .7; }
 .tally button:hover { box-shadow: inset 0 0 0 1px var(--accent), inset 0 -6px 10px rgba(0, 0, 0, .12); }
 @keyframes tslash { from { clip-path: inset(0 100% 0 0); transform: translate(-3px, 3px); } to { clip-path: inset(0 0 0 0); transform: none; } }
 @keyframes tspray { from { opacity: 0; transform: scale(.4); } to { opacity: 1; transform: none; } }
@@ -1033,7 +1088,7 @@ span.mc-out { display: grid; }
 @media (prefers-reduced-motion: reduce) { .tally button.fresh .sl, .tally button.fresh .sp, .tally button.fresh .drip, .seals button.fresh svg { animation: none; } }
 .prow { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 8px; margin-top: 6px; }
 .prow .ctl { display: inline-flex; align-items: center; gap: 4px; }
-.prow .ctl button { width: 30px; height: 30px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; line-height: 1; }
+.prow .ctl button { width: 44px; height: 44px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; line-height: 1; }
 .prow .ctl button:hover { border-color: var(--accent); }
 .odo-v { display: block; }
 .odo-out { position: absolute; inset: 0; }
@@ -1046,20 +1101,20 @@ span.mc-out { display: grid; }
 .prollline { font-size: 32px; line-height: 1.3; }
 .rollwith { display: grid; gap: 6px; margin-top: 10px; }
 .rwbtns { display: flex; flex-wrap: wrap; gap: 6px; }
-.rwbtns button { font: inherit; font-size: 15px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
+.rwbtns button { font: inherit; font-size: 17px; min-height: 44px; padding: 4px 12px; border: 1px solid var(--line); border-radius: 8px; background: none; color: var(--muted); cursor: pointer; }
 .rwbtns button:hover { color: var(--ink); border-color: var(--accent); }
 .rwbtns button[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--surface2); }
 .prollline .muted { font-size: 18px; }
 .prow .ctl output { position: relative; display: inline-block; overflow: hidden; line-height: 1; min-width: 2.6ch; text-align: center; font-family: var(--num); font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
-.prow label { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; }
-.prow input[type=checkbox] { width: 18px; height: 18px; accent-color: var(--accent); }
+.prow label { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; min-height: 44px; cursor: pointer; }
+.prow input[type=checkbox] { width: 24px; height: 24px; accent-color: var(--accent); }
 
 .pmoves { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
-.pmove { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; text-align: left; border: 2px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 4px; padding: 8px 10px; cursor: pointer; font: inherit; font-size: 17px; min-height: 44px; min-width: 0; }
+.pmove { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 2px; text-align: left; border: 2px solid var(--line); background: var(--bg); color: var(--ink); border-radius: 4px; padding: 10px 14px; cursor: pointer; font: inherit; font-size: 19px; min-height: 60px; min-width: 0; }
 .pmove:hover { border-color: var(--accent); }
 .pmove[aria-pressed="true"] { border-color: var(--accent); background: var(--surface2); }
 .pmove > span, .pmove > small { line-height: 1.25; max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pmove small { font-family: var(--type); font-size: 14px; color: var(--muted); white-space: nowrap; }
+.pmove small { font-family: var(--type); font-size: 17px; color: var(--muted); white-space: nowrap; }
 
 .psel h3 { font-family: var(--display); font-size: 23px; }
 .psel p { margin: 4px 0 0; }
@@ -1140,7 +1195,7 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
 <div class="evtoast" id="evtoast" role="status" hidden><span id="evtoast-t"></span></div>
 <dialog class="hcdlg invdlg lvldlg" id="lvldlg" aria-labelledby="lvldlg-h">
   <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px"><h2 id="lvldlg-h" class="czh" style="margin:0">Level up</h2><button type="button" class="hicon" id="lvldlg-x" aria-label="Not yet" data-tip="Not yet"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <p class="small muted" style="margin:0 0 14px">Five XP: your hunter gets better. Pick one improvement.</p>
+  <p class="lvllead" id="lvldlg-p"></p>
   <div id="lvlup"></div>
 </dialog>
 <dialog class="hcdlg invdlg" id="hndlg" aria-labelledby="hndlg-h">
@@ -1174,7 +1229,7 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
 </dialog>
 <dialog class="hcdlg invdlg" id="invdlg" aria-labelledby="invdlg-h">
   <form id="addform" method="dialog" autocomplete="off">
-    <h2 id="invdlg-h" class="czh" style="margin:0 0 18px">Add to inventory</h2>
+    <h2 id="invdlg-h" class="czh" style="margin:0 0 18px">Add an item</h2>
     <div class="invgrid">
       <div class="ifld"><label class="ilbl" for="newtype">Type</label><select id="newtype"></select></div>
       <div class="ifld" style="grid-column:span 2"><label class="ilbl" for="newname">Item</label><input type="text" id="newname" placeholder="Name the weapon, like Crowbar or Silver knife" maxlength="80"></div>
@@ -1223,7 +1278,7 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
   <!-- GUIDE -->
   <section class="panel" id="p-guide" role="tabpanel" aria-labelledby="t-guide" hidden>
     
-    <nav class="guidetags" aria-label="Guide sections"><a href="#g-what-is-monster-of-the-week" data-gto="g-what-is-monster-of-the-week">The game</a><a href="#g-the-roll-2d6-plus-a-stat" data-gto="g-the-roll-2d6-plus-a-stat">The roll</a><a href="#g-stats-and-the-hunter-agenda" data-gto="g-stats-and-the-hunter-agenda">Stats</a><a href="#sect-moves" data-gto="sect-moves">Basic moves</a><a href="#g-magic" data-gto="g-magic">Magic</a><a href="#g-harm-healing-and-luck" data-gto="g-harm-healing-and-luck">Harm and Luck</a><a href="#g-experience-and-leveling-up" data-gto="g-experience-and-leveling-up">Leveling up</a><a href="#g-weird-moves-for-hunters-without-" data-gto="g-weird-moves-for-hunters-without-">Weird moves</a><a href="#g-tips" data-gto="g-tips">Tips</a><a href="#g-behind-the-keeper-s-screen" data-gto="g-behind-the-keeper-s-screen">Keeper's screen</a><a href="#sect-keeper" data-gto="sect-keeper">For the Keeper</a><a href="#g-glossary" data-gto="g-glossary">Glossary</a></nav>
+    <nav class="guidetags" aria-label="Guide sections"><a href="#g-what-is-monster-of-the-week" data-gto="g-what-is-monster-of-the-week">The game</a><a href="#g-the-roll-2d6-plus-a-stat" data-gto="g-the-roll-2d6-plus-a-stat">The roll</a><a href="#g-stats-and-the-hunter-agenda" data-gto="g-stats-and-the-hunter-agenda">Stats</a><a href="#sect-moves" data-gto="sect-moves">Basic moves</a><a href="#g-magic" data-gto="g-magic">Magic</a><a href="#g-harm-healing-and-luck" data-gto="g-harm-healing-and-luck">Harm and Luck</a><a href="#g-experience-and-leveling-up" data-gto="g-experience-and-leveling-up">Leveling up</a><a href="#g-weird-moves-for-hunters-without-" data-gto="g-weird-moves-for-hunters-without-">Weird moves</a><a href="#g-tips" data-gto="g-tips">Tips</a><a href="#g-behind-the-keeper-s-screen" data-gto="g-behind-the-keeper-s-screen">Keeper's screen</a><a href="#g-glossary" data-gto="g-glossary">Glossary</a><a href="#keeper" class="kback" data-kgo="keeper">Running the game</a></nav>
     <section class="sect gsect" id="g-what-is-monster-of-the-week">
       <h2 class="gsh">What is Monster of the Week?</h2>
       <div class="body">
@@ -1332,7 +1387,7 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
     <section class="sect gsect" id="g-experience-and-leveling-up">
       <h2 class="gsh">Experience and leveling up</h2>
       <div class="body">
-        <p>Mark XP when a roll totals 6 or less, or when a move tells you to. When you mark the fifth box, level up: erase the marks and choose an improvement. After five level-ups you can pick advanced improvements too.</p>
+        <p>Mark XP when a roll totals 6 or less (the journal does this one for you), or when a move tells you to. When you mark the fifth box, level up: erase the marks and choose an improvement. After five level-ups you can pick advanced improvements too.</p>
         <h3>End of session</h3>
         <ul>
           <li>Did we conclude the current mystery?</li>
@@ -1348,7 +1403,7 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
       <h2 class="gsh">Weird moves for hunters without Use Magic</h2>
       <div class="body">
         <p class="muted">All roll +Weird. Your playbook gives you one or two of these.</p>
-        <div class="grid g2" id="weird-moves"></div>
+        <details class="gfold"><summary>Show all the weird moves</summary><div class="grid g2" id="weird-moves"></div></details>
       </div>
     </section>
 
@@ -1394,21 +1449,46 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
       </div>
     </section>
 
-    <section class="sect gsect" id="sect-keeper">
-      <h2 class="gsh">Running the game (for the Keeper)</h2>
+    <section class="sect gsect" id="g-glossary">
+      <h2 class="gsh">Glossary</h2>
+      <div class="body"><div class="tw"><table><tbody id="gloss"></tbody></table></div></div>
+    </section>
+  </section>
+
+  <!-- KEEPER: for whoever runs the game. Not a tab: it is reached from the Guide, or at #keeper -->
+  <section class="panel" id="p-keeper" aria-labelledby="k-h" hidden>
+    <nav class="guidetags" aria-label="Keeper sections"><a href="#guide" class="kback" data-kgo="guide">Back to the Guide</a><a href="#k-your-job" data-gto="k-your-job">Your job</a><a href="#k-principles" data-gto="k-principles">Principles</a><a href="#k-your-moves" data-gto="k-your-moves">Your moves</a><a href="#k-when-a-hunter-is-hurt" data-gto="k-when-a-hunter-is-hurt">When a hunter is hurt</a><a href="#k-threat-moves" data-gto="k-threat-moves">Threat moves</a><a href="#k-making-a-mystery" data-gto="k-making-a-mystery">Making a mystery</a><a href="#k-building-threats" data-gto="k-building-threats">Building threats</a><a href="#k-at-the-end-of-a-session" data-gto="k-at-the-end-of-a-session">At the end of a session</a></nav>
+    <h2 class="vh" id="k-h">Running the game</h2>
+    <p class="klead">For whoever runs the game. It is a plain-English summary of the Keeper's reference sheets; the printed sheets have the final word. When it is time to wrap up, the End session button on Play asks the four questions and adds each player's XP.</p>
+    <section class="sect gsect" id="k-your-job">
+      <h2 class="gsh">Your job</h2>
       <div class="body">
-        <p>For whoever runs the game. It is a plain-English summary of the Keeper's reference sheets; the printed sheets have the final word. When it is time to wrap up, the End the session button on Play asks the four questions and adds each player's XP.</p>
-        <h3>Your job</h3>
         <p>Three goals: make the world feel real, play to find out what happens, and make the hunters' lives dangerous and scary. When you say what happens next, let four things guide you: the principles below, the rules, what you prepared, and honesty.</p>
-        <h3>Principles</h3>
+      </div>
+    </section>
+    <section class="sect gsect" id="k-principles">
+      <h2 class="gsh">Principles</h2>
+      <div class="body">
         <ul class="chips"><li class="chip">Find the horror in everyday places</li><li class="chip">Talk to the hunters, not the players</li><li class="chip">Use your moves without naming them</li><li class="chip">Root for the hunters</li><li class="chip">Build the mythology as you play, and keep it consistent</li><li class="chip">Nothing is safe</li><li class="chip">Name everyone they meet and make them feel like ordinary people</li><li class="chip">Ask questions and build on the answers</li><li class="chip">Sometimes give them exactly what they earned, not all they wanted</li><li class="chip">Ask what is happening off-screen</li><li class="chip">Do not always decide what happens</li><li class="chip">Everything is a threat</li></ul>
-        <h3>Your moves</h3>
+      </div>
+    </section>
+    <section class="sect gsect" id="k-your-moves">
+      <h2 class="gsh">Your moves</h2>
+      <div class="body">
         <p>When the hunters miss, or look to you to see what happens next, pick one. After every move, ask what they do.</p>
         <ul class="chips"><li class="chip">Split the group up</li><li class="chip">Show badness coming</li><li class="chip">Show badness happening out of sight</li><li class="chip">Do the harm you already set up</li><li class="chip">Make them investigate</li><li class="chip">Make them get something</li><li class="chip">Warn of the consequences and ask if they still want to go ahead</li><li class="chip">Turn their own move back on them</li><li class="chip">Offer a chance, maybe at a price</li><li class="chip">Take some of their stuff away</li><li class="chip">Put someone in trouble</li><li class="chip">Make a threat move from your mystery or your arc</li><li class="chip">After every move, ask what they do next</li></ul>
-        <h3>When a hunter is hurt</h3>
+      </div>
+    </section>
+    <section class="sect gsect" id="k-when-a-hunter-is-hurt">
+      <h2 class="gsh">When a hunter is hurt</h2>
+      <div class="body">
         <p>Every time anyone gets hurt, use one of these.</p>
         <div class="tw"><table><tbody><tr><td><b>0-harm or more</b></td><td>Thrown off for a moment, drop something, or take -1 forward</td></tr><tr><td><b>1-harm or more</b></td><td>Fall down, take -1 ongoing, pass out, or intense pain</td></tr><tr><td><b>Unstable wounds</b></td><td>They can get worse: add 1 harm</td></tr><tr><td><b>8-harm or more</b></td><td>Dying or dead</td></tr></tbody></table></div>
-        <h3>Threat moves</h3>
+      </div>
+    </section>
+    <section class="sect gsect" id="k-threat-moves">
+      <h2 class="gsh">Threat moves</h2>
+      <div class="body">
         <p>Each kind of threat has its own list. Use them when a threat acts on its own.</p>
         <p class="lbl">Monsters</p>
         <ul class="chips"><li class="chip">Hint that it is near</li><li class="chip">Show up suddenly</li><li class="chip">Show its full might</li><li class="chip">Attack with great force and fury</li><li class="chip">Seize someone or something</li><li class="chip">Attack with stealth and planning</li><li class="chip">Order its underlings to do awful things</li><li class="chip">Destroy something</li><li class="chip">Escape, however well it was held</li><li class="chip">Give chase</li><li class="chip">Retreat to its home ground</li><li class="chip">Brag and taunt, maybe letting a secret slip</li><li class="chip">Come back from apparent destruction</li><li class="chip">Use an unnatural power</li></ul>
@@ -1418,9 +1498,17 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
         <ul class="chips"><li class="chip">Wander off alone</li><li class="chip">Argue with the hunters</li><li class="chip">Get in the way</li><li class="chip">Reveal something</li><li class="chip">Admit their fears</li><li class="chip">Panic in terror</li><li class="chip">Try to help the hunters</li><li class="chip">Try to protect people</li><li class="chip">Show they are not up to it</li><li class="chip">Look for help or comfort</li></ul>
         <p class="lbl">Locations</p>
         <ul class="chips"><li class="chip">Present a hazard</li><li class="chip">Reveal something</li><li class="chip">Hide something</li><li class="chip">Close a way</li><li class="chip">Open a way</li><li class="chip">Reshape itself</li><li class="chip">Trap someone</li><li class="chip">Offer a guide</li><li class="chip">Present a guardian</li><li class="chip">Stop working the way it should</li><li class="chip">Set a particular mood</li></ul>
-        <h3>Making a mystery</h3>
+      </div>
+    </section>
+    <section class="sect gsect" id="k-making-a-mystery">
+      <h2 class="gsh">Making a mystery</h2>
+      <div class="body">
         <p>Where an idea can come from: an urban legend or folklore monster, a loose end from an earlier mystery, a problem from one of your longer story arcs, a plot borrowed from somewhere else with the details changed, a place you know that would suit a monster, something the hunters want to check out, or the return of a monster, bystander or location from before. Then write the hook (the clue that catches the hunters' attention), create the threats, and set the countdown: what happens if the hunters never come, in six steps (Day, Shadows, Sunset, Dusk, Nightfall, Midnight).</p>
-        <h3>Building threats</h3>
+      </div>
+    </section>
+    <section class="sect gsect" id="k-building-threats">
+      <h2 class="gsh">Building threats</h2>
+      <div class="body">
         <p>Pick a type, which sets what it wants, then fill in the details.</p>
         <p class="lbl">Monsters</p>
         <div class="tw"><table><tbody><tr><td><b>Beast</b></td><td>Runs wild, destroying and killing</td></tr><tr><td><b>Breeder</b></td><td>Gives birth to or brings forth evil</td></tr><tr><td><b>Collector</b></td><td>Steals particular kinds of things</td></tr><tr><td><b>Destroyer</b></td><td>Wants to end the world</td></tr><tr><td><b>Devourer</b></td><td>Consumes people</td></tr><tr><td><b>Executioner</b></td><td>Punishes the guilty</td></tr><tr><td><b>Parasite</b></td><td>Infests, controls and devours</td></tr><tr><td><b>Queen</b></td><td>Possesses and controls</td></tr><tr><td><b>Sorcerer</b></td><td>Seizes unnatural power</td></tr><tr><td><b>Tempter</b></td><td>Lures people into evil deeds</td></tr><tr><td><b>Torturer</b></td><td>Hurts and terrifies</td></tr><tr><td><b>Trickster</b></td><td>Creates chaos</td></tr></tbody></table></div>
@@ -1435,14 +1523,13 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
         <div class="tw"><table><tbody><tr><td><b>Crossroads</b></td><td>Brings people and things together</td></tr><tr><td><b>Deathtrap</b></td><td>Harms intruders</td></tr><tr><td><b>Den</b></td><td>Harbors monsters</td></tr><tr><td><b>Fortress</b></td><td>Denies entry</td></tr><tr><td><b>Hellgate</b></td><td>Creates evil</td></tr><tr><td><b>Hub</b></td><td>Reveals information</td></tr><tr><td><b>Lab</b></td><td>Creates weirdness</td></tr><tr><td><b>Maze</b></td><td>Confuses and separates</td></tr><tr><td><b>Prison</b></td><td>Holds people in and stops them leaving</td></tr><tr><td><b>Wilds</b></td><td>Contains hidden things</td></tr></tbody></table></div>
         <p class="small">Name it and say what it is like. A map is optional but helps.</p>
         <p class="small"><b>Custom moves</b> for any threat answer three questions: what is the idea, when does it trigger, and what does it do?</p>
-        <h3>At the end of a session</h3>
-        <p>Ask the four questions: did they conclude the mystery, did they save someone from certain death (or worse), did you learn something new and important about the world, and did you learn something new and important about one of the hunters. One or two yes answers is 1 XP for each hunter, three or four is 2. When a mystery ends, a hunter who had no chance to rest heals 1 harm, and one who had plenty of time heals all of it.</p>
       </div>
     </section>
-
-    <section class="sect gsect" id="g-glossary">
-      <h2 class="gsh">Glossary</h2>
-      <div class="body"><div class="tw"><table><tbody id="gloss"></tbody></table></div></div>
+    <section class="sect gsect" id="k-at-the-end-of-a-session">
+      <h2 class="gsh">At the end of a session</h2>
+      <div class="body">
+        <p>Ask the four questions: did they conclude the mystery, did they save someone from certain death (or worse), did you learn something new and important about the world, and did you learn something new and important about one of the hunters. One or two yes answers is 1 XP for each hunter, three or four is 2. When a mystery ends, a hunter who had no chance to rest heals 1 harm, and one who had plenty of time heals all of it.</p>
+      </div>
     </section>
   </section>
 
@@ -1457,13 +1544,9 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
           <button type="button" id="seg-build" aria-pressed="true">Build</button>
         </div>
         <div class="hicons">
-          <button type="button" class="hicon" id="hn-notes" aria-controls="nbsheet" aria-expanded="false" aria-label="Notes" data-tip="Notes"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg></button>
-          <span class="hdiv" aria-hidden="true"></span>
-          <button type="button" class="hicon" id="hn-list" data-hn="list" aria-haspopup="dialog" aria-label="My hunters" data-tip="My hunters"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></button>
-          <button type="button" class="hicon" data-hn="new" aria-label="New hunter" data-tip="New hunter"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/></svg></button>
-          <button type="button" class="hicon" id="hn-ret" data-hn="retire" aria-haspopup="dialog" aria-label="Retire or mark lost" data-tip="Retire or mark lost"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 11h-6"/></svg></button>
-          <span class="hdiv" id="hn-div" aria-hidden="true"></span>
-          <button type="button" class="hicon hend" id="hn-end" data-rit="open" aria-label="End the session" data-tip="End the session"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg></button>
+          <button type="button" class="hbtn" id="hn-notes" aria-controls="nbsheet" aria-expanded="false"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M9 15h6"/><path d="M12 18v-6"/></svg>Notes</button>
+          <button type="button" class="hbtn" id="hn-list" data-hn="list" aria-haspopup="dialog"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>My hunters</button>
+          <button type="button" class="hbtn" id="hn-end" data-rit="open"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 22V4"/><path d="M4 4h12l-2 4 2 4H4"/></svg>End session</button>
         </div>
       </div>
     </div>
@@ -1474,18 +1557,23 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
         <div class="pvit"><div class="card ptop" id="play-status"></div><div class="card" id="pv-harm"></div><div class="card" id="pv-luck"></div><div class="card" id="pv-xp"></div></div>
         <div class="pmid"><div id="play-moves"></div><div class="card" id="play-gear"></div>
         </div>
-        <div><div class="card" id="play-sel" style="margin-bottom:16px"></div><div id="play-stage"><div id="rollkit">
-        <div class="card">
+        <div class="rollcol" id="rollcol"><div class="card rollcard">
+          <button type="button" class="hicon rollx" id="roll-x" aria-label="Close"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+          <div id="play-sel"></div>
+          <div id="play-stage"><div id="rollkit">
+          <div class="rollrow"><button class="btn rollbtn" id="roll" type="button">Roll 2d6</button></div>
           <div class="tray" id="tray" aria-hidden="true"><div class="dice" id="dice"></div><span class="hintskip">Tap to skip</span></div>
           <div class="stage">
             <div class="sum" id="sum" aria-live="polite">&ndash;<small id="calc">Ready to roll</small></div>
             <button type="button" class="hicon" id="copyroll" aria-label="Copy for chat" data-tip="Copy for chat" hidden><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg></button>
           </div>
           <p class="small muted" id="copymsg" role="status"></p>
-          <div class="rollrow"><button class="btn rollbtn" id="roll" type="button">Roll 2d6</button><button type="button" class="hicon rolledit" id="dp-goedit" aria-label="Change my dice" data-tip="Change my dice"><svg class="tabico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg></button></div>
-        </div>
-        </div></div></div>
+          </div></div>
+          <div id="play-opts"></div>
+          <button type="button" class="linkbtn" id="dp-goedit">Change my dice</button>
+        </div></div>
       </div>
+      <div class="rollback" id="rollback"></div>
     </div>
 
     <div id="hv-build">
@@ -1516,12 +1604,11 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
       </div>
 
       <div class="card" style="margin-top:16px">
-        <div class="invhead"><span class="invtitle"><span class="lbl" style="margin:0">Inventory</span><ul class="chips" id="invsum" style="margin:0"></ul></span><button class="btn sm" type="button" id="invadd-open">Add to inventory</button></div>
-        <div class="small muted" style="margin-top:10px">Quick add</div>
-        <ul class="chips" id="quick"></ul>
+        <div class="invhead"><span class="invtitle"><span class="lbl" style="margin:0">Inventory</span><ul class="chips" id="invsum" style="margin:0"></ul></span><button class="btn sm" type="button" id="invadd-open">Add an item</button></div>
         <ul class="inv" id="inv"></ul>
         <p class="small" id="invundo" role="status" style="margin:10px 0 0"></p>
-        <p class="small muted" style="margin:6px 0 0">Mark weapons and armor as equipped and Play will show them on fight rolls. Check with your Keeper on harm and armor values, and whether armor stacks.</p>
+        <details class="pnest"><summary class="lbl">Common items to add</summary><ul class="chips" id="quick"></ul></details>
+        <p class="small muted" style="margin:12px 0 0">Equipped weapons and armor show up when you roll in a fight.</p>
       </div>
 
 
@@ -1571,14 +1658,14 @@ button.chip, .pmove { border-radius: var(--radius-btn); }
         <div id="rs-confirm"></div>
       </div>
     </div>
-  </section>
-
-
   <footer class="foot" id="credits">
     <p>Rules and playbooks are summarized here in plain English. Your printed playbook sheet and your Keeper have the final word.</p>
     <p>The gas mask on the War Rig dice is an icon by Lorc, from <a href="https://game-icons.net" rel="noopener">game-icons.net</a>, used under the Creative Commons Attribution 3.0 license. The fire sign on Core Sample is drawn from the Noto fonts, under the SIL Open Font License.</p>
     <p>The light, trays and materials of the 3D dice come from <a href="https://polyhaven.com" rel="noopener">Poly Haven</a> and <a href="https://ambientcg.com" rel="noopener">ambientCG</a>, and some dice sounds and the candle flames from <a href="https://kenney.nl" rel="noopener">Kenney</a>, all released into the public domain. The 3D dice are drawn with three.js.</p>
   </footer>
+  </section>
+
+
 </div>
 
 <script>
@@ -1819,7 +1906,7 @@ $('#logout').addEventListener('click', function (e) {
 window.__journal = { S: function () { return S; }, levelDone: levelDone, scheduleSave: scheduleSave, fxPlay: function (k) { fxPlay(k); } };
 
 /* ---------- tabs ---------- */
-var TABS = ['hunter', 'guide', 'settings'];
+var TABS = ['hunter', 'guide', 'keeper', 'settings'];   // keeper has no tab of its own: the Guide's stays lit
 /* Play and the Roller were tabs of their own; old links and saves land on Hunter's Play view. Tips is now a part of the Guide. */
 function tabOK(h) { return TABS.indexOf(h) >= 0 || h === 'play' || h === 'roll' || h === 'tips'; }
 function showTab(name, fromHash) {
@@ -1829,7 +1916,7 @@ function showTab(name, fromHash) {
   S.tab = name;
   TABS.forEach(function (t) {
     var on = t === name;
-    $('#t-' + t).setAttribute('aria-selected', on ? 'true' : 'false');
+    if (t !== 'keeper') $('#t-' + t).setAttribute('aria-selected', on || (t === 'guide' && name === 'keeper') ? 'true' : 'false');
     $('#p-' + t).hidden = !on;
   });
   if (name === 'hunter' && S.hv === 'play') d3Apply();
@@ -1881,24 +1968,25 @@ function moveCard(m) {
   var chips = m.chips ? '<ul class="chips">' + m.chips.map(function (c) { return '<li class="chip">' + esc(c) + '</li>'; }).join('') + '</ul>' : '';
   return '<article class="move"><div class="stat">' + ROLLP + STATNAME[m.stat] + '</div><h4>' + esc(m.name) + '</h4><p class="trig">' + esc(m.trig) + '</p><dl>' + li + '</dl>' + (m.note ? '<p class="small muted">' + esc(m.note) + '</p>' : '') + chips + '<button class="btn sm" type="button" data-roll="' + m.id + '">Roll it</button></article>';
 }
+document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-kgo]'); if (!a) return; e.preventDefault(); showTab(a.dataset.kgo); window.scrollTo(0, 0); });
 /* Guide tags: a smooth scroll to a section, and the tag for the section in view lit up */
 document.addEventListener('click', function (e) {
   var a = e.target.closest && e.target.closest('[data-gto]'); if (!a) return;
   e.preventDefault();
   var t = document.getElementById(a.dataset.gto); if (!t) return;
   var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var bar = $('.guidetags'), y = t.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 56) : 120) - 12;
+  var bar = $('.panel:not([hidden]) .guidetags'), y = t.getBoundingClientRect().top + window.pageYOffset - (bar ? bar.getBoundingClientRect().height + (parseFloat(getComputedStyle(bar).top) || 56) : 120) - 12;
   window.scrollTo({ top: Math.max(0, y), behavior: calm ? 'auto' : 'smooth' });
   gtagLock = a.dataset.gto; clearTimeout(gtagT); gtagT = setTimeout(function () { gtagLock = ''; }, 900);
   gtagOn(a.dataset.gto);
 });
 var gtagLock = '', gtagT = 0;   // while a jump is scrolling, its tag stays lit
-function gtagOn(id) { $$('.guidetags a').forEach(function (a) { var on = a.dataset.gto === id; a.setAttribute('aria-current', on ? 'true' : 'false'); if (on && a.scrollIntoView && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - 16; }); }
+function gtagOn(id) { $$('.guidetags a[data-gto]').forEach(function (a) { var on = a.dataset.gto === id; a.setAttribute('aria-current', on ? 'true' : 'false'); if (on && a.scrollIntoView && a.parentNode.scrollWidth > a.parentNode.clientWidth) a.parentNode.scrollLeft = a.offsetLeft - 16; }); }
 window.addEventListener('scroll', function () {
-  if (S.tab !== 'guide' || gtagLock) return;
-  var line = ($('.guidetags') ? $('.guidetags').getBoundingClientRect().bottom : 120) + 40, cur = '';
-  $$('#p-guide .gsect').forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) cur = sec.id; });
-  if (!cur) { var f = $('#p-guide .gsect'); cur = f ? f.id : ''; }
+  if ((S.tab !== 'guide' && S.tab !== 'keeper') || gtagLock) return;
+  var at = '#p-' + S.tab, line = $(at + ' .guidetags').getBoundingClientRect().bottom + 40, cur = '';
+  $$(at + ' .gsect').forEach(function (sec) { if (sec.getBoundingClientRect().top <= line) cur = sec.id; });
+  if (!cur) { var f = $(at + ' .gsect'); cur = f ? f.id : ''; }
   gtagOn(cur);
 }, { passive: true });
 function renderGuide() {
@@ -1916,7 +2004,7 @@ document.addEventListener('click', function (e) {
   var b = e.target.closest('[data-roll]');
   if (!b) return;
   S.roller.move = b.dataset.roll; S.roller.stat = BYID[b.dataset.roll].stat;
-  renderRoller(); showTab('play'); scheduleSave(); window.scrollTo(0, 0);
+  renderRoller(); showTab('play'); rollOpen(true); scheduleSave(); window.scrollTo(0, 0);
 });
 
 /* ---------- roller ---------- */
@@ -1936,7 +2024,7 @@ function renderStage() {
   if (rolling) return;
   if (!last) {
     $('#dice').className = 'dice blank'; $('#dice').innerHTML = dieHTML(5) + dieHTML(2);
-    $('#sum').innerHTML = '&ndash;<small id="calc">Pick a move, then roll</small>';
+    $('#sum').innerHTML = '&ndash;<small id="calc">Your roll shows here</small>';
     $('#result').innerHTML = ''; $('#copyroll').hidden = true; resShow(false);
     return;
   }
@@ -1944,12 +2032,13 @@ function renderStage() {
   var parts = last.d1 + ' + ' + last.d2;
   if (last.statVal) parts += ' ' + (last.statVal > 0 ? '+' : '−') + ' ' + Math.abs(last.statVal) + ' ' + STATNAME[last.stat];
   else parts += ' + 0 ' + STATNAME[last.stat];
-  if (last.fwd) parts += ' ' + (last.fwd > 0 ? '+' : '−') + ' ' + Math.abs(last.fwd) + ' forward';
+  if (last.fwd) parts += ' ' + (last.fwd > 0 ? '+' : '−') + ' ' + Math.abs(last.fwd) + ' bonus';
   if (last.ong) parts += ' ' + (last.ong > 0 ? '+' : '−') + ' ' + Math.abs(last.ong) + ' ongoing';
   if (last.oth) parts += ' ' + (last.oth > 0 ? '+' : '−') + ' ' + Math.abs(last.oth) + ' other';
   $('#sum').innerHTML = last.total + '<small>' + esc(last.luck ? 'Luck made it a 12' : parts) + '</small>';
   var mv = BYID[last.move] || PLAIN, t = tierOf(last.total);
-  var html = '<div class="tier ' + t + '">' + artImg('tier-' + t, 'tierimg') + '<h3>' + TIERNAME[t] + '</h3><p>' + esc(mv[t === 'full' ? 'full' : t === 'part' ? 'part' : 'miss']) + '</p>';
+  var html = '<div class="tier ' + t + '">' + artImg('tier-' + t, 'tierimg') + '<h3><span class="tn">' + last.total + '</span> ' + TIERNAME[t] + '</h3><p>' + esc(t === 'miss' && last.xpGot ? String(mv.miss).replace(/\s*Mark XP\.\s*$/, '') : mv[t === 'full' ? 'full' : t === 'part' ? 'part' : 'miss']) + '</p>' +
+    (last.xpGot ? '<p class="xpnote"><b>1 XP added.</b> You have ' + S.sheet.xp + (S.sheet.xp >= 5 ? ', enough to level up.' : ' of 5.') + '</p>' : '');
   html += gearNote(mv.id);
   if (mv.note && t !== 'miss') html += '<p class="small muted">' + esc(mv.note) + '</p>';
   if (mv.chips && t !== 'miss') {
@@ -1962,10 +2051,11 @@ function renderStage() {
     }).join('') + '</ul>';
   }
   if (last.total >= 12 && mv.adv) {
-    html += S.sheet.adv[last.move] ? '<p><b>12+ Advanced:</b> ' + esc(mv.adv) + '</p>' : '<p class="small muted">You rolled 12+. This move has an Advanced result, available once your hunter has taken the advancement. Tick the box on the left if you have it.</p>';
+    html += S.sheet.adv[last.move] ? '<p><b>12+ Advanced:</b> ' + esc(mv.adv) + '</p>' : '<p class="small muted">You rolled 12+. This move has an Advanced result, available once your hunter has taken the advancement. If you have it, tick it under Bonuses and options.</p>';
   }
   html += '</div><div class="actions">';
-  if (t === 'miss' && !last.luck) html += '<button class="btn sm" type="button" id="markxp"' + (last.xpMarked ? ' disabled' : '') + '>' + (last.xpMarked ? 'XP marked' : 'Mark XP') + '</button>';
+  if (last.xpGot && S.sheet.xp >= 5) html += '<button class="btn sm" type="button" id="reslevel">Level up</button>';
+  if (t === 'miss' && !last.luck && !last.xpKept) html += last.xpGot ? '<button class="btn ghost sm" type="button" id="unxp">Undo the XP</button>' : '<button class="btn sm" type="button" id="markxp">Add 1 XP</button>';
   if (last.total < 12 && !last.luck) html += '<button class="btn ghost sm" type="button" id="spendluck"' + (S.sheet.luck < 1 ? ' disabled' : '') + '>Spend Luck: make it a 12 (' + S.sheet.luck + ' left)</button>';
   html += '</div>';
   $('#result').innerHTML = html; $('#restoast').dataset.t = t;
@@ -1997,6 +2087,11 @@ $('#hv-play').addEventListener('keydown', function (e) {
 $('#hv-play').addEventListener('change', function (e) { if (e.target.id !== 'adv') return; if (e.target.checked) S.sheet.adv[S.roller.move] = true; else delete S.sheet.adv[S.roller.move]; renderStage(); renderPlay(); scheduleSave(); });
 /* moves that hand you hold: how much on a 10+ and on a 7-9 */
 var HOLDS = { inv: { full: 2, part: 1 }, read: { full: 3, part: 1 } };
+/* a roll of 6 or less marks its XP by itself (Taylor, 2026-12-30); the result can take it back, and so does spending Luck. Once it has been spent on a level it stays. */
+function missXp(on) {
+  if (!last || last.xpKept || !!last.xpGot === on || (on && S.sheet.xp >= 9)) return;
+  last.xpGot = on; S.sheet.xp = Math.max(0, S.sheet.xp + (on ? 1 : -1));
+}
 function rollClicks(e) {
   var ask = e.target.closest('[data-ask]');
   if (ask && last && last.hold) {
@@ -2012,8 +2107,9 @@ function rollClicks(e) {
     renderRoller(); scheduleSave(); return;
   }
   if (e.target.closest('#copyroll') && last) { copyRoll(); return; }
-  if (e.target.id === 'markxp' && last && !last.xpMarked) { last.xpMarked = true; S.sheet.xp = Math.min(S.sheet.xp + 1, 9); renderSheet(); renderStage(); scheduleSave(); resShow(false); }
-  if (e.target.id === 'spendluck' && last && !last.luck && S.sheet.luck > 0) { resShow(false); last.luck = true; last.total = 12; setLuck(S.sheet.luck - 1); if (HOLDS[last.move]) { var was = last.hold && S.hold.move === last.move ? S.hold.asked : []; S.hold = { n: Math.max(0, HOLDS[last.move].full - was.length), move: last.move, asked: was }; last.hold = true; } renderSheet(); renderRoller(); fxPlay('crit'); stinger(12); scheduleSave(); }
+  if ((e.target.id === 'markxp' || e.target.id === 'unxp') && last) { missXp(e.target.id === 'markxp'); renderSheet(); renderStage(); scheduleSave(); var nx = $('#markxp') || $('#unxp'); if (nx) nx.focus(); return; }
+  if (e.target.id === 'reslevel') { resShow(false); lvlOpen(); return; }
+  if (e.target.id === 'spendluck' && last && !last.luck && S.sheet.luck > 0) { resShow(false); missXp(false); last.luck = true; last.total = 12; setLuck(S.sheet.luck - 1); if (HOLDS[last.move]) { var was = last.hold && S.hold.move === last.move ? S.hold.asked : []; S.hold = { n: Math.max(0, HOLDS[last.move].full - was.length), move: last.move, asked: was }; last.hold = true; } renderSheet(); renderRoller(); fxPlay('crit'); stinger(12); scheduleSave(); var lr = last; setTimeout(function () { if (last === lr && !rolling && S.tab === 'hunter' && S.hv === 'play') resShow(true); }, 1100); }   // sparks first, then what the 12 does
 }
 $('#hv-play').addEventListener('click', rollClicks);
 $('#restoast').addEventListener('click', rollClicks);
@@ -2024,7 +2120,7 @@ function resShow(on) {
   if (!on && t.contains(document.activeElement)) { var r = $('#roll'); if (r) r.focus(); }
 }
 $('#res-x').addEventListener('click', function () { resShow(false); });
-document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#restoast').classList.contains('on')) resShow(false); });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && $('#restoast').classList.contains('on')) { resShow(false); e.preventDefault(); } });
 
 /* ---------- hunter ---------- */
 /* the sliding pill under the Hunter views: measured from the button that is on */
@@ -2041,7 +2137,8 @@ function setHV(v) {
   S.hv = v;
   ['play', 'sheet', 'build'].forEach(function (k) { $('#hv-' + k).hidden = v !== k; $('#seg-' + k).setAttribute('aria-pressed', v === k); });
   segSlide(false);
-  $('#hn-end').hidden = $('#hn-div').hidden = v !== 'play';
+  $('#hn-end').hidden = v !== 'play';
+  rollOpen(false); applyMast();
   if (v === 'play') d3Apply();
   fpAll();   // pictures that were hidden have a size now
 }
@@ -2243,7 +2340,7 @@ function pbState() {
   if (!sh.pbs || typeof sh.pbs !== 'object') sh.pbs = {};
   if (!sh.pbs[k]) sh.pbs[k] = { rating: -1, look: {}, moves: {}, gear: {}, build: {}, extras: {}, imp: {}, skill: {} };
   var st = sh.pbs[k];
-  ['look', 'moves', 'gear', 'build', 'extras', 'imp', 'skill'].forEach(function (f) { if (!st[f] || typeof st[f] !== 'object') st[f] = {}; });
+  ['look', 'moves', 'gear', 'build', 'extras', 'imp', 'skill', 'other'].forEach(function (f) { if (!st[f] || typeof st[f] !== 'object') st[f] = {}; });
   if (typeof st.rating !== 'number') st.rating = -1;
   return st;
 }
@@ -2260,8 +2357,11 @@ function pbTouched() {
 function pbPicked() {
   var d = curPB(); if (!d) return [];
   var st = pbState();
-  return d.moves.auto.concat(d.moves.choices.filter(function (m) { return st.moves[m.id]; }));
+  return d.moves.auto.concat(d.moves.choices.filter(function (m) { return st.moves[m.id]; }), otherMoves(st));
 }
+/* moves taken from another playbook at a level-up: their ids are in pbs[playbook].other */
+function pbOfMove(id) { for (var k in PBD) if (PBD[k].moves.choices.some(function (m) { return m.id === id; })) return PBD[k]; return null; }
+function otherMoves(st) { return Object.keys(st.other).filter(function (id) { return st.other[id]; }).map(function (id) { var p = pbOfMove(id); return p && p.moves.choices.filter(function (m) { return m.id === id; })[0]; }).filter(Boolean); }
 function lookLine() {
   var d = curPB(); if (!d) return '';
   var st = pbState();
@@ -2708,10 +2808,10 @@ function mcardHTML(o) {
     (o.text ? '<p class="mc-text">' + esc(o.text) + '</p>' : '') +
     (outs.length ? '<dl class="mc-out">' + outs.map(function (x) { return '<dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd>'; }).join('') + '</dl>' : '') + '</div></li>';
 }
-function pbCard(m, auto) {
+function pbCard(m, auto, from) {   // from: the other playbook it was taken from
   var roll = m.kind === 'roll';
-  return mcardHTML({ idx: roll ? '+' + STATNAME[m.stat] : 'No roll', kick: auto ? 'Automatic' : 'Your pick', name: m.name, text: roll ? m.trig : m.summary,
-    outs: roll ? [['10+', m.full], ['7-9', m.part], ['Miss', m.miss]] : [], acts: auto ? '' : ib('trash', 'Remove ' + esc(m.name), 'data-pbrm="' + esc(m.id) + '"'), cls: roll ? '' : 'mc-passive' });
+  return mcardHTML({ idx: roll ? '+' + STATNAME[m.stat] : 'No roll', kick: auto ? 'Automatic' : from ? 'From ' + from : 'Your pick', name: m.name, text: roll ? m.trig : m.summary,
+    outs: roll ? [['10+', m.full], ['7-9', m.part], ['Miss', m.miss]] : [], acts: auto ? '' : from ? ib('edit', 'Swap ' + esc(m.name) + ' for another move', 'data-pbswap="' + esc(m.id) + '"') : ib('trash', 'Remove ' + esc(m.name), 'data-pbrm="' + esc(m.id) + '"'), cls: roll ? '' : 'mc-passive' });
 }
 var pbPick = '';   // the move picked on the Add a move card (not saved)
 function renderPbCard() {
@@ -2719,7 +2819,7 @@ function renderPbCard() {
   var d = curPB();
   if (!d) { el.innerHTML = '<span class="lbl" style="margin:0">Your playbook</span><p class="small muted" style="margin:8px 0 0">Pick a playbook in <b>Build</b> and its moves, details and level-up choices appear here.</p>'; return; }
   var st = pbState(), auto = d.moves.auto, picked = d.moves.choices.filter(function (m) { return st.moves[m.id]; }), left = d.moves.choices.filter(function (m) { return !st.moves[m.id]; });
-  var mv = auto.map(function (m) { return pbCard(m, true); }).concat(picked.map(function (m) { return pbCard(m, false); })).join('');
+  var mv = auto.map(function (m) { return pbCard(m, true); }).concat(picked.map(function (m) { return pbCard(m, false); }), otherMoves(st).map(function (m) { return pbCard(m, false, pbOfMove(m.id).name); })).join('');
   if (!left.some(function (m) { return m.id === pbPick; })) pbPick = '';
   var pk = left.filter(function (m) { return m.id === pbPick; })[0];
   /* the last card in the row: a dashed blank to pick another move onto */
@@ -2741,6 +2841,7 @@ document.addEventListener('click', function (e) {
   var t = e.target, g;
   if (!t.closest || !t.closest('#pbcard')) return;
   if ((g = t.closest('[data-pbrm]'))) { var st = pbState(); delete st.moves[g.dataset.pbrm]; syncPbMoves(); renderPbCard(); renderBuild(); scheduleSave(); return; }
+  if ((g = t.closest('[data-pbswap]'))) { lvlMv = { key: '', other: true, pb: '', swap: g.dataset.pbswap }; lvlShow(movePanel); return; }
   if ((g = t.closest('[data-pbpick]'))) { pbPick = pbPick === g.dataset.pbpick ? '' : g.dataset.pbpick; renderPbCard(); var o = $('#pbcard [data-pbpick="' + g.dataset.pbpick + '"]'); if (o) o.focus(); return; }
   if (t.id === 'pbaddbtn' && pbPick && countOn(pbState().moves) < pbMoveCap(curPB(), pbState())) { pbState().moves[pbPick] = true; pbPick = ''; syncPbMoves(); renderPbCard(); renderBuild(); scheduleSave(); return; }
   if (t.id === 'pbedit') { setHV('build'); renderBuild(); window.scrollTo(0, 0); scheduleSave(); }
@@ -2754,19 +2855,47 @@ function impList() {
   return out;
 }
 /* level up happens in a dialog, opened by the Level up button that appears in the Experience card at 5 XP */
-function lvlOpen() { var d = $('#lvldlg'); if (!d || S.sheet.xp < 5) return; levelPanel(); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } }
+function lvlOpen() { var d = $('#lvldlg'); if (!d || S.sheet.xp < 5) return; lvlShow(levelPanel); }
+function lvlShow(draw) { var d = $('#lvldlg'); draw(); if (!d.open) { if (d.showModal) d.showModal(); else d.setAttribute('open', ''); } }
+function lvlHead(h, p) { $('#lvldlg-h').textContent = h; $('#lvldlg-p').textContent = p; $('#lvldlg').scrollTop = 0; }
 function lvlClose() { var d = $('#lvldlg'); if (d && d.open) { if (d.close) d.close(); else d.removeAttribute('open'); } }
 $('#lvldlg-x').addEventListener('click', lvlClose);
 $('#lvldlg').addEventListener('click', function (e) { if (e.target === this) lvlClose(); });
 function levelPanel() {
   var d = curPB(), host = $('#lvlup');
+  lvlHead('Level up', 'You have 5 XP, so your hunter gets better. Pick one.');
   if (!d) { host.innerHTML = '<div class="levelpick"><b>No playbook picked yet</b><p class="small" style="margin:6px 0">Improvements come from your playbook. Pick one in Build, or level up now and note the improvement yourself.</p><div class="actions"><button type="button" class="btn sm" id="lvlplain">Level up anyway</button><button type="button" class="btn ghost sm" id="lvlcancel">Not yet</button></div></div>'; return; }
   var st = pbState(), sh = S.sheet;
-  var rows = impList().filter(function (r) { return !st.imp[r.key]; }).map(function (r) {
+  var texts = {}, free = impList().filter(function (r) { return !st.imp[r.key]; });
+  free.forEach(function (r) { texts[r.it.text] = (texts[r.it.text] || 0) + 1; });
+  var rows = free.filter(function (r, i) { return free.map(function (x) { return x.it.text; }).indexOf(r.it.text) === i; }).map(function (r) {   // the same improvement twice in the list is shown once
     var blocked = r.it.kind === 'stat' && r.it.stat !== 'any' && sh.stats[r.it.stat] >= r.it.max;
-    return '<li><button type="button" class="btn ghost sm" data-lvl="' + r.key + '"' + (blocked ? ' disabled' : '') + '>' + esc(r.it.text) + (blocked ? ' (already at max)' : '') + '</button></li>';
+    return '<li><button type="button" class="btn ghost sm" data-lvl="' + r.key + '"' + (blocked ? ' disabled' : '') + '>' + esc(r.it.text) + (blocked ? ' (already at max)' : '') + (texts[r.it.text] > 1 ? ' (you can take this twice)' : '') + '</button></li>';
   }).join('');
-  host.innerHTML = '<div class="levelpick"><b>Pick one improvement</b><ul class="lvllist">' + rows + '</ul><button type="button" class="btn ghost sm" id="lvlcancel">Not yet</button></div>';
+  host.innerHTML = '<div class="levelpick"><ul class="lvllist">' + rows + '</ul><button type="button" class="btn ghost sm" id="lvlcancel">Not yet</button></div>';
+}
+/* "Take another move" and "Take a move from another playbook": ask which one before the level counts, so nobody is left with a move they never chose.
+   The same panel, with swap set, changes a move taken from another playbook. */
+var lvlMv = { key: '', other: false, pb: '', swap: '' };
+function movePanel() {
+  var d = curPB(), st = pbState(), host = $('#lvlup'), from = lvlMv.other ? PBD[lvlMv.pb] : d, back = '<button type="button" class="btn ghost" data-lvlback>Back</button>';
+  if (!from) {
+    lvlHead('Which playbook?', 'Pick a playbook to see its moves. You will take one of them.');
+    host.innerHTML = '<ul class="lvllist lvlpbs">' + PLAYBOOKS.filter(function (p) { return p[0] !== d.name; }).map(function (p) { return '<li><button type="button" class="btn ghost" data-lvlpb="' + esc(p[0]) + '">' + esc(p[0]) + '</button></li>'; }).join('') + '</ul>' + back; return;
+  }
+  var left = from.moves.choices.filter(function (m) { return !st.moves[m.id] && !st.other[m.id] && !(lvlMv.other && m.id === SKILLMOVE); });
+  lvlHead('Pick your new move', lvlMv.other ? 'Moves from ' + from.name + '. Tap one to take it.' : 'Tap one to take it.');
+  host.innerHTML = '<ul class="lvllist lvlmvs">' + left.map(function (m) { return '<li><button type="button" data-lvlmv="' + esc(m.id) + '"><b>' + esc(m.name) + '</b><span>' + esc(moveSay(m)) + '</span></button></li>'; }).join('') + '</ul>' +
+    (left.length ? '' : '<p>You already have every move here. Go back and pick something else.</p>') + back;
+}
+function moveTake(id) {
+  var st = pbState(), p = pbOfMove(id), m = p.moves.choices.filter(function (x) { return x.id === id; })[0];
+  if (lvlMv.swap) delete st.other[lvlMv.swap];
+  if (lvlMv.other) st.other[id] = true; else st.moves[id] = true;
+  syncPbMoves();
+  if (lvlMv.swap) { lvlClose(); renderPbCard(); renderBuild(); scheduleSave(); }
+  else { levelDone('New move: ' + m.name + (lvlMv.other ? ' (from ' + p.name + ')' : '') + '.', lvlMv.key); renderBuild(); }
+  evMsg(m.name + ' is on Play with your other moves.' + (id === SKILLMOVE ? ' Pick its two ratings in Build, under Special moves.' : ''));
 }
 /* "Mark two of the basic moves as advanced": ask which two. The weird moves stand in for Use Magic, so they count as basic moves too. */
 var advPick = { key: '', sel: {} };
@@ -2779,7 +2908,7 @@ function advPanel() {
 function levelDone(note, key) {
   var sh = S.sheet, st = curPB() ? pbState() : null;
   if (st && key) st.imp[key] = true;
-  sh.level++; sh.xp = Math.max(0, sh.xp - 5);
+  sh.level++; sh.xp = Math.max(0, sh.xp - 5); if (last) { last.xpKept = true; renderStage(); }
   if (note) { nbFlush(); sh.notebook = nbClean((sh.notebook || '') + '<p>Level ' + sh.level + ': ' + esc(note) + '</p>'); if (nb.open) nbLoad(); }   // the pick is kept in the hunter's notes
   lvlClose(); renderSheet(); renderPbCard(); scheduleSave(); setTimeout(function () { fxPlay('level'); }, 60);
 }
@@ -2788,7 +2917,10 @@ document.addEventListener('click', function (e) {
   if (!t.closest) return;
   if (t.id === 'lvlcancel') { lvlClose(); return; }
   if (t.id === 'lvlplain') { levelDone('', null); return; }
-  if (!(g = t.closest('[data-lvl],[data-lvlstat],[data-lvladv],[data-lvlgo]'))) return;
+  if (!(g = t.closest('[data-lvl],[data-lvlstat],[data-lvladv],[data-lvlgo],[data-lvlpb],[data-lvlmv],[data-lvlback]'))) return;
+  if (g.dataset.lvlpb) { lvlMv.pb = g.dataset.lvlpb; movePanel(); return; }
+  if (g.dataset.lvlmv) { moveTake(g.dataset.lvlmv); return; }
+  if (g.dataset.lvlback != null) { if (lvlMv.other && lvlMv.pb) { lvlMv.pb = ''; movePanel(); } else if (lvlMv.swap) lvlClose(); else levelPanel(); return; }
   var sh = S.sheet;
   if (g.dataset.lvladv) { advPick.sel[g.dataset.lvladv] = !advPick.sel[g.dataset.lvladv]; advPanel(); return; }
   if (g.dataset.lvlgo) {
@@ -2804,7 +2936,8 @@ document.addEventListener('click', function (e) {
   if (it.kind === 'stat') { sh.stats[it.stat] = clamp(sh.stats[it.stat] + 1, -3, it.max); levelDone('', r.key); return; }
   if (it.kind === 'luck') { sh.luck = Math.min(7, sh.luck + 1); levelDone('Got back one Luck point.', r.key); return; }
   if (it.kind === 'advance') { advPick = { key: r.key, sel: {} }; advPanel(); return; }
-  levelDone(it.text + (it.kind === 'move' ? ' (add it from Your playbook card).' : '.'), r.key);
+  if (it.kind === 'move' || it.kind === 'othermove') { lvlMv = { key: r.key, other: it.kind === 'othermove', pb: '', swap: '' }; movePanel(); return; }
+  levelDone(it.text + '.', r.key); evMsg('Level ' + sh.level + '. Your choice is written in Notes.');
 });
 
 /* Luck is drawn as seven candles. They are the same buttons as the other pips, so clicks and labels work alike.
@@ -3067,7 +3200,7 @@ function odoRun() {
   });
 }
 function stepStr(label, key, val, hint) {
-  return '<div class="prow"><span>' + label + (hint ? ' <span class="muted small">' + hint + '</span>' : '') + '</span><span class="ctl"><button type="button" data-padj="' + key + '" data-d="-1" aria-label="Lower ' + label + '"><span class="i i-minus" aria-hidden="true"></span></button><output>' + val + '</output><button type="button" data-padj="' + key + '" data-d="1" aria-label="Raise ' + label + '"><span class="i i-plus" aria-hidden="true"></span></button></span></div>';
+  return '<div class="prow"><span class="ptxt">' + label + (hint ? '<span class="muted small">' + hint + '</span>' : '') + '</span><span class="ctl"><button type="button" data-padj="' + key + '" data-d="-1" aria-label="Lower ' + label + '"><span class="i i-minus" aria-hidden="true"></span></button><output>' + val + '</output><button type="button" data-padj="' + key + '" data-d="1" aria-label="Raise ' + label + '"><span class="i i-plus" aria-hidden="true"></span></button></span></div>';
 }
 /* my moves on Play, as the same cards as the Sheet's playbook card: the playbook's in its order (automatic first), then moves I made myself.
    A roll move's card picks that move for the dice; a no-roll card is there to read. */
@@ -3079,7 +3212,7 @@ function pmCards(d, mine) {
       attrs: 'data-pmove="' + esc(m.id) + '" role="button" tabindex="0" aria-pressed="' + (S.roller.move === m.id) + '"' });
   }
   pbPicked().forEach(function (pm) {
-    var kick = auto.indexOf(pm.id) >= 0 ? 'Automatic' : 'Your pick';
+    var kick = auto.indexOf(pm.id) >= 0 ? 'Automatic' : d && d.moves.choices.indexOf(pm) < 0 ? 'From ' + pbOfMove(pm.id).name : 'Your pick';
     if (pm.kind === 'passive') { out.push(mcardHTML({ idx: 'No roll', kick: kick, name: pm.name, text: pm.summary, cls: 'mc-passive' })); return; }
     var c = S.sheet.custom.filter(function (x) { return x.pbk === pm.id; })[0], m = c && BYID['x' + c.id];
     if (m) out.push(rollCard(m, kick));
@@ -3093,11 +3226,11 @@ function pmoveBtn(m) {
 function renderPlay() {
   var host = $('#play-status'); if (!host) return;
   var sh = S.sheet, R = S.roller, d = curPB(), a = armorVal(), w = weaponsOut();
-  var av0 = sh.photo || artFor(sh.playbook), av = av0 ? '<img src="' + esc(av0) + '" alt=""' + (sh.photo ? ' data-fp="' + cropOf(sh).x + ' ' + cropOf(sh).y + '"' : '') + '>' : '<button type="button" class="pport-ph" data-pgo="photo">No picture yet<br><span>Add one on the Sheet</span></button>';
+  var av0 = sh.photo || artFor(sh.playbook), av = av0 ? '<img src="' + esc(av0) + '" alt=""' + (sh.photo ? ' data-fp="' + cropOf(sh).x + ' ' + cropOf(sh).y + '"' : '') + '>' : '<button type="button" class="pport-ph" data-pgo="photo">Add a picture</button>';
   var fresh = !sh.playbook && !(sh.name && sh.name.trim());
   host.innerHTML =
     '<div class="pport">' + av + '<span class="pclass">' + esc(sh.playbook || 'No playbook yet') + ' &middot; Level ' + sh.level + '</span></div>' +
-    (fresh ? '<p class="note pfresh" style="margin:0">No hunter yet. You can still roll the basic moves. <button type="button" class="linkbtn" data-pgo="build">Build a hunter</button></p>' : '') +
+    (fresh ? '<p class="note pfresh" style="margin:0">No hunter yet. You can still roll the basic moves. <button type="button" class="linkbtn" data-pgo="build">Make a hunter</button></p>' : '') +
     '<div class="pblock pstats"><ul class="pstatlist" aria-label="Your ratings">' + STATS.map(function (s) { var v = sh.stats[s]; return '<li><span>' + STATNAME[s] + '</span><b class="' + (v >= 2 ? 'hi' : v < 0 ? 'lo' : '') + '">' + fmtI(v) + '</b></li>'; }).join('') + '</ul></div>';
   /* Equipment, in the middle column: everything in the inventory, under a heading for each type. Weapons and armor are switched on or off here; everything else about an item is on the Sheet */
   var EQHEAD = { Weapon: 'Weapons', Armor: 'Armor', Gadget: 'Gadgets', Consumable: 'Consumables', Other: 'Other' };
@@ -3108,7 +3241,7 @@ function renderPlay() {
       '<span class="eqacts">' + (kit ? '<label class="switch"><input type="checkbox" role="switch" data-peq="' + esc(i.id) + '"' + (i.eq ? ' checked' : '') + ' aria-label="' + esc(i.name || i.type) + ' equipped"></label>' : '') +
       ib('trash', 'Remove ' + esc(i.name || i.type), 'data-prm="' + esc(i.id) + '"') + '</span></li>';
   };
-  $('#play-gear').innerHTML = '<div class="invhead" style="margin-bottom:10px"><span class="lbl" style="margin:0">Equipment</span><button type="button" class="linkbtn small" data-pgo="gear">Edit on the Sheet</button></div>' +
+  $('#play-gear').innerHTML = '<div class="invhead" style="margin-bottom:10px"><span class="lbl" style="margin:0">Equipment</span><button type="button" class="linkbtn" data-pgo="gear">Edit on the Sheet</button></div>' +
     (sh.inventory.length ? ITYPES.map(function (t) {
       var its = sh.inventory.filter(function (i) { return (ITYPES.indexOf(i.type) >= 0 ? i.type : 'Other') === t; });
       return its.length ? '<h4 class="eqgrp">' + EQHEAD[t] + '</h4><ul class="eqlist">' + its.map(eqItem).join('') + '</ul>' : '';
@@ -3118,7 +3251,7 @@ function renderPlay() {
       '<div class="prow pchecks"><label><input type="checkbox" id="pl-unst"' + (sh.unstable ? ' checked' : '') + '> Unstable</label></div>' +
       (play.wound > 0 && sh.luck > 0 ? '<button type="button" class="btn ghost sm" id="pl-undo">Spend Luck: cancel that wound</button>' : '');
   $('#pv-luck').innerHTML = '<span class="lbl">Luck</span>' + '<div class="pips candles' + (sh.luck < 3 ? ' low' : '') + '" id="pl-luck" role="group" aria-label="Luck">' + luckPips(sh.luck) + '</div><p class="lucknote' + (sh.luck < 3 ? ' low' : '') + '">' + luckNote(sh.luck) + '</p>' + (d ? '<p class="small muted" style="margin:6px 0 0"><b>When you spend Luck:</b> ' + esc(d.luckSpecial) + '</p>' : '');
-  $('#pv-xp').innerHTML = '<span class="lbl">Experience</span>' + sealPips(Math.min(sh.xp, 5)) + '<p class="small muted" style="margin:8px 0 0">Level <b id="lvl">' + sh.level + '</b>. Mark one on any roll of 6 or less. At 5 you level up.</p>' + (sh.xp >= 5 ? '<button class="btn sm" type="button" id="dolevel" style="margin-top:12px">Level up</button>' : '');
+  $('#pv-xp').innerHTML = '<span class="lbl">Experience</span>' + sealPips(Math.min(sh.xp, 5)) + '<p class="small muted" style="margin:8px 0 0">Level <b id="lvl">' + sh.level + '</b>. A roll of 6 or less adds one for you. At 5 you level up.</p>' + (sh.xp >= 5 ? '<button class="btn sm" type="button" id="dolevel" style="margin-top:12px">Level up</button>' : '');
 
   var basic = MOVES.filter(function (m) { return m.g === 'basic'; }), weird = MOVES.filter(function (m) { return m.g === 'weird'; });
   var mine = S.sheet.custom.map(function (c) { return BYID['x' + c.id]; }).filter(Boolean);
@@ -3133,23 +3266,41 @@ function renderPlay() {
       (!mine.length && !pass.length ? '<p class="small muted" style="margin:0">Moves you pick in Build show up here.</p>' : '') + '</div>';
   if (rit.open) $('#play-moves').innerHTML = ritualHTML();
 
-  var mv = BYID[R.move] || PLAIN, m = bonus();
+  var mv = BYID[R.move] || PLAIN, m = bonus(), plain = mv.id === 'plain';
   var parts = [STATNAME[R.stat] + ' ' + fmt(sh.stats[R.stat])];
-  if (R.forward) parts.push('forward ' + fmt(R.forward)); if (R.ongoing) parts.push('ongoing ' + fmt(R.ongoing)); if (R.other) parts.push('other ' + fmt(R.other));
-  $('#play-sel').className = 'card psel';
-  $('#play-sel').innerHTML = '<h3>' + esc(mv.id === 'plain' ? 'Plain roll' : mv.name) + '</h3>' + (mv.trig ? '<p class="muted"><i>' + esc(mv.trig) + '</i></p>' : '') +
-    '<p class="prollline">Roll 2d6 <b>' + fmt(m) + '</b> <span class="muted">(' + esc(parts.join(', ')) + ')</span></p>' +
-    '<div class="rollwith"><span class="small muted">' + (mv.id === 'plain' ? 'Pick what to roll with' : 'Rolls with. Change it only if a move lets you swap.') + '</span><div class="rwbtns" role="group" aria-label="Rating to roll">' +
-      STATS.map(function (s) { return '<button type="button" data-pstat="' + s + '" aria-pressed="' + (R.stat === s) + '">' + STATNAME[s] + ' ' + fmtI(sh.stats[s]) + '</button>'; }).join('') + '</div></div>' +
-    (mv.adv ? '<label class="small" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="adv"' + (S.sheet.adv[R.move] ? ' checked' : '') + ' style="width:20px;height:20px;accent-color:var(--accent)"> My hunter has the Advanced version</label>' : '') +
-    '<div class="pblock"><span class="lbl">This roll</span>' + stepStr('+1 forward', 'forward', fmtI(R.forward), '(clears)') + stepStr('+1 ongoing', 'ongoing', fmtI(R.ongoing)) + stepStr('Other', 'other', fmtI(R.other), '(clears)') + stepStr('Hold', 'hold', S.hold.n) + '</div>';
+  if (R.forward) parts.push('this roll ' + fmt(R.forward)); if (R.ongoing) parts.push('every roll ' + fmt(R.ongoing)); if (R.other) parts.push('other ' + fmt(R.other));
+  var act = document.activeElement, back = act && act.closest && act.closest('#hv-play') && (act.dataset.padj ? '[data-padj="' + act.dataset.padj + '"][data-d="' + act.dataset.d + '"]' : act.dataset.pstat ? '[data-pstat="' + act.dataset.pstat + '"]' : '');
+  var withs = '<div class="rollwith"><span class="small muted">' + (plain ? 'Pick what to roll with' : 'Roll with a different rating, if a move lets you') + '</span><div class="rwbtns" role="group" aria-label="Rating to roll">' +
+      STATS.map(function (s) { return '<button type="button" data-pstat="' + s + '" aria-pressed="' + (R.stat === s) + '">' + STATNAME[s] + ' ' + fmtI(sh.stats[s]) + '</button>'; }).join('') + '</div></div>';
+  $('#play-sel').className = 'psel';
+  $('#play-sel').innerHTML = '<h3 id="play-h" tabindex="-1">' + esc(plain ? 'Plain roll' : mv.name) + '</h3>' + (mv.trig ? '<p class="ptrig">' + esc(mv.trig) + '</p>' : '') +
+    '<p class="prollline">Roll 2d6 <b>' + fmt(m) + '</b> <span class="muted">(' + esc(parts.join(', ')) + ')</span></p>' + (plain ? withs : '');
+  /* what most rolls do not need is folded away: bonuses, a different rating, the Advanced tick, and hold */
+  var od = $('#pl-opts');
+  $('#play-opts').innerHTML = '<details class="pnest" id="pl-opts"' + (od && od.open ? ' open' : '') + '><summary class="lbl">Bonuses and options</summary><div>' +
+    stepStr('Bonus on this roll', 'forward', fmtI(R.forward), '"Forward". Goes away after you roll.') + stepStr('Bonus on every roll', 'ongoing', fmtI(R.ongoing), '"Ongoing". Stays until you lower it.') +
+    (R.other ? stepStr('Other bonus', 'other', fmtI(R.other), 'Goes away after you roll.') : '') + stepStr('Hold left to spend', 'hold', S.hold.n, 'Some moves give you "hold": questions or favors to use later.') +
+    (plain ? '' : withs) +
+    (mv.adv ? '<label class="padv"><input type="checkbox" id="adv"' + (S.sheet.adv[R.move] ? ' checked' : '') + '> <span>I made this move Advanced when I leveled up</span></label>' : '') + '</div></details>' +
+    (S.hold.n && BYID[S.hold.move] ? '<p class="small pholdn">You have <b>' + S.hold.n + '</b> hold left from ' + esc(BYID[S.hold.move].name) + '.</p>' : '');
+  if (back) { var bk = $(back); if (bk) bk.focus({ preventScroll: true }); }
   odoRun();
 }
+/* On a phone the roll card is a panel that slides up when a move is picked (CSS, under 700px). Wider screens always show it, so there this only marks it. */
+function rollOpen(on) {
+  var c = $('#rollcol'); if (!c || c.classList.contains('on') === !!on) return;
+  c.classList.toggle('on', !!on); $('#rollback').classList.toggle('on', !!on);
+  if (on && matchMedia('(max-width: 700px)').matches) { c.scrollTop = 0; var h = $('#play-h'); if (h) h.focus({ preventScroll: true }); if (typeof d3Size === 'function') d3Size(); }
+}
+function rollShut() { if (rolling) return; rollOpen(false); resShow(false); var b = $('[data-pmove][aria-pressed="true"]'); if (b) b.focus({ preventScroll: true }); }
+$('#roll-x').addEventListener('click', rollShut);
+$('#rollback').addEventListener('click', rollShut);
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !e.defaultPrevented && $('#rollcol').classList.contains('on') && matchMedia('(max-width: 700px)').matches && !$('dialog[open]')) rollShut(); });
 (function playEvents() {
   var host = $('#hv-play');
   host.addEventListener('click', function (e) {
     var t = e.target, sh = S.sheet, R = S.roller, g;
-    if ((g = t.closest('[data-pmove]'))) { R.move = g.dataset.pmove; if (R.move !== 'plain') R.stat = BYID[R.move].stat; renderRoller(); scheduleSave(); return; }
+    if ((g = t.closest('[data-pmove]'))) { R.move = g.dataset.pmove; if (R.move !== 'plain') R.stat = BYID[R.move].stat; renderRoller(); rollOpen(true); scheduleSave(); return; }
     if ((g = t.closest('[data-pstat]'))) { R.stat = g.dataset.pstat; renderRoller(); scheduleSave(); return; }
     if ((g = t.closest('[data-padj]'))) {
       var k = g.dataset.padj, dd = +g.dataset.d;
@@ -3423,10 +3574,11 @@ function renderHunters() {
   function del(e) { return hn.del === e.id ? '<button type="button" class="btn ghost sm" data-hn="del" data-id="' + esc(e.id) + '">Press again to delete for good</button>' : ib('trash', 'Delete', 'data-hn="del" data-id="' + esc(e.id) + '"'); }
   var dlg = $('#hndlg');
   if (!hn.list) { if (dlg.open) { if (dlg.close) dlg.close(); else dlg.removeAttribute('open'); } el.innerHTML = ''; return; }
-  var h = '<div class="hunters">';
-  if (!spare.length && !gone.length) h += '<p class="small muted" style="margin:6px 0 0">No other hunters yet. The new hunter button starts one, and this one waits here for you.</p>';
+  var me = sh.playbook || String(sh.name || '').trim();
+  var h = '<div class="hunters">' + (me ? '<span class="lbl">Playing now</span><ul class="hlist"><li><span class="htxt"><b>' + nm(S) + '</b><p class="small muted">' + sub(S) + '</p></span><span class="hbtns"><button type="button" class="btn ghost sm" data-hn="retire" aria-haspopup="dialog">Retire or mark lost</button></span></li></ul>' : '');
   if (spare.length) h += '<span class="lbl" style="margin-top:14px">Other hunters</span><ul class="hlist">' + spare.map(function (e) { return '<li><span class="htxt"><b>' + nm(e) + '</b><p class="small muted">' + sub(e) + '</p></span><span class="hbtns"><button type="button" class="btn sm" data-hn="switch" data-id="' + esc(e.id) + '">Play this hunter</button>' + del(e) + '</span></li>'; }).join('') + '</ul>';
   if (gone.length) h += '<span class="lbl" style="margin-top:14px">Gone but not forgotten</span><ul class="hlist">' + gone.map(function (e) { return '<li><span class="htxt"><b>' + nm(e) + '</b> <span class="muted small">' + esc(ENDHOW[e.ended.how] || 'Gone') + (e.ended.date ? ' &middot; ' + esc(e.ended.date) : '') + '</span><p class="small muted">' + sub(e) + (e.ended.note ? ' &middot; ' + esc(e.ended.note) : '') + '</p></span><span class="hbtns"><button type="button" class="btn ghost sm" data-hn="back" data-id="' + esc(e.id) + '">Bring back</button>' + del(e) + '</span></li>'; }).join('') + '</ul>';
+  h += '<div class="hnew"><button type="button" class="btn" data-hn="new">Make a new hunter</button>' + (me ? '<p class="small muted">' + nm(S) + ' will be kept here, and you can switch back any time.</p>' : '') + '</div>';
   el.innerHTML = h + '</div>';
   if (!dlg.open) { if (dlg.showModal) dlg.showModal(); else dlg.setAttribute('open', ''); }
 }
@@ -3465,19 +3617,26 @@ $('#photo').addEventListener('change', function (e) {
 $('#rmphoto').addEventListener('click', function () { S.sheet.photo = ''; S.sheet.crop = cropOf({}); photoMsg('Photo removed.'); renderPortrait(); renderRollas(); scheduleSave(); });
 
 var removed = null;
+var invEd = '';   // the item whose details are open on the Sheet (not saved)
+/* an item in the list: what it is, a switch if it is worn or carried ready, and Edit. Its boxes (itemForm) open under it, one item at a time. */
 function itemHTML(i) {
-  /* one inventory row: each control under its own small label, all the same height, in columns that line up from row to row */
+  var kit = i.type === 'Weapon' || i.type === 'Armor', open = invEd === i.id, note = String(i.note || '').trim();
+  var info = [i.type === 'Weapon' ? (+i.val || 0) + ' harm' : i.type === 'Armor' ? 'Armor ' + (+i.val || 0) : i.type, i.qty > 1 ? i.qty + ' of them' : '', note].filter(Boolean).join(', ');
+  return '<li class="itrow' + (open ? ' open' : '') + '" data-iid="' + i.id + '"><div class="ithead"><span class="eqtxt"><b>' + esc(i.name || 'Unnamed item') + '</b><span class="small muted">' + esc(info) + '</span></span>' +
+    (kit ? '<label class="iteq"><span class="small">Equipped</span><span class="switch"><input type="checkbox" role="switch" data-i="eq"' + (i.eq ? ' checked' : '') + ' aria-label="' + esc(i.name || i.type) + ' equipped"></span></label>' : '') +
+    '<button type="button" class="btn ghost sm" data-ied aria-expanded="' + open + '" aria-label="' + (open ? 'Close ' : 'Edit ') + esc(i.name || 'item') + '">' + (open ? 'Done' : 'Edit') + '</button></div>' + (open ? itemForm(i) : '') + '</li>';
+}
+function itemForm(i) {
   var gearType = i.type === 'Weapon' || i.type === 'Armor', n = 'it' + i.id;
   var opts = ITYPES.map(function (t) { return '<option' + (t === i.type ? ' selected' : '') + '>' + t + '</option>'; }).join('');
   var f = function (cls, lab, ctl, forId) { return '<div class="ifld ' + cls + '">' + (forId ? '<label class="ilbl" for="' + forId + '">' : '<span class="ilbl">') + lab + (forId ? '</label>' : '</span>') + ctl + '</div>'; };
-  return '<li class="item' + (gearType && !i.eq ? ' off' : '') + '" data-iid="' + i.id + '">' +
+  return '<div class="item">' +
     f('iname', 'Item', '<input type="text" id="' + n + 'n" data-i="name" value="' + esc(i.name) + '" autocomplete="off">', n + 'n') +
     f('itype', 'Type', '<select id="' + n + 't" data-i="type">' + opts + '</select>', n + 't') +
     (gearType ? f('ival', i.type === 'Weapon' ? 'Harm' : 'Armor', '<input type="number" id="' + n + 'v" data-i="val" min="0" max="9" value="' + esc(i.val) + '" inputmode="numeric">', n + 'v') : '<div class="ifld ival"></div>') +
     f('iqty', 'Qty', '<span class="qty"><button type="button" data-q="-1" aria-label="Fewer"><span class="i i-minus" aria-hidden="true"></span></button><output aria-label="Quantity">' + i.qty + '</output><button type="button" data-q="1" aria-label="More"><span class="i i-plus" aria-hidden="true"></span></button></span>') +
-    (gearType ? f('ieq', 'Equipped', '<label class="switch"><input type="checkbox" role="switch" data-i="eq"' + (i.eq ? ' checked' : '') + ' aria-label="Equipped"></label>') : '<div class="ifld ieq"></div>') +
-    '<div class="ifld irm">' + ib('trash', 'Remove ' + esc(i.name || 'item'), 'data-rm') + '</div>' +
-    '<div class="note"><input type="text" data-i="note" value="' + esc(i.note) + '" placeholder="Notes or tags, like silver, close, loud" aria-label="Notes"></div></li>';
+    '<div class="ifld irm">' + '<button type="button" class="btn ghost" data-rm>Remove</button>' + '</div>' +
+    '<div class="note"><input type="text" data-i="note" value="' + esc(i.note) + '" placeholder="Notes or tags, like silver, close, loud" aria-label="Notes"></div></div>';
 }
 function renderInvSum() {
   var inv = S.sheet.inventory, a = armorVal(), w = weaponsOut().length;
@@ -3488,7 +3647,7 @@ function renderInv() {
   var inv = S.sheet.inventory;
   var nt = $('#newtype'); if (!nt.options.length) { nt.innerHTML = ITYPES.map(function (t) { return '<option>' + t + '</option>'; }).join(''); nt.addEventListener('change', newPh); }
   var q = $('#quick'); if (!q.children.length) q.innerHTML = QUICK.map(function (g, n) { return '<li><button type="button" class="chip" data-quick="' + n + '">+ ' + esc(g[0]) + '</button></li>'; }).join('');
-  $('#inv').innerHTML = inv.length ? inv.map(itemHTML).join('') : '<li class="empty">No gear yet. Add something above or tap a quick-add.</li>';
+  $('#inv').innerHTML = inv.length ? inv.map(itemHTML).join('') : '<li class="empty">No gear yet. Press Add an item to start.</li>';
   renderInvSum();
 }
 function addItem(name, type, more) {
@@ -3509,7 +3668,7 @@ function retOpen() {
   if (d.showModal) d.showModal(); else d.setAttribute('open', '');
   $('#hn-how').focus();
 }
-function retClose() { var d = $('#retdlg'); if (d.close) d.close(); else d.removeAttribute('open'); $('#hn-ret').focus(); }
+function retClose() { var d = $('#retdlg'); if (d.close) d.close(); else d.removeAttribute('open'); $('#hn-list').focus(); }
 $('#retdlg-no').addEventListener('click', retClose);
 $('#hn-how').addEventListener('change', function () { $('#retdlg-go').textContent = retWord(); });
 $('#retdlg').addEventListener('click', function (e) { if (e.target === this) retClose(); });
@@ -3549,11 +3708,16 @@ $('#inv').addEventListener('input', function (e) {
 });
 $('#inv').addEventListener('change', function (e) {
   var it = itemOf(e.target), f = e.target.dataset.i; if (!it) return;
-  if (f === 'eq') { it.eq = e.target.checked; e.target.closest('.item').classList.toggle('off', !it.eq); renderInvSum(); scheduleSave(); }
+  if (f === 'eq') { it.eq = e.target.checked; renderInvSum(); scheduleSave(); }
   if (f === 'type') { it.type = e.target.value; if (it.type !== 'Weapon' && it.type !== 'Armor') it.eq = false; else if (!it.val) it.val = it.type === 'Weapon' ? 2 : 1; renderInv(); scheduleSave(); }
 });
 $('#inv').addEventListener('click', function (e) {
   var it = itemOf(e.target); if (!it) return;
+  if (e.target.closest('[data-ied]')) {
+    invEd = invEd === it.id ? '' : it.id; renderInv();
+    var row = $('#inv [data-iid="' + it.id + '"]'), to = row && row.querySelector(invEd ? '[data-i="name"]' : '[data-ied]'); if (to) to.focus();
+    return;
+  }
   var q = e.target.closest('[data-q]');
   if (q) { it.qty = clamp(it.qty + +q.dataset.q, 1, 99); e.target.closest('.item').querySelector('.qty output').textContent = it.qty; scheduleSave(); return; }
   if (e.target.closest('[data-rm]')) {
@@ -3877,10 +4041,11 @@ function pbSlug(name) { return String(name || '').replace(/^The\s+/i, '').toLowe
 function artFor(playbook) { var s = pbSlug(playbook); return s && ART.pb[s] ? 'img/pb-' + s + '.jpg' : ''; }
 function probe(url, ok) { var im = new Image(); im.onload = function () { ok(im); }; im.src = url; }
 /* The masthead: on Hunter it shows the hunter's own picture and name ("Your hunter" until there is one) */
-var TABTITLE = { guide: 'Guide', settings: 'Settings' };
+var TABTITLE = { guide: 'Guide', keeper: 'Running the game', settings: 'Settings' };
 function applyMast() {
+  if (!ART) return;   // the page is still starting
   var m = $('.mast'), on = S.tab === 'hunter', own = ART.hero[S.tab], img = on && ART.hbanner ? 'img/hero-hunter.jpg' : own || (ART.banner ? 'img/banner.jpg' : '');
-  m.classList.toggle('has-banner', !!img);
+  m.classList.toggle('has-banner', !!img); m.classList.toggle('slim', on && S.hv === 'play');   // Play needs the room
   if (img) m.style.setProperty('--banner', 'url(' + img + ')');
   m.classList.toggle('hbanner', (on && !!ART.hbanner) || !!own);   // the lamp glow is placed for banner.jpg's lantern
   if (on && ART.hbanner) m.style.setProperty('--banner-pos', 'center 62%'); else if (own) m.style.setProperty('--banner-pos', 'center 45%'); else m.style.removeProperty('--banner-pos');
@@ -3914,7 +4079,7 @@ var DICE = [
   { id: 'halo', name: 'Halo', body: '#f4f1ea', finish: 'gem', pip: '#8a6410', glow: true, sigil: 'cross', tray: 'slate' },
   { id: 'blood', name: 'Blood Moon', body: '#c0282c', finish: 'resin', pip: '#050505', glow: false, sigil: 'antler', tray: 'leather' }
 ];
-/* the gas mask is by a game-icons.net artist (CC BY 3.0) and is credited at the foot of the page; the fire sign is from the Noto fonts (OFL) */
+/* the gas mask is by a game-icons.net artist (CC BY 3.0) and is credited at the foot of Settings; the fire sign is from the Noto fonts (OFL) */
 var SIGILS = {
   gasmask: '<path fill="currentColor" transform="scale(.1)" d="M171 13C159 18 140 21 118 21C95 21 76 18 64 13C50 30 46 56 50 83C55 113 74 139 90 156C98 154 108 152 117 152C127 152 136 154 144 156C161 139 180 113 185 83C190 55 185 30 171 13H171ZM83 50C88 51 93 53 97 56C102 61 107 68 109 76C111 84 111 92 108 99C106 105 101 111 94 113C88 114 81 112 75 107C70 103 66 96 63 88C61 80 62 72 64 65C66 58 71 53 78 51C80 51 81 50 83 50L83 50ZM152 50C153 50 155 51 157 51C164 53 168 58 171 65C173 72 173 80 171 88C169 96 165 103 159 107C154 112 147 114 140 113C134 111 129 105 126 99C124 92 124 84 126 76C128 68 132 61 138 56C142 53 147 51 152 50H152ZM82 59C81 59 81 59 80 59C77 60 74 63 72 68C70 73 70 79 72 86C74 92 77 97 81 101C85 104 89 105 92 104C94 103 96 102 98 100C98 100 98 100 97 100C90 102 83 95 80 85C77 75 81 66 88 64C89 63 91 63 92 64C92 63 92 63 91 63C88 60 86 59 83 59C83 59 82 59 82 59L82 59ZM152 59C149 59 146 60 143 63C140 66 136 71 134 78C133 84 133 91 135 96C136 100 139 103 143 104C146 105 150 104 154 101C154 100 155 100 155 100C153 100 151 100 149 100C142 98 139 88 142 78C144 68 152 62 159 64C160 64 160 64 161 64C159 62 157 60 155 59C154 59 153 59 152 59L152 59ZM117 161C103 161 91 164 82 169C73 173 69 179 69 184C69 185 69 187 69 188C72 186 75 184 78 183C88 177 102 174 117 174C133 174 147 177 157 183C160 184 163 186 165 188C166 187 166 185 166 184C166 179 162 173 153 169C144 164 132 161 117 161L117 161ZM117 183C103 183 91 186 82 190C73 195 69 201 69 206C69 211 73 217 82 221C91 226 103 229 117 229C132 229 144 226 153 221C162 217 166 211 166 206C166 201 162 195 153 190C144 186 132 183 117 183L117 183ZM117 196C125 196 131 197 136 199C139 200 141 201 143 203C144 204 146 207 146 210C146 212 144 215 143 216C141 218 139 219 136 220C131 222 125 223 117 223C110 223 104 222 99 220C96 219 94 218 92 216C90 215 89 212 89 210C89 207 90 204 92 203C94 201 96 200 99 199C104 197 110 196 117 196V196ZM117 205C111 205 106 206 102 207C100 208 99 209 98 209C98 209 98 209 98 210C98 210 98 210 98 210C99 210 100 211 102 212C106 213 111 214 117 214C124 214 129 213 133 212C135 211 136 210 137 210C137 210 137 210 137 210C137 209 137 209 137 209C136 209 135 208 133 207C129 206 124 205 117 205L117 205Z"/>',
   fire: '<path fill="currentColor" transform="scale(.1)" d="M25 211 120 29 215 211ZM59 191H181L120 71Z"/>',
@@ -4550,7 +4715,8 @@ function doRoll() {
     if (hadFocus) btn.focus(); /* a disabled button drops focus; give it back so Enter or Space can roll again */
     $('#tray').classList.remove('rolling');
     var sv = S.sheet.stats[R.stat];
-    last = { move: R.move, stat: R.stat, statVal: sv, fwd: R.forward, ong: R.ongoing, oth: R.other, d1: d1, d2: d2, total: d1 + d2 + sv + R.forward + R.ongoing + R.other, luck: false, xpMarked: false };
+    last = { move: R.move, stat: R.stat, statVal: sv, fwd: R.forward, ong: R.ongoing, oth: R.other, d1: d1, d2: d2, total: d1 + d2 + sv + R.forward + R.ongoing + R.other, luck: false, xpGot: false };
+    if (tierOf(last.total) === 'miss') missXp(true);
     if (HOLDS[R.move] && tierOf(last.total) !== 'miss') { S.hold = { n: HOLDS[R.move][tierOf(last.total)], move: R.move, asked: [] }; last.hold = true; }
     R.forward = 0; R.other = 0;
     renderRoller(); scheduleSave(); popSum(); resShow(true);

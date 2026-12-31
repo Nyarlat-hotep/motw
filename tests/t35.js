@@ -107,7 +107,7 @@ const PB = fs.readdirSync(path.join(root, 'data')).filter(f => f.endsWith('.json
   p = await open(file, { hv: 'build', sheet: { name: 'Old Hand', playbook: 'The Wronged', level: 2, stats: { charm: 3, cool: 1, sharp: 1, tough: 2, weird: 0 }, pbs: { 'The Wronged': { rating: 0, look: { Eyes: 'one glass eye' }, moves: {}, gear: {}, build: {}, extras: {} } } } });
   await p.click('[data-bld="ratings"]'); check('ratings are locked after a level-up', await p.locator('.mkcard:disabled').count() === 5 && await word(p) === 'Done'); await next(p).click();
   await p.click('[data-bld="look"]'); check('a look written in an older version is still there', await p.locator('.mkchip[aria-pressed="true"]').textContent() === 'one glass eye'); await next(p).click();
-  await p.click('[data-hn="new"]'); check('New hunter opens the creator', /Who do you want/.test(await title(p)) && (await S(p)).bench.length === 1);
+  await p.click('#hn-list'); await p.click('#hndlg [data-hn="new"]'); check('New hunter opens the creator', /Who do you want/.test(await title(p)) && (await S(p)).bench.length === 1);
   await p.context().close();
 
   // ---- which addresses greet a newcomer with the log in page ----

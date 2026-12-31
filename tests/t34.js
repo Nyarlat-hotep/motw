@@ -85,8 +85,8 @@ const tail = nb.slice(nb.indexOf('<h3>Case: '));
     await p.click('#res-x'); await p.click('[data-pmove="inv"]'); await roll(p, 3, 4);
     await p.click('#restoast [data-ask]'); await p.click('#spendluck'); let S = await st(p);
     ok('Luck after an Investigate: a 12, one less Luck, and the question asked still counts', S.sheet.luck === 6 && S.hold.n === 1 && S.hold.asked.length === 1, S.hold);
-    await p.click('#res-x').catch(() => {}); await roll(p, 1, 1); await p.click('#markxp');
-    ok('a miss marks XP', (await st(p)).sheet.xp === 1);
+    await p.click('#res-x').catch(() => {}); await roll(p, 1, 1);
+    ok('a miss marks XP by itself', (await st(p)).sheet.xp === 1);
     /* level up: the pick is written in Notes */
     await p.evaluate(() => { const s = window.__journal.S(); s.sheet.xp = 5; window.__journal.levelDone('+1 Tough, max +3', null); }); S = await st(p);
     ok('a level-up is written in Notes', S.sheet.level === 1 && S.sheet.notebook === '<p>Level 1: +1 Tough, max +3</p>', S.sheet.notebook);
